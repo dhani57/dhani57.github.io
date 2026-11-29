@@ -3,9 +3,9 @@
  * Implements:
  * - Intl.DateTimeFormat real-time WIB clock
  * - Theme switcher (Light / Midnight Studio Dark) + meta theme-color sync
- * - Emil-inspired blur-masked role crossfade (respects reduced motion)
- * - Skill category tabs & interactive 3D Featured Stage showcase (Koperasi & MERS)
- * - Accessible Marquee Play/Pause toggle & Mobile Drawer
+ * - Emil-inspired blur-masked hero role crossfade aligned to skill domains
+ * - Stacked Keahlian card deck & shared implicit hover-pause vertical/marquee scrollers
+ * - Compositor-first continuous Watch Film motion player & smooth Hero landing
  * - Morphing Copy Email + Sonner-style Toast
  */
 
@@ -171,8 +171,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (roleDynamic && !prefersReducedMotion) {
     const roles = [
       'Fullstack Web Developer',
-      'Frontend UI Engineer',
-      'Performance & A11y Advocate'
+      'Frontend Developer',
+      'Backend & Database Engineer',
+      'UI/UX Designer'
     ];
     let roleIdx = 0;
 

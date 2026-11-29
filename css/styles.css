@@ -1071,21 +1071,6 @@ main[id] {
   border-radius: 999px;
 }
 
-.timeline-scroll-note {
-  display: none;
-  align-items: center;
-  gap: 7px;
-  margin-top: var(--s-3);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-subtle);
-  transition: opacity 180ms ease;
-}
-
-.timeline-wrap.is-scrollable .timeline-scroll-note {
-  display: inline-flex;
-}
-
 .timeline-stack {
   position: relative;
   display: flex;
@@ -1840,33 +1825,6 @@ main[id] {
 
 .live-scroll-track {
   width: 100%;
-}
-
-/* Floating Bottom Hint Inside Preview */
-.live-scroll-hint {
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: var(--r-pill);
-  background: rgba(12, 14, 20, 0.78);
-  backdrop-filter: blur(8px);
-  color: #F8FAFC;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  z-index: 6;
-  pointer-events: none;
-  transition: opacity 200ms ease, transform 200ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .live-browser:hover .live-scroll-hint {
-    opacity: 0;
-    transform: translateY(4px);
-  }
 }
 
 /* ===== KOPERASI LIVE PREVIEW SECTIONS (AUTHENTIC REPLICA) ===== */
