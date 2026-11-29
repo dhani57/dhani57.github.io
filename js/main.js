@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (marqueeViewport && marqueeTrack) {
     const allMarqueeCards = marqueeTrack.querySelectorAll('.marquee-card');
-    const halfCardCount = Math.floor(allMarqueeCards.length / 2);
+    const uniqueCardCount = marqueeTrack.querySelectorAll('article.marquee-card').length || Math.floor(allMarqueeCards.length / 2);
     let isHoveringMarquee = false;
     let isTouchingMarquee = false;
     let isFocusedMarquee = false;
@@ -559,8 +559,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let cachedLoopW = 0;
     const getLoopWidth = (force) => {
       if (!force && cachedLoopW > 0) return cachedLoopW;
-      if (halfCardCount > 0 && allMarqueeCards[halfCardCount]) {
-        cachedLoopW = allMarqueeCards[halfCardCount].offsetLeft - allMarqueeCards[0].offsetLeft;
+      if (uniqueCardCount > 0 && allMarqueeCards[uniqueCardCount]) {
+        cachedLoopW = allMarqueeCards[uniqueCardCount].offsetLeft - allMarqueeCards[0].offsetLeft;
       } else {
         cachedLoopW = marqueeTrack.scrollWidth / 2;
       }
