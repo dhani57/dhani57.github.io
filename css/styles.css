@@ -1197,7 +1197,7 @@ main[id] {
   line-height: 1.6;
 }
 
-/* ===== 8. SKILLS / INTERACTIVE TECH STACK WITH BRAND COLORS ===== */
+/* ===== 8. SKILLS & TECH STACK: STACKED INTERACTIVE CARD DECK ===== */
 .section-skills {
   padding: var(--s-9) 0;
   border-top: 1px solid var(--border-subtle);
@@ -1209,14 +1209,21 @@ main[id] {
   justify-content: space-between;
   gap: var(--s-5);
   flex-wrap: wrap;
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
 }
 
 .skills-topbar .section-header {
   margin-bottom: 0;
 }
 
-/* Segmented Tabs with Smooth Press & Active State */
+.skills-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+/* Segmented Skill Role Tabs */
 .skills-tabs {
   display: inline-flex;
   align-items: center;
@@ -1232,7 +1239,7 @@ main[id] {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-muted);
-  padding: 7px 16px;
+  padding: 7px 14px;
   border-radius: var(--r-pill);
   transition: background-color 180ms var(--ease-out), color 180ms ease, transform 120ms var(--ease-out);
 }
@@ -1253,113 +1260,455 @@ main[id] {
   }
 }
 
-/* Interactive Tech Grid */
-.tech-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-  gap: var(--s-3);
-}
-
-.tech-tile {
-  position: relative;
-  display: flex;
+.skills-nav-group {
+  display: inline-flex;
   align-items: center;
-  gap: var(--s-3);
-  padding: 14px 16px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-md);
-  box-shadow: var(--shadow-xs);
-  min-width: 0;
-  transition: transform 180ms var(--ease-out), border-color 180ms ease, box-shadow 200ms ease, background-color 180ms ease;
+  gap: 6px;
 }
 
-.tech-tile.is-hidden {
-  display: none;
-}
-
-.tech-icon-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-sm);
-  background: var(--tech-tint, var(--bg-elevated));
-  border: 1px solid var(--tech-border, var(--border-subtle));
-  display: flex;
+.skills-nav-btn,
+.skills-play-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  color: var(--tech-color, var(--ink-strong));
-  flex-shrink: 0;
-  transition: transform 200ms var(--ease-out), background-color 180ms ease;
+  gap: 6px;
+  height: 36px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-pill);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 120ms var(--ease-out);
 }
 
-.tech-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.skills-nav-btn {
+  width: 36px;
 }
 
-.tech-name {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--ink-strong);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.skills-play-btn {
+  padding: 0 14px;
+  font-family: var(--font-mono);
 }
 
-.tech-context {
-  font-size: 0.72rem;
-  color: var(--ink-subtle);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.skills-nav-btn:active,
+.skills-play-btn:active {
+  transform: scale(0.95);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .tech-tile:hover {
-    transform: translateY(-3px);
-    border-color: var(--tech-color, var(--border-strong));
-    box-shadow: 0 10px 24px -6px var(--tech-glow, rgba(12, 14, 20, 0.1));
-  }
-  .tech-tile:hover .tech-icon-wrap {
-    transform: scale(1.06);
+  .skills-nav-btn:hover,
+  .skills-play-btn:hover {
+    color: var(--ink-strong);
+    border-color: var(--border-strong);
   }
 }
 
-/* Official Vibrant Tech Brand Tokens */
-.tech-tile[data-tech="html5"]      { --tech-color: #E34F26; --tech-tint: rgba(227, 79, 38, 0.1); --tech-border: rgba(227, 79, 38, 0.25); --tech-glow: rgba(227, 79, 38, 0.22); }
-.tech-tile[data-tech="css3"]       { --tech-color: #1572B6; --tech-tint: rgba(21, 114, 182, 0.1); --tech-border: rgba(21, 114, 182, 0.25); --tech-glow: rgba(21, 114, 182, 0.22); }
-.tech-tile[data-tech="javascript"] { --tech-color: #D9A700; --tech-tint: rgba(247, 223, 30, 0.16); --tech-border: rgba(217, 167, 0, 0.35); --tech-glow: rgba(217, 167, 0, 0.25); }
-.tech-tile[data-tech="react"]      { --tech-color: #087EA4; --tech-tint: rgba(97, 218, 251, 0.14); --tech-border: rgba(8, 126, 164, 0.28); --tech-glow: rgba(8, 126, 164, 0.24); }
-.tech-tile[data-tech="vue"]        { --tech-color: #41B883; --tech-tint: rgba(65, 184, 131, 0.12); --tech-border: rgba(65, 184, 131, 0.28); --tech-glow: rgba(65, 184, 131, 0.24); }
-.tech-tile[data-tech="nextjs"]     { --tech-color: #111215; --tech-tint: rgba(17, 18, 21, 0.07); --tech-border: rgba(17, 18, 21, 0.2); --tech-glow: rgba(17, 18, 21, 0.18); }
-.tech-tile[data-tech="tailwind"]   { --tech-color: #06B6D4; --tech-tint: rgba(6, 182, 212, 0.12); --tech-border: rgba(6, 182, 212, 0.28); --tech-glow: rgba(6, 182, 212, 0.24); }
-.tech-tile[data-tech="bootstrap"]  { --tech-color: #7952B3; --tech-tint: rgba(121, 82, 179, 0.12); --tech-border: rgba(121, 82, 179, 0.28); --tech-glow: rgba(121, 82, 179, 0.24); }
-.tech-tile[data-tech="nodejs"]     { --tech-color: #339933; --tech-tint: rgba(51, 153, 51, 0.12); --tech-border: rgba(51, 153, 51, 0.28); --tech-glow: rgba(51, 153, 51, 0.24); }
-.tech-tile[data-tech="python"]     { --tech-color: #3776AB; --tech-tint: rgba(55, 118, 171, 0.12); --tech-border: rgba(55, 118, 171, 0.28); --tech-glow: rgba(55, 118, 171, 0.24); }
-.tech-tile[data-tech="php"]        { --tech-color: #777BB4; --tech-tint: rgba(119, 123, 180, 0.12); --tech-border: rgba(119, 123, 180, 0.28); --tech-glow: rgba(119, 123, 180, 0.24); }
-.tech-tile[data-tech="mysql"]      { --tech-color: #00618A; --tech-tint: rgba(0, 97, 138, 0.12); --tech-border: rgba(0, 97, 138, 0.28); --tech-glow: rgba(0, 97, 138, 0.24); }
-.tech-tile[data-tech="mongodb"]    { --tech-color: #13AA52; --tech-tint: rgba(19, 170, 82, 0.12); --tech-border: rgba(19, 170, 82, 0.28); --tech-glow: rgba(19, 170, 82, 0.24); }
-.tech-tile[data-tech="postgresql"] { --tech-color: #336791; --tech-tint: rgba(51, 103, 145, 0.12); --tech-border: rgba(51, 103, 145, 0.28); --tech-glow: rgba(51, 103, 145, 0.24); }
-.tech-tile[data-tech="git"]        { --tech-color: #F05032; --tech-tint: rgba(240, 80, 50, 0.12); --tech-border: rgba(240, 80, 50, 0.28); --tech-glow: rgba(240, 80, 50, 0.24); }
-.tech-tile[data-tech="github"]     { --tech-color: #24292E; --tech-tint: rgba(36, 41, 46, 0.08); --tech-border: rgba(36, 41, 46, 0.22); --tech-glow: rgba(36, 41, 46, 0.18); }
-.tech-tile[data-tech="figma"]      { --tech-color: #F24E1E; --tech-tint: rgba(242, 78, 30, 0.12); --tech-border: rgba(242, 78, 30, 0.28); --tech-glow: rgba(242, 78, 30, 0.24); }
-.tech-tile[data-tech="vscode"]     { --tech-color: #007ACC; --tech-tint: rgba(0, 122, 204, 0.12); --tech-border: rgba(0, 122, 204, 0.28); --tech-glow: rgba(0, 122, 204, 0.24); }
-.tech-tile[data-tech="postman"]    { --tech-color: #FF6C37; --tech-tint: rgba(255, 108, 55, 0.12); --tech-border: rgba(255, 108, 55, 0.28); --tech-glow: rgba(255, 108, 55, 0.24); }
-.tech-tile[data-tech="wordpress"]  { --tech-color: #21759B; --tech-tint: rgba(33, 117, 155, 0.12); --tech-border: rgba(33, 117, 155, 0.28); --tech-glow: rgba(33, 117, 155, 0.24); }
+/* Stacked Card Deck Container */
+.skills-deck-stage {
+  max-width: 980px;
+  margin: 0 auto;
+}
 
-:root[data-theme="dark"] .tech-tile[data-tech="nextjs"] {
+.skills-deck {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-top: 48px;
+  position: relative;
+  touch-action: pan-y;
+}
+
+/* Individual Keahlian Card */
+.skill-deck-card {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-6) var(--s-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transform-origin: center top;
+  will-change: transform, opacity;
+  transition: transform 480ms var(--ease-out), opacity 380ms ease, border-color 240ms ease, box-shadow 360ms var(--ease-out);
+}
+
+/* Colored Top Accent Bar so stacked cards remain distinguishable when peeking */
+.skill-deck-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--skill-accent, var(--accent));
+}
+
+.skill-deck-card[data-skill-theme="design"] {
+  --skill-accent: #F24E1E;
+  --skill-accent-soft: rgba(242, 78, 30, 0.1);
+  --skill-accent-border: rgba(242, 78, 30, 0.28);
+}
+
+.skill-deck-card[data-skill-theme="frontend"] {
+  --skill-accent: #254EDB;
+  --skill-accent-soft: rgba(37, 78, 219, 0.1);
+  --skill-accent-border: rgba(37, 78, 219, 0.28);
+}
+
+.skill-deck-card[data-skill-theme="backend"] {
+  --skill-accent: #0D9F99;
+  --skill-accent-soft: rgba(13, 159, 153, 0.11);
+  --skill-accent-border: rgba(13, 159, 153, 0.3);
+}
+
+.skill-deck-card[data-skill-theme="tools"] {
+  --skill-accent: #D97706;
+  --skill-accent-soft: rgba(217, 119, 6, 0.11);
+  --skill-accent-border: rgba(217, 119, 6, 0.28);
+}
+
+/* Stack Depth Positions */
+.skill-deck-card[data-stack-pos="0"] {
+  z-index: 4;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  border-color: var(--skill-accent-border, var(--border-strong));
+  box-shadow: var(--shadow-hover);
+  pointer-events: auto;
+}
+
+.skill-deck-card[data-stack-pos="1"] {
+  z-index: 3;
+  opacity: 0.94;
+  transform: translate3d(0, -15px, 0) scale(0.965);
+  cursor: pointer;
+}
+
+.skill-deck-card[data-stack-pos="2"] {
+  z-index: 2;
+  opacity: 0.82;
+  transform: translate3d(0, -30px, 0) scale(0.93);
+  cursor: pointer;
+}
+
+.skill-deck-card[data-stack-pos="3"] {
+  z-index: 1;
+  opacity: 0.65;
+  transform: translate3d(0, -45px, 0) scale(0.895);
+  cursor: pointer;
+}
+
+/* Slide-Out Transition State During Deck Shuffle */
+.skill-deck-card.is-shifting-next {
+  z-index: 5 !important;
+  opacity: 0 !important;
+  transform: translate3d(52px, 14px, 0) scale(0.96) rotate(1.4deg) !important;
+  pointer-events: none;
+  transition: transform 240ms var(--ease-out), opacity 210ms ease;
+}
+
+.skill-deck-card.is-shifting-prev {
+  z-index: 5 !important;
+  opacity: 0 !important;
+  transform: translate3d(-52px, 14px, 0) scale(0.96) rotate(-1.4deg) !important;
+  pointer-events: none;
+  transition: transform 240ms var(--ease-out), opacity 210ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skill-deck-card[data-stack-pos="1"]:hover {
+    transform: translate3d(0, -19px, 0) scale(0.97);
+    opacity: 1;
+  }
+  .skill-deck-card[data-stack-pos="2"]:hover {
+    transform: translate3d(0, -34px, 0) scale(0.935);
+    opacity: 0.92;
+  }
+  .skill-deck-card[data-stack-pos="3"]:hover {
+    transform: translate3d(0, -49px, 0) scale(0.9);
+    opacity: 0.78;
+  }
+}
+
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.skill-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-role-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--skill-accent-soft, var(--accent-soft));
+  border: 1px solid var(--skill-accent-border, var(--accent-border));
+  color: var(--skill-accent, var(--accent));
+  font-size: 0.95rem;
+}
+
+.skill-role-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-subtle);
+  letter-spacing: 0.04em;
+}
+
+.skill-count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--skill-accent, var(--accent));
+  background: var(--skill-accent-soft, var(--accent-soft));
+  border: 1px solid var(--skill-accent-border, var(--accent-border));
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+}
+
+.skill-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.skill-role-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-strong);
+}
+
+.skill-role-desc {
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+/* Active Tech Stack Context Spotlight inside the Card */
+.skill-tech-spotlight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: var(--s-2);
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+}
+
+.spotlight-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--skill-accent, var(--accent));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+
+.spotlight-text {
+  font-size: var(--text-sm);
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.skill-card-foot {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.skill-stack-caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-subtle);
+}
+
+.skill-stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.deck-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  background: var(--tech-tint, var(--bg-elevated));
+  border: 1px solid var(--tech-border, var(--border-subtle));
+  color: var(--ink-strong);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  transition: transform 150ms var(--ease-out), border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.deck-tech-pill i {
+  font-size: 0.92rem;
+  color: var(--tech-color, var(--ink-strong));
+}
+
+.deck-tech-pill:active {
+  transform: scale(0.96);
+}
+
+.deck-tech-pill.is-active {
+  border-color: var(--tech-color, var(--accent));
+  box-shadow: 0 0 0 2px var(--tech-tint, var(--accent-soft));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .deck-tech-pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--tech-color, var(--border-strong));
+    box-shadow: 0 6px 14px -4px var(--tech-glow, rgba(12, 14, 20, 0.12));
+  }
+}
+
+/* Official Vibrant Brand Tokens on Deck Tech Pills */
+.deck-tech-pill[data-tech="figma"]        { --tech-color: #F24E1E; --tech-tint: rgba(242, 78, 30, 0.11); --tech-border: rgba(242, 78, 30, 0.28); --tech-glow: rgba(242, 78, 30, 0.22); }
+.deck-tech-pill[data-tech="wireframe"]    { --tech-color: #6366F1; --tech-tint: rgba(99, 102, 241, 0.11); --tech-border: rgba(99, 102, 241, 0.28); --tech-glow: rgba(99, 102, 241, 0.22); }
+.deck-tech-pill[data-tech="designsystem"] { --tech-color: #EC4899; --tech-tint: rgba(236, 72, 153, 0.11); --tech-border: rgba(236, 72, 153, 0.28); --tech-glow: rgba(236, 72, 153, 0.22); }
+.deck-tech-pill[data-tech="prototype"]    { --tech-color: #F59E0B; --tech-tint: rgba(245, 158, 11, 0.12); --tech-border: rgba(245, 158, 11, 0.3); --tech-glow: rgba(245, 158, 11, 0.22); }
+.deck-tech-pill[data-tech="a11y"]         { --tech-color: #059669; --tech-tint: rgba(5, 150, 105, 0.11); --tech-border: rgba(5, 150, 105, 0.28); --tech-glow: rgba(5, 150, 105, 0.22); }
+.deck-tech-pill[data-tech="html5"]        { --tech-color: #E34F26; --tech-tint: rgba(227, 79, 38, 0.11); --tech-border: rgba(227, 79, 38, 0.26); --tech-glow: rgba(227, 79, 38, 0.22); }
+.deck-tech-pill[data-tech="css3"]         { --tech-color: #1572B6; --tech-tint: rgba(21, 114, 182, 0.11); --tech-border: rgba(21, 114, 182, 0.26); --tech-glow: rgba(21, 114, 182, 0.22); }
+.deck-tech-pill[data-tech="javascript"]   { --tech-color: #D9A700; --tech-tint: rgba(247, 223, 30, 0.15); --tech-border: rgba(217, 167, 0, 0.34); --tech-glow: rgba(217, 167, 0, 0.24); }
+.deck-tech-pill[data-tech="react"]        { --tech-color: #087EA4; --tech-tint: rgba(97, 218, 251, 0.14); --tech-border: rgba(8, 126, 164, 0.28); --tech-glow: rgba(8, 126, 164, 0.24); }
+.deck-tech-pill[data-tech="vue"]          { --tech-color: #41B883; --tech-tint: rgba(65, 184, 131, 0.12); --tech-border: rgba(65, 184, 131, 0.28); --tech-glow: rgba(65, 184, 131, 0.24); }
+.deck-tech-pill[data-tech="nextjs"]       { --tech-color: #111215; --tech-tint: rgba(17, 18, 21, 0.07); --tech-border: rgba(17, 18, 21, 0.2); --tech-glow: rgba(17, 18, 21, 0.18); }
+.deck-tech-pill[data-tech="tailwind"]     { --tech-color: #06B6D4; --tech-tint: rgba(6, 182, 212, 0.12); --tech-border: rgba(6, 182, 212, 0.28); --tech-glow: rgba(6, 182, 212, 0.24); }
+.deck-tech-pill[data-tech="bootstrap"]    { --tech-color: #7952B3; --tech-tint: rgba(121, 82, 179, 0.12); --tech-border: rgba(121, 82, 179, 0.28); --tech-glow: rgba(121, 82, 179, 0.24); }
+.deck-tech-pill[data-tech="laravel"]      { --tech-color: #FF2D20; --tech-tint: rgba(255, 45, 32, 0.11); --tech-border: rgba(255, 45, 32, 0.28); --tech-glow: rgba(255, 45, 32, 0.22); }
+.deck-tech-pill[data-tech="inertia"]      { --tech-color: #9553E9; --tech-tint: rgba(149, 83, 233, 0.12); --tech-border: rgba(149, 83, 233, 0.28); --tech-glow: rgba(149, 83, 233, 0.22); }
+.deck-tech-pill[data-tech="php"]          { --tech-color: #777BB4; --tech-tint: rgba(119, 123, 180, 0.12); --tech-border: rgba(119, 123, 180, 0.28); --tech-glow: rgba(119, 123, 180, 0.24); }
+.deck-tech-pill[data-tech="nodejs"]       { --tech-color: #339933; --tech-tint: rgba(51, 153, 51, 0.12); --tech-border: rgba(51, 153, 51, 0.28); --tech-glow: rgba(51, 153, 51, 0.24); }
+.deck-tech-pill[data-tech="python"]       { --tech-color: #3776AB; --tech-tint: rgba(55, 118, 171, 0.12); --tech-border: rgba(55, 118, 171, 0.28); --tech-glow: rgba(55, 118, 171, 0.24); }
+.deck-tech-pill[data-tech="mysql"]        { --tech-color: #00618A; --tech-tint: rgba(0, 97, 138, 0.12); --tech-border: rgba(0, 97, 138, 0.28); --tech-glow: rgba(0, 97, 138, 0.24); }
+.deck-tech-pill[data-tech="postgresql"]   { --tech-color: #336791; --tech-tint: rgba(51, 103, 145, 0.12); --tech-border: rgba(51, 103, 145, 0.28); --tech-glow: rgba(51, 103, 145, 0.24); }
+.deck-tech-pill[data-tech="mongodb"]      { --tech-color: #13AA52; --tech-tint: rgba(19, 170, 82, 0.12); --tech-border: rgba(19, 170, 82, 0.28); --tech-glow: rgba(19, 170, 82, 0.24); }
+.deck-tech-pill[data-tech="git"]          { --tech-color: #F05032; --tech-tint: rgba(240, 80, 50, 0.12); --tech-border: rgba(240, 80, 50, 0.28); --tech-glow: rgba(240, 80, 50, 0.24); }
+.deck-tech-pill[data-tech="github"]       { --tech-color: #24292E; --tech-tint: rgba(36, 41, 46, 0.08); --tech-border: rgba(36, 41, 46, 0.22); --tech-glow: rgba(36, 41, 46, 0.18); }
+.deck-tech-pill[data-tech="vscode"]       { --tech-color: #007ACC; --tech-tint: rgba(0, 122, 204, 0.12); --tech-border: rgba(0, 122, 204, 0.28); --tech-glow: rgba(0, 122, 204, 0.24); }
+.deck-tech-pill[data-tech="postman"]      { --tech-color: #FF6C37; --tech-tint: rgba(255, 108, 55, 0.12); --tech-border: rgba(255, 108, 55, 0.28); --tech-glow: rgba(255, 108, 55, 0.24); }
+.deck-tech-pill[data-tech="wordpress"]    { --tech-color: #21759B; --tech-tint: rgba(33, 117, 155, 0.12); --tech-border: rgba(33, 117, 155, 0.28); --tech-glow: rgba(33, 117, 155, 0.24); }
+
+:root[data-theme="dark"] .deck-tech-pill[data-tech="nextjs"] {
   --tech-color: #FFFFFF;
   --tech-tint: rgba(255, 255, 255, 0.1);
   --tech-border: rgba(255, 255, 255, 0.22);
   --tech-glow: rgba(255, 255, 255, 0.16);
 }
-:root[data-theme="dark"] .tech-tile[data-tech="github"] {
+:root[data-theme="dark"] .deck-tech-pill[data-tech="github"] {
   --tech-color: #E2E8F0;
   --tech-tint: rgba(226, 232, 240, 0.1);
   --tech-border: rgba(226, 232, 240, 0.22);
   --tech-glow: rgba(226, 232, 240, 0.16);
+}
+:root[data-theme="dark"] .deck-tech-pill[data-tech="javascript"] {
+  --tech-color: #FACC15;
+}
+
+/* Bottom Progress & Dot Indicator Bar */
+.skills-deck-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+  padding: 0 4px;
+  flex-wrap: wrap;
+}
+
+.skills-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.skills-active-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+.skills-progress-track {
+  flex: 1;
+  max-width: 240px;
+  height: 3px;
+  background: var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.skills-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.skills-progress-fill.is-running {
+  animation: skillDeckProgress 6s linear infinite;
+}
+
+.skills-progress-fill.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes skillDeckProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.skills-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-dot-btn {
+  width: 22px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+  transition: width 220ms var(--ease-out), background-color 200ms ease;
+}
+
+.skill-dot-btn[aria-selected="true"] {
+  width: 38px;
+  background: var(--accent);
 }
 
 /* ===== 9. SELECTED WORKS: ALTERNATING LIVE SCROLLING PREVIEWS ===== */
@@ -2669,8 +3018,30 @@ main[id] {
     90%, 100% { transform: translateY(calc(-100% + 310px)); }
   }
 
-  .tech-grid {
-    grid-template-columns: 1fr;
+  .skills-deck {
+    padding-top: 34px;
+  }
+
+  .skill-deck-card {
+    padding: var(--s-5) var(--s-4);
+    gap: var(--s-3);
+  }
+
+  .skill-deck-card[data-stack-pos="1"] {
+    transform: translate3d(0, -11px, 0) scale(0.97);
+  }
+
+  .skill-deck-card[data-stack-pos="2"] {
+    transform: translate3d(0, -21px, 0) scale(0.94);
+  }
+
+  .skill-deck-card[data-stack-pos="3"] {
+    transform: translate3d(0, -30px, 0) scale(0.91);
+  }
+
+  .skill-tab-btn {
+    font-size: 0.75rem;
+    padding: 6px 11px;
   }
 
   .footer-inner {
@@ -2690,7 +3061,8 @@ main[id] {
   .orbit-chip,
   .status-dot,
   .live-scroll-track,
-  .live-scrollbar-thumb {
+  .live-scrollbar-thumb,
+  .skills-progress-fill {
     animation: none !important;
   }
 
@@ -2718,7 +3090,9 @@ main[id] {
   .btn-secondary,
   .btn-copy-email,
   .case-study-card,
-  .tech-tile {
+  .skill-deck-card,
+  .deck-tech-pill,
+  .skill-dot-btn {
     transition-duration: 100ms;
   }
 }

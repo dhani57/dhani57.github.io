@@ -173,26 +173,223 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3400);
   }
 
-  // ===== 6. INTERACTIVE SKILL CATEGORY FILTER TABS =====
-  const skillTabs = document.querySelectorAll('.skill-tab-btn');
-  const techTiles = document.querySelectorAll('.tech-tile');
+  // ===== 6. STACKED KEAHLIAN & TECH STACK CARD DECK =====
+  const skillsDeckStage = document.getElementById('skills-deck-stage');
+  const skillsDeck = document.getElementById('skills-deck');
+  const deckCards = Array.from(document.querySelectorAll('.skill-deck-card'));
+  const skillRoleTabs = Array.from(document.querySelectorAll('.skill-tab-btn[data-skill-idx]'));
+  const skillDotBtns = Array.from(document.querySelectorAll('.skill-dot-btn[data-skill-idx]'));
+  const skillsPrevBtn = document.getElementById('skills-prev');
+  const skillsNextBtn = document.getElementById('skills-next');
+  const skillsPlayToggle = document.getElementById('skills-play-toggle');
+  const skillsActiveLabel = document.getElementById('skills-active-label');
+  const skillsProgressFill = document.getElementById('skills-progress-fill');
 
-  if (skillTabs.length && techTiles.length) {
-    skillTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const filter = tab.getAttribute('data-skill-filter');
+  if (skillsDeck && deckCards.length) {
+    const skillLabels = [
+      '01 / 04 - UI/UX Designer',
+      '02 / 04 - Frontend Developer',
+      '03 / 04 - Backend & Database Engineer',
+      '04 / 04 - Tools, Git & Workflow'
+    ];
+    let activeDeckIdx = 0;
+    let isDeckPaused = prefersReducedMotion;
+    let deckTimer = null;
+    let shiftLock = false;
+    let pointerStartX = null;
 
-        skillTabs.forEach(btn => {
-          btn.setAttribute('aria-selected', String(btn === tab));
+    const resetDeckProgress = () => {
+      if (!skillsProgressFill) return;
+      skillsProgressFill.classList.remove('is-running');
+      if (!isDeckPaused) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            skillsProgressFill.classList.add('is-running');
+          });
         });
+      }
+    };
 
-        techTiles.forEach(tile => {
-          const group = tile.getAttribute('data-group');
-          const matches = filter === 'all' || group === filter;
-          tile.classList.toggle('is-hidden', !matches);
+    const updateStackPositions = () => {
+      const total = deckCards.length;
+      deckCards.forEach((card, idx) => {
+        const stackPos = (idx - activeDeckIdx + total) % total;
+        const isFront = stackPos === 0;
+        card.setAttribute('data-stack-pos', String(stackPos));
+        card.setAttribute('aria-hidden', String(!isFront));
+
+        card.querySelectorAll('.deck-tech-pill').forEach(pill => {
+          if (isFront) {
+            pill.removeAttribute('tabindex');
+          } else {
+            pill.setAttribute('tabindex', '-1');
+          }
+        });
+      });
+
+      skillRoleTabs.forEach((tab, idx) => {
+        tab.setAttribute('aria-selected', String(idx === activeDeckIdx));
+      });
+
+      skillDotBtns.forEach((dot, idx) => {
+        dot.setAttribute('aria-selected', String(idx === activeDeckIdx));
+      });
+
+      if (skillsActiveLabel && skillLabels[activeDeckIdx]) {
+        skillsActiveLabel.textContent = skillLabels[activeDeckIdx];
+      }
+    };
+
+    const goToDeckCard = (targetIdx, direction = 1) => {
+      const total = deckCards.length;
+      const nextIdx = ((targetIdx % total) + total) % total;
+      if (nextIdx === activeDeckIdx || shiftLock) return;
+
+      const outgoingCard = deckCards[activeDeckIdx];
+      if (!prefersReducedMotion && outgoingCard) {
+        shiftLock = true;
+        const shiftClass = direction >= 0 ? 'is-shifting-next' : 'is-shifting-prev';
+        outgoingCard.classList.add(shiftClass);
+
+        setTimeout(() => {
+          activeDeckIdx = nextIdx;
+          outgoingCard.classList.remove(shiftClass);
+          updateStackPositions();
+          resetDeckProgress();
+          shiftLock = false;
+        }, 210);
+      } else {
+        activeDeckIdx = nextIdx;
+        updateStackPositions();
+        resetDeckProgress();
+      }
+    };
+
+    const startDeckAuto = () => {
+      if (deckTimer) clearInterval(deckTimer);
+      if (isDeckPaused) return;
+      deckTimer = setInterval(() => {
+        goToDeckCard(activeDeckIdx + 1, 1);
+      }, 6000);
+    };
+
+    const syncDeckPlayBtn = () => {
+      if (!skillsPlayToggle) return;
+      skillsPlayToggle.setAttribute('aria-pressed', String(isDeckPaused));
+      const icon = skillsPlayToggle.querySelector('i');
+      const label = skillsPlayToggle.querySelector('span');
+      if (icon) icon.className = isDeckPaused ? 'fas fa-play' : 'fas fa-pause';
+      if (label) label.textContent = isDeckPaused ? 'Putar' : 'Jeda';
+      if (skillsProgressFill) {
+        skillsProgressFill.classList.toggle('is-paused', isDeckPaused);
+        if (!isDeckPaused) skillsProgressFill.classList.add('is-running');
+      }
+    };
+
+    // Role Tabs & Bottom Dots
+    [...skillRoleTabs, ...skillDotBtns].forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-skill-idx'));
+        if (Number.isNaN(idx) || idx === activeDeckIdx) return;
+        const dir = idx > activeDeckIdx ? 1 : -1;
+        goToDeckCard(idx, dir);
+        startDeckAuto();
+      });
+    });
+
+    if (skillsPrevBtn) {
+      skillsPrevBtn.addEventListener('click', () => {
+        goToDeckCard(activeDeckIdx - 1, -1);
+        startDeckAuto();
+      });
+    }
+
+    if (skillsNextBtn) {
+      skillsNextBtn.addEventListener('click', () => {
+        goToDeckCard(activeDeckIdx + 1, 1);
+        startDeckAuto();
+      });
+    }
+
+    if (skillsPlayToggle) {
+      skillsPlayToggle.addEventListener('click', () => {
+        isDeckPaused = !isDeckPaused;
+        syncDeckPlayBtn();
+        startDeckAuto();
+      });
+    }
+
+    // Clicking a peeking card behind promotes it to the front
+    deckCards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (idx === activeDeckIdx) return;
+        e.preventDefault();
+        goToDeckCard(idx, 1);
+        startDeckAuto();
+      });
+
+      // Clicking or focusing any Tech Stack pill updates its spotlight context inside the card
+      const spotlight = card.querySelector('[data-spotlight]');
+      const pills = card.querySelectorAll('.deck-tech-pill');
+      pills.forEach(pill => {
+        const activatePill = () => {
+          pills.forEach(p => {
+            const isMatch = p === pill;
+            p.classList.toggle('is-active', isMatch);
+            p.setAttribute('aria-pressed', String(isMatch));
+          });
+          if (spotlight) {
+            const tagEl = spotlight.querySelector('.spotlight-tag');
+            const textEl = spotlight.querySelector('.spotlight-text');
+            const techTitle = pill.querySelector('span')?.textContent || '';
+            const techContext = pill.getAttribute('data-context') || '';
+            if (tagEl) tagEl.textContent = techTitle;
+            if (textEl) textEl.textContent = techContext;
+          }
+        };
+
+        pill.addEventListener('click', (e) => {
+          if (idx !== activeDeckIdx) return;
+          e.stopPropagation();
+          activatePill();
         });
       });
     });
+
+    // Touch / pointer swipe support across cards
+    skillsDeck.addEventListener('pointerdown', (e) => {
+      pointerStartX = e.clientX;
+    });
+
+    skillsDeck.addEventListener('pointerup', (e) => {
+      if (pointerStartX === null) return;
+      const deltaX = e.clientX - pointerStartX;
+      pointerStartX = null;
+      if (Math.abs(deltaX) >= 48) {
+        goToDeckCard(activeDeckIdx + (deltaX < 0 ? 1 : -1), deltaX < 0 ? 1 : -1);
+        startDeckAuto();
+      }
+    });
+
+    // Pause auto-shift while pointer hovers or keyboard focus is inside the deck stage
+    if (skillsDeckStage) {
+      skillsDeckStage.addEventListener('mouseenter', () => {
+        if (deckTimer) clearInterval(deckTimer);
+        if (skillsProgressFill) skillsProgressFill.classList.add('is-paused');
+      });
+
+      skillsDeckStage.addEventListener('mouseleave', () => {
+        if (!isDeckPaused) {
+          if (skillsProgressFill) skillsProgressFill.classList.remove('is-paused');
+          startDeckAuto();
+        }
+      });
+    }
+
+    updateStackPositions();
+    syncDeckPlayBtn();
+    resetDeckProgress();
+    startDeckAuto();
   }
 
   // ===== 7. LIVE PREVIEW AUTO-SCROLL PAUSE / PLAY CONTROLS =====
