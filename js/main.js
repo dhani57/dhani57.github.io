@@ -387,6 +387,13 @@ document.addEventListener('DOMContentLoaded', () => {
     updateStackPositions();
     resetDeckProgress();
     startDeckAuto();
+
+    bgResumeListeners.push(() => {
+      if (!isDeckHovered && !prefersReducedMotion) {
+        resetDeckProgress();
+        startDeckAuto();
+      }
+    });
   }
 
   // ===== SHARED VERTICAL AUTO-SCROLLER (IMPLICIT HOVER PAUSE + FREE USER SCROLL) =====
@@ -824,8 +831,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevBeatState = new Array(filmBeats.length).fill(-1);
 
     let filmRafId = null;
+    let openRafId = null;
     let lastFilmTs = 0;
     let finishTimerId = null;
+    let openFocusTimerId = null;
     let cueSwapTimerId = null;
     let heroLandTimerId = null;
     let lastTriggerEl = null;
@@ -1094,16 +1103,43 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
+    const clearPendingFilmTimers = () => {
+      clearTimeout(finishTimerId);
+      clearTimeout(openFocusTimerId);
+      clearTimeout(cueSwapTimerId);
+      if (openRafId) {
+        cancelAnimationFrame(openRafId);
+        openRafId = null;
+      }
+    };
+
+    const restoreTriggerFocus = (landedOnHero) => {
+      if (landedOnHero) {
+        if (heroWatchBtn && typeof heroWatchBtn.focus === 'function') {
+          heroWatchBtn.focus({ preventScroll: true });
+        }
+        return;
+      }
+      const target = (lastTriggerEl && lastTriggerEl.isConnected && lastTriggerEl.getClientRects().length)
+        ? lastTriggerEl
+        : heroWatchBtn;
+      if (target && typeof target.focus === 'function') {
+        target.focus({ preventScroll: true });
+      }
+    };
+
     const finishOverlayCleanup = (landedOnHero) => {
       isFilmOpen = false;
       isFinishing = false;
       isCancelling = false;
+      isScrubbing = false;
+      clearPendingFilmTimers();
       setPlaying(false);
       setSoundEnabled(false);
-      clearTimeout(finishTimerId);
       document.body.classList.remove('is-film-open', 'is-film-unveiling');
-      filmOverlay.classList.remove('is-open', 'is-finishing');
+      filmOverlay.classList.remove('is-open', 'is-finishing', 'is-mounted');
       filmOverlay.setAttribute('aria-hidden', 'true');
+      resetFilmState();
       setBgSuspended(false);
 
       if (landedOnHero) {
@@ -1111,22 +1147,26 @@ document.addEventListener('DOMContentLoaded', () => {
         heroLandTimerId = setTimeout(() => {
           if (heroSection) heroSection.classList.remove('is-film-landed');
         }, 700);
-        if (heroWatchBtn && typeof heroWatchBtn.focus === 'function') {
-          heroWatchBtn.focus({ preventScroll: true });
-        }
-      } else if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-        lastTriggerEl.focus({ preventScroll: true });
+        restoreTriggerFocus(true);
       }
     };
 
     const closeFilmEarly = () => {
-      if (!isFilmOpen || isCancelling) return;
+      if (!isFilmOpen && !filmOverlay.classList.contains('is-open')) return;
+      if (isCancelling) return;
       isCancelling = true;
+      isFilmOpen = false;
+      isFinishing = false;
+      isScrubbing = false;
+      clearPendingFilmTimers();
       setPlaying(false);
       setSoundEnabled(false);
-      clearTimeout(finishTimerId);
-      document.body.classList.add('is-film-unveiling');
+      document.body.classList.remove('is-film-open', 'is-film-unveiling');
       filmOverlay.classList.remove('is-open', 'is-finishing');
+      filmOverlay.setAttribute('aria-hidden', 'true');
+      setBgSuspended(false);
+      restoreTriggerFocus(false);
+
       finishTimerId = setTimeout(() => {
         finishOverlayCleanup(false);
       }, prefersReducedMotion ? 160 : 390);
@@ -1144,6 +1184,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       document.body.classList.add('is-film-unveiling');
+      setBgSuspended(false);
       if (heroSection && !prefersReducedMotion) {
         heroSection.classList.add('is-film-landed');
       }
@@ -1162,9 +1203,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const cancelOutroIfActive = () => {
-      if (!isFinishing && !isCancelling) return;
+      if (!isFinishing || !isFilmOpen || isCancelling) return;
       isFinishing = false;
-      isCancelling = false;
       clearTimeout(finishTimerId);
       document.body.classList.remove('is-film-unveiling');
       filmOverlay.classList.remove('is-finishing');
@@ -1176,6 +1216,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const seekFilm = (targetMs) => {
+      if (!isFilmOpen || isCancelling) return;
       cancelOutroIfActive();
       filmMs = clamp(targetMs, 0, OUTRO_START_MS - 40);
       renderFrame(filmMs);
@@ -1199,36 +1240,43 @@ document.addEventListener('DOMContentLoaded', () => {
     const openFilm = (triggerEl) => {
       lastTriggerEl = triggerEl || document.activeElement;
       if (typeof setMenuOpen === 'function') setMenuOpen(false);
-      clearTimeout(finishTimerId);
+      clearPendingFilmTimers();
       isFinishing = false;
       isCancelling = false;
+      isScrubbing = false;
       isFilmOpen = true;
 
       resetFilmState();
-      filmOverlay.classList.remove('is-finishing');
+      filmOverlay.classList.remove('is-finishing', 'is-open');
       if (heroSection) heroSection.classList.remove('is-film-landed');
 
       // Suspend background page paint & scroller rAF loops during full-screen playback
       setBgSuspended(true);
       document.body.classList.remove('is-film-unveiling');
       document.body.classList.add('is-film-open');
-      filmOverlay.classList.add('is-open');
+      filmOverlay.classList.add('is-mounted');
       filmOverlay.setAttribute('aria-hidden', 'false');
       void filmOverlay.offsetWidth;
+      filmOverlay.classList.add('is-open');
 
       if (filmB1Photo && typeof filmB1Photo.decode === 'function') {
         filmB1Photo.decode().catch(() => {});
       }
 
-      requestAnimationFrame(() => {
-        if (!isFilmOpen) return;
+      openRafId = requestAnimationFrame(() => {
+        openRafId = null;
+        if (!isFilmOpen || isCancelling) return;
         ensureSvgLuts();
         renderFrame(0);
         setPlaying(true);
       });
 
       if (filmCloseBtn) {
-        setTimeout(() => filmCloseBtn.focus({ preventScroll: true }), 80);
+        openFocusTimerId = setTimeout(() => {
+          if (isFilmOpen && !isCancelling) {
+            filmCloseBtn.focus({ preventScroll: true });
+          }
+        }, 80);
       }
     };
 
@@ -1291,7 +1339,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       filmScrubber.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.film-cue-tick')) return;
+        if (!isFilmOpen || isCancelling || e.target.closest('.film-cue-tick')) return;
         isScrubbing = true;
         wasPlayingBeforeScrub = isPlaying;
         setPlaying(false);
@@ -1300,7 +1348,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       filmScrubber.addEventListener('pointermove', (e) => {
-        if (!isScrubbing) return;
+        if (!isScrubbing || !isFilmOpen || isCancelling) return;
         scrubFromPointer(e.clientX);
       });
 
@@ -1310,7 +1358,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (filmScrubber.hasPointerCapture(e.pointerId)) {
           filmScrubber.releasePointerCapture(e.pointerId);
         }
-        if (wasPlayingBeforeScrub) {
+        if (wasPlayingBeforeScrub && isFilmOpen && !isCancelling) {
           setPlaying(true);
         }
       };
@@ -1320,7 +1368,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.addEventListener('keydown', (e) => {
-      if (!isFilmOpen) return;
+      if (!isFilmOpen || isCancelling) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         closeFilmEarly();

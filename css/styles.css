@@ -3101,7 +3101,7 @@ main[id] {
   border: 0;
 }
 
-body.is-film-open {
+body.is-film-open:not(.is-film-unveiling) {
   overflow: hidden;
 }
 
@@ -3129,6 +3129,17 @@ body.is-film-open:not(.is-film-unveiling) main * {
   overflow: hidden;
   isolation: isolate;
   contain: layout style paint;
+}
+
+.film-overlay:not(.is-mounted) {
+  display: none;
+}
+
+.film-overlay:not(.is-open),
+.film-overlay:not(.is-open) *,
+.film-overlay.is-finishing,
+.film-overlay.is-finishing * {
+  pointer-events: none !important;
 }
 
 .film-overlay.is-open {
@@ -3333,9 +3344,13 @@ body.is-film-open:not(.is-film-unveiling) main * {
 .film-beat.is-visible {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
+  pointer-events: none;
   transform: translate3d(0, 0, 0) scale(1);
   z-index: 2;
+}
+
+.film-overlay.is-open:not(.is-finishing) .film-beat.is-visible {
+  pointer-events: auto;
 }
 
 .film-beat.is-leaving {
