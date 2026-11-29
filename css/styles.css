@@ -580,6 +580,55 @@ main[id] {
   }
 }
 
+/* Top-Left Organic Wave Corak */
+.hero-corner-corak {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(220px, 28vw, 410px);
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.hero-corak-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-corak-back {
+  fill: #0C0E14;
+  opacity: 0.12;
+}
+
+.hero-corak-front {
+  fill: #0C0E14;
+  opacity: 0.96;
+}
+
+.hero-corak-line {
+  stroke: #0C0E14;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.24;
+}
+
+:root[data-theme="dark"] .hero-corak-back {
+  fill: #FFFFFF;
+  opacity: 0.06;
+}
+
+:root[data-theme="dark"] .hero-corak-front {
+  fill: #050608;
+  opacity: 0.92;
+}
+
+:root[data-theme="dark"] .hero-corak-line {
+  stroke: #FFFFFF;
+  opacity: 0.14;
+}
+
 /* Subtle Architectural Dot Grid */
 .section-hero::before {
   content: "";
@@ -642,13 +691,7 @@ main[id] {
   inset: -12px;
   border-radius: 50%;
   border: 1px dashed var(--border-strong);
-  animation: slowSpin 38s linear infinite;
   pointer-events: none;
-}
-
-@keyframes slowSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
 
 .hero-avatar-frame {
@@ -660,12 +703,6 @@ main[id] {
   border: 6px solid var(--bg-surface);
   box-shadow: var(--shadow-hover), 0 0 0 1px var(--border-subtle);
   background: var(--bg-elevated);
-  animation: subtleLevitate 5.5s ease-in-out infinite;
-}
-
-@keyframes subtleLevitate {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
 }
 
 .hero-avatar-frame img {
@@ -680,70 +717,6 @@ main[id] {
   .hero-avatar-frame:hover img {
     transform: scale(1.03);
   }
-}
-
-/* Floating Stack Pills around Portrait */
-.orbit-chip {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border-radius: var(--r-pill);
-  background: var(--glass-bg-scrolled);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ink-strong);
-  pointer-events: none;
-  z-index: 2;
-  white-space: nowrap;
-}
-
-.orbit-chip i {
-  font-size: 0.95rem;
-}
-
-.orbit-chip--1 {
-  top: 10px;
-  left: -18px;
-  animation: floatChipA 4.6s ease-in-out infinite;
-}
-.orbit-chip--1 i { color: #087EA4; }
-
-.orbit-chip--2 {
-  top: 24px;
-  right: -22px;
-  animation: floatChipB 5.1s ease-in-out infinite;
-}
-.orbit-chip--2 i { color: #D97706; }
-
-.orbit-chip--3 {
-  bottom: 24px;
-  left: -20px;
-  animation: floatChipB 5.4s ease-in-out infinite;
-}
-.orbit-chip--3 i { color: #3776AB; }
-
-.orbit-chip--4 {
-  bottom: 10px;
-  right: -16px;
-  animation: floatChipA 4.8s ease-in-out infinite;
-}
-.orbit-chip--4 i { color: #059669; }
-
-@keyframes floatChipA {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes floatChipB {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
 }
 
 /* Right Column: Content */
@@ -4320,6 +4293,11 @@ body.is-film-open:not(.is-film-unveiling) main * {
   animation: slowSpin 38s linear infinite;
 }
 
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .film-b5-avatar {
   width: 100%;
   height: 100%;
@@ -4687,20 +4665,14 @@ body.is-film-open:not(.is-film-unveiling) main * {
 }
 
 @media (max-width: 640px) {
+  .hero-corner-corak {
+    width: clamp(160px, 44vw, 230px);
+  }
+
   .hero-portrait-stage {
     width: 236px;
     height: 236px;
   }
-
-  .orbit-chip {
-    padding: 5px 10px;
-    font-size: 0.6875rem;
-  }
-
-  .orbit-chip--1 { top: -4px; left: -8px; }
-  .orbit-chip--2 { top: 10px; right: -12px; }
-  .orbit-chip--3 { bottom: 10px; left: -12px; }
-  .orbit-chip--4 { bottom: -4px; right: -8px; }
 
   .hero-actions {
     flex-direction: column;
@@ -4813,9 +4785,6 @@ body.is-film-open:not(.is-film-unveiling) main * {
     scroll-behavior: auto;
   }
 
-  .hero-avatar-ring,
-  .hero-avatar-frame,
-  .orbit-chip,
   .status-dot,
   .skills-progress-fill,
   .film-map-ping,
