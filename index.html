@@ -72,6 +72,10 @@
 
             <div class="header-actions">
                 <span class="nav-clock tabular" id="nav-clock" aria-label="Waktu Indonesia Barat"></span>
+                <button type="button" class="header-film-btn" data-open-film aria-label="Tonton film showreel perkenalan portofolio">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                    <span>Film</span>
+                </button>
                 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ubah mode gelap atau terang" aria-pressed="false">
                     <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
@@ -96,10 +100,16 @@
             </ul>
             <div class="mobile-menu-footer">
                 <span class="nav-clock tabular" id="mobile-clock" aria-label="Waktu Indonesia Barat"></span>
-                <button type="button" class="btn-secondary" id="mobile-theme-toggle" style="padding: 8px 14px; font-size: 0.75rem;">
-                    <i class="fas fa-adjust" aria-hidden="true"></i>
-                    <span>Ubah Tema</span>
-                </button>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn-secondary" data-open-film style="padding: 8px 14px; font-size: 0.75rem;">
+                        <i class="fas fa-play" aria-hidden="true"></i>
+                        <span>Watch Film</span>
+                    </button>
+                    <button type="button" class="btn-secondary" id="mobile-theme-toggle" style="padding: 8px 14px; font-size: 0.75rem;">
+                        <i class="fas fa-adjust" aria-hidden="true"></i>
+                        <span>Ubah Tema</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -141,9 +151,17 @@
 
                 <!-- Right Column: Editorial Introduction -->
                 <div class="hero-content-col">
-                    <div class="availability-pill hero-stagger hero-stagger--1">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <span>Tersedia untuk proyek freelance &amp; posisi full-time</span>
+                    <div class="hero-top-meta hero-stagger hero-stagger--1">
+                        <div class="availability-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Tersedia untuk proyek freelance &amp; posisi full-time</span>
+                        </div>
+
+                        <button type="button" class="btn-watch-film" id="hero-watch-film" data-open-film aria-label="Putar film singkat perkenalan portofolio Ramadhani (24 detik)">
+                            <span class="film-play-dot" aria-hidden="true"><i class="fas fa-play"></i></span>
+                            <span>Watch Film</span>
+                            <span class="film-duration tabular">0:24</span>
+                        </button>
                     </div>
 
                     <h1 class="hero-name hero-stagger hero-stagger--2">Ramadhani Ahmad</h1>
@@ -1282,6 +1300,304 @@
             </div>
         </div>
     </footer>
+
+    <!-- ===== CONTINUOUS MOTION WATCH FILM OVERLAY ===== -->
+    <div class="film-overlay" id="film-overlay" role="dialog" aria-modal="true" aria-labelledby="film-dialog-title" aria-hidden="true">
+        <div class="film-bg-grid" id="film-grid-layer" aria-hidden="true"></div>
+        <div class="film-ambient-orb film-ambient-orb--a" id="film-glow-a" aria-hidden="true"></div>
+        <div class="film-ambient-orb film-ambient-orb--b" id="film-glow-b" aria-hidden="true"></div>
+        <div class="film-vignette" aria-hidden="true"></div>
+
+        <div class="film-shell">
+            <!-- Minimal Top HUD -->
+            <header class="film-hud-top">
+                <div class="film-top-identity">
+                    <span class="film-live-dot" aria-hidden="true"></span>
+                    <span class="film-top-name" translate="no">Ramadhani Ahmad</span>
+                    <span class="film-top-sep" aria-hidden="true">/</span>
+                    <span class="film-cue-label tabular" id="film-cue-label">Prolog</span>
+                </div>
+
+                <h2 class="sr-only" id="film-dialog-title">Motion Film Portofolio Ramadhani Ahmad</h2>
+
+                <div class="film-top-actions">
+                    <button type="button" class="film-ctrl-pill" id="film-sound-toggle" aria-pressed="false" aria-label="Nyalakan atau matikan musik ambient">
+                        <i class="fas fa-volume-mute" aria-hidden="true"></i>
+                        <span>Suara Mati</span>
+                    </button>
+                    <button type="button" class="film-close-btn" id="film-close" aria-label="Lewati film ke halaman utama">
+                        <span>Lewati</span>
+                        <span class="film-keycap" aria-hidden="true">ESC</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Continuous Spatial Motion Stage -->
+            <div class="film-motion-stage" id="film-stage">
+
+                <!-- BEAT 0 (0.0s - 5.4s): PROLOG KINETIC TYPOGRAPHY + NONFORMAL PORTRAIT -->
+                <div class="film-beat film-beat--0" data-film-beat="0" aria-hidden="true">
+                    <div class="film-b1-layout">
+                        <div class="film-b1-media">
+                            <svg class="film-b1-reticle" viewBox="0 0 360 420" fill="none" aria-hidden="true">
+                                <path class="film-b1-bracket" d="M 32 8 L 8 8 L 8 32 M 328 8 L 352 8 L 352 32 M 8 388 L 8 412 L 32 412 M 352 388 L 352 412 L 328 412" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <rect class="film-b1-frame-line" x="18" y="18" width="324" height="384" rx="18" stroke="currentColor" stroke-width="1" stroke-dasharray="1416"/>
+                            </svg>
+                            <div class="film-b1-photo-mask">
+                                <img src="assets/images/nonFormal.webp" alt="Ramadhani Ahmad di tepi pantai Lampung" width="3024" height="4032" class="film-b1-photo" id="film-b1-photo" loading="eager" decoding="async">
+                                <div class="film-b1-curtain" aria-hidden="true"></div>
+                            </div>
+                            <div class="film-b1-loc">
+                                <i class="fas fa-compass" aria-hidden="true"></i>
+                                <span class="tabular">Bandar Lampung - 5.45S 105.26E</span>
+                            </div>
+                        </div>
+
+                        <div class="film-b1-copy">
+                            <div class="film-mask-stack">
+                                <div class="film-mask-line"><span class="film-mask-inner film-mask-inner--1">Merancang kode</span></div>
+                                <div class="film-mask-line"><span class="film-mask-inner film-mask-inner--2">yang bekerja</span></div>
+                                <div class="film-mask-line"><span class="film-mask-inner film-mask-inner--3 film-accent-txt">dalam skala nyata.</span></div>
+                            </div>
+                            <div class="film-b1-rule" aria-hidden="true"></div>
+                            <div class="film-b1-meta">
+                                <p class="film-b1-bio">
+                                    Saya <strong>Ramadhani Ahmad</strong>, mahasiswa S1 Teknik Informatika Universitas Lampung dan lulusan Coding Camp Full-Stack Web Developer DBS Foundation 2026.
+                                </p>
+                                <div class="film-pill-row">
+                                    <span>Fullstack Web Developer</span>
+                                    <span>Universitas Lampung '23</span>
+                                    <span>DBS Foundation '26</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BEAT 1 (4.5s - 11.0s): TELKOMSEL KP SVG TELEMETRY PIPELINE -->
+                <div class="film-beat film-beat--1" data-film-beat="1" aria-hidden="true">
+                    <div class="film-b2-layout">
+                        <div class="film-b2-header">
+                            <span class="film-beat-kicker">Kerja Praktik - PT Telkomsel Branch Lampung</span>
+                            <h3 class="film-beat-headline">Jutaan Baris Data, Satu Peta Operasional.</h3>
+                        </div>
+
+                        <div class="film-b2-schematic">
+                            <svg class="film-b2-pipeline-svg" viewBox="0 0 820 220" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+                                <path d="M 150 72 C 265 26, 325 26, 410 110 C 495 194, 555 194, 670 148" class="film-pipe-base"/>
+                                <path d="M 150 148 C 265 194, 325 194, 410 110 C 495 26, 555 26, 670 72" class="film-pipe-base"/>
+                                <path id="film-pipe-path-a" d="M 150 72 C 265 26, 325 26, 410 110 C 495 194, 555 194, 670 148" class="film-pipe-active"/>
+                                <path id="film-pipe-path-b" d="M 150 148 C 265 194, 325 194, 410 110 C 495 26, 555 26, 670 72" class="film-pipe-active"/>
+
+                                <circle id="film-pipe-dot-1" cx="0" cy="0" r="5" class="film-pipe-dot"/>
+                                <circle id="film-pipe-dot-2" cx="0" cy="0" r="4" class="film-pipe-dot"/>
+                                <circle id="film-pipe-dot-3" cx="0" cy="0" r="5" class="film-pipe-dot film-pipe-dot--alt"/>
+                                <circle id="film-pipe-dot-4" cx="0" cy="0" r="4" class="film-pipe-dot film-pipe-dot--alt"/>
+
+                                <circle cx="744" cy="110" r="18" class="film-map-ping film-map-ping--1"/>
+                                <circle cx="744" cy="110" r="32" class="film-map-ping film-map-ping--2"/>
+                            </svg>
+
+                            <div class="film-b2-node film-b2-node--source">
+                                <span class="film-b2-node-icon" aria-hidden="true"><i class="fas fa-file-csv"></i></span>
+                                <strong>Impor .CSV Lokal</strong>
+                                <span>Validasi &amp; batch insert</span>
+                            </div>
+
+                            <div class="film-b2-core">
+                                <span class="film-b2-counter tabular" id="film-b2-counter">0</span>
+                                <span class="film-b2-unit">Baris Data Diproses</span>
+                                <span class="film-b2-speed tabular">
+                                    <i class="fas fa-bolt" aria-hidden="true"></i>
+                                    <span>Waktu eksekusi 2-3 menit</span>
+                                </span>
+                            </div>
+
+                            <div class="film-b2-node film-b2-node--map">
+                                <span class="film-b2-node-icon" aria-hidden="true"><i class="fas fa-map-marked-alt"></i></span>
+                                <strong>OpenStreetMap</strong>
+                                <span>Peta internal Lampung</span>
+                            </div>
+                        </div>
+
+                        <p class="film-b2-foot">
+                            Peran sebagai <strong>Backend Web Developer</strong> - membangun sistem internal admin dengan performa unggah cepat &amp; pemetaan geografis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- BEAT 2 (10.0s - 16.6s): PRODUK NYATA AKTIF (KOPERASI & MERS) -->
+                <div class="film-beat film-beat--2" data-film-beat="2" aria-hidden="true">
+                    <div class="film-b3-layout">
+                        <div class="film-b3-header">
+                            <span class="film-beat-kicker">Karya Produksi Aktif</span>
+                            <h3 class="film-beat-headline">Dari Koperasi Kampus hingga Layanan Medis Rumah Sakit.</h3>
+                        </div>
+
+                        <div class="film-b3-stage">
+                            <div class="film-b3-browser">
+                                <div class="film-b3-chrome">
+                                    <div class="film-b3-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                                    <span class="film-b3-domain" translate="no">koperasiftunila.com</span>
+                                    <span class="film-b3-role-tag">Full-Stack Solo</span>
+                                </div>
+                                <div class="film-b3-viewport">
+                                    <img src="assets/koperasiSimpanPinjam/landingPage1.png" alt="Preview sistem koperasiftunila.com" width="1917" height="911" class="film-b3-shot" id="film-koperasi-shot" loading="eager" decoding="async">
+                                    <div class="film-b3-caption">Simpan Pinjam Koperasi Wira Usaha Tekno FT Unila</div>
+                                </div>
+                            </div>
+
+                            <div class="film-b3-mers">
+                                <div class="film-b3-mers-head">
+                                    <div class="film-b3-mers-id">
+                                        <i class="fas fa-notes-medical" aria-hidden="true"></i>
+                                        <span translate="no">mers-rsryacudu.com</span>
+                                    </div>
+                                    <span class="film-b3-role-tag">Tim 2 Full-Stack</span>
+                                </div>
+                                <h4 class="film-b3-mers-title">Medication Errors Report System</h4>
+                                <p class="film-b3-mers-sub">RSUD Mayjend. H.M. Ryacudu Kotabumi - didukung HETI Project Unila</p>
+
+                                <div class="film-b3-mers-flow">
+                                    <div class="film-b3-flow-step film-b3-flow-step--1">
+                                        <span class="film-b3-flow-num tabular">01</span>
+                                        <span class="film-b3-flow-name">Unit Layanan Medis</span>
+                                        <span class="film-b3-flow-state">Input Insiden</span>
+                                    </div>
+                                    <div class="film-b3-flow-step film-b3-flow-step--2">
+                                        <span class="film-b3-flow-num tabular">02</span>
+                                        <span class="film-b3-flow-name">Tim Mutu &amp; Farmasi</span>
+                                        <span class="film-b3-flow-state">Telaah Dosis</span>
+                                    </div>
+                                    <div class="film-b3-flow-step film-b3-flow-step--3">
+                                        <span class="film-b3-flow-num tabular">03</span>
+                                        <span class="film-b3-flow-name">Pimpinan RSUD</span>
+                                        <span class="film-b3-flow-state">Terverifikasi</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="film-b3-stack" translate="no">
+                            <span>Laravel</span>
+                            <span>Inertia.js</span>
+                            <span>React</span>
+                            <span>Blade</span>
+                            <span>Tailwind CSS</span>
+                            <span>MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BEAT 3 (15.8s - 20.8s): ASISTEN LAB & DUAL COUNTER-MOTION RIBBONS -->
+                <div class="film-beat film-beat--3" data-film-beat="3" aria-hidden="true">
+                    <div class="film-b4-layout">
+                        <div class="film-b4-header">
+                            <span class="film-beat-kicker">Asisten Lab Komputer &amp; Full-Stack Craft</span>
+                            <h3 class="film-beat-headline">Berbagi Ilmu di Lab, Merakit Produk End-to-End.</h3>
+                            <p class="film-b4-sub">
+                                Membimbing praktikan Jurusan Teknik Informatika Universitas Lampung serta pengabdian masyarakat - menerjemahkan konsep UI/UX hingga layanan backend yang andal.
+                            </p>
+                        </div>
+
+                        <div class="film-b4-ribbons" aria-hidden="true">
+                            <div class="film-ribbon-mask">
+                                <div class="film-ribbon-track" id="film-ribbon-top">
+                                    <span>Struktur Data</span>
+                                    <span>Basis Data Lanjut</span>
+                                    <span>Rekayasa Perangkat Lunak</span>
+                                    <span>Pemrograman Web</span>
+                                    <span>Jaringan Komputer</span>
+                                    <span>Sistem Operasi</span>
+                                    <span>Struktur Data</span>
+                                    <span>Basis Data Lanjut</span>
+                                    <span>Rekayasa Perangkat Lunak</span>
+                                    <span>Pemrograman Web</span>
+                                    <span>Jaringan Komputer</span>
+                                    <span>Sistem Operasi</span>
+                                </div>
+                            </div>
+
+                            <div class="film-ribbon-mask">
+                                <div class="film-ribbon-track film-ribbon-track--accent" id="film-ribbon-bot" translate="no">
+                                    <span>Figma UI/UX</span>
+                                    <span>React &amp; Next.js</span>
+                                    <span>Vue.js</span>
+                                    <span>Laravel &amp; PHP</span>
+                                    <span>Node.js &amp; Python</span>
+                                    <span>MySQL &amp; PostgreSQL</span>
+                                    <span>Git Workflow</span>
+                                    <span>Figma UI/UX</span>
+                                    <span>React &amp; Next.js</span>
+                                    <span>Vue.js</span>
+                                    <span>Laravel &amp; PHP</span>
+                                    <span>Node.js &amp; Python</span>
+                                    <span>MySQL &amp; PostgreSQL</span>
+                                    <span>Git Workflow</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BEAT 4 (19.8s - 24.0s): KONVERGENSI & MORPH KE HERO SECTION -->
+                <div class="film-beat film-beat--4" data-film-beat="4" aria-hidden="true">
+                    <div class="film-b5-layout">
+                        <div class="film-b5-portal">
+                            <div class="film-b5-ring" aria-hidden="true"></div>
+                            <div class="film-b5-avatar">
+                                <img src="assets/images/PasFoto.jpg" alt="Pas foto Ramadhani Ahmad" width="1884" height="2471" loading="eager" decoding="async">
+                            </div>
+                        </div>
+
+                        <div class="film-b5-copy">
+                            <h3 class="film-b5-headline">Terstruktur. Cepat. Siap Berkontribusi.</h3>
+                            <p class="film-b5-sub">Ramadhani Ahmad - Membuka halaman utama portofolio</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Continuous Scrub Timeline -->
+            <footer class="film-hud-bottom">
+                <div class="film-scrubber-wrap">
+                    <div class="film-scrubber" id="film-scrubber" role="slider" tabindex="0" aria-label="Garis waktu motion film" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+                        <div class="film-scrubber-track">
+                            <div class="film-scrubber-fill" id="film-scrubber-fill"></div>
+                        </div>
+                        <div class="film-scrubber-head" id="film-scrubber-head" aria-hidden="true"></div>
+                        <div class="film-cue-ticks" aria-hidden="true">
+                            <button type="button" class="film-cue-tick" data-cue-sec="0" title="Prolog"></button>
+                            <button type="button" class="film-cue-tick" data-cue-sec="4.8" title="Telkomsel KP"></button>
+                            <button type="button" class="film-cue-tick" data-cue-sec="10.2" title="Karya Aktif"></button>
+                            <button type="button" class="film-cue-tick" data-cue-sec="16.0" title="Ekosistem &amp; Lab"></button>
+                            <button type="button" class="film-cue-tick" data-cue-sec="20.0" title="Menuju Hero"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="film-bottom-row">
+                    <div class="film-bottom-controls">
+                        <button type="button" class="film-transport-btn film-transport-btn--play" id="film-play-pause" aria-pressed="false" aria-label="Jeda atau lanjutkan motion film">
+                            <i class="fas fa-pause" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="film-transport-btn" id="film-restart" aria-label="Putar ulang motion film">
+                            <i class="fas fa-redo" aria-hidden="true"></i>
+                        </button>
+                        <span class="film-eq" id="film-eq" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span>
+                        </span>
+                    </div>
+
+                    <div class="film-bottom-meta">
+                        <span class="film-shortcuts" aria-hidden="true">Spasi Jeda &bull; &larr; &rarr; Geser &bull; Esc Lewati</span>
+                        <span class="film-timecode tabular" id="film-timecode">00:00.0 / 00:24.0</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
 
     <!-- Sonner-style Toast Container -->
     <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
