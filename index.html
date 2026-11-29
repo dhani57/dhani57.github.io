@@ -63,10 +63,9 @@
             <nav class="site-nav" aria-label="Navigasi utama">
                 <ul class="nav-list">
                     <li><a href="#home" class="nav-link active">Home</a></li>
-                    <li><a href="#about" class="nav-link">Tentang</a></li>
                     <li><a href="#experience" class="nav-link">Pengalaman</a></li>
+                    <li><a href="#portfolio" class="nav-link">Karya</a></li>
                     <li><a href="#skills" class="nav-link">Keahlian</a></li>
-                    <li><a href="#portfolio" class="nav-link">Portofolio</a></li>
                     <li><a href="#contact" class="nav-link">Kontak</a></li>
                 </ul>
             </nav>
@@ -90,10 +89,9 @@
         <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
             <ul class="mobile-nav-list">
                 <li><a href="#home" class="mobile-nav-link">Home</a></li>
-                <li><a href="#about" class="mobile-nav-link">Tentang</a></li>
                 <li><a href="#experience" class="mobile-nav-link">Pengalaman</a></li>
+                <li><a href="#portfolio" class="mobile-nav-link">Karya</a></li>
                 <li><a href="#skills" class="mobile-nav-link">Keahlian</a></li>
-                <li><a href="#portfolio" class="mobile-nav-link">Portofolio</a></li>
                 <li><a href="#contact" class="mobile-nav-link">Kontak</a></li>
             </ul>
             <div class="mobile-menu-footer">
@@ -196,72 +194,6 @@
             </div>
         </section>
 
-        <!-- ===== ABOUT SECTION (BENTO EDITORIAL + DARK TELEMETRY BLOCK) ===== -->
-        <section id="about" class="section-about">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Tentang Saya</h2>
-                    <p class="section-subtitle">Latar belakang, prinsip kerja, dan fokus rekayasa perangkat lunak web.</p>
-                </div>
-
-                <div class="bento-about-grid">
-                    <article class="bento-bio-card">
-                        <div>
-                            <h3 class="bento-bio-lead">
-                                Membangun web yang terasa cepat, jelas secara visual, dan terawat hingga ke struktur kodenya.
-                            </h3>
-                            <p class="bento-bio-copy">
-                                Saya adalah pengembang web yang berfokus pada pembuatan antarmuka modern sekaligus arsitektur aplikasi yang handal - mulai dari landing page berkonversi tinggi, toko online interaktif, hingga dashboard pemantauan data bisnis.
-                            </p>
-                            <p class="bento-bio-copy">
-                                Dalam pengerjaan proyek, saya mengutamakan desain responsif mobile-first, penulisan semantic HTML, standar aksesibilitas keyboard dan kontras warna, serta efisiensi pemuatan aset agar halaman tetap ringan di berbagai perangkat.
-                            </p>
-                            <p class="bento-bio-copy">
-                                Saat ini saya terus memperdalam pengembangan ekosistem JavaScript modern, integrasi REST API, serta pengelolaan basis data relasional maupun dokumen untuk menghadirkan produk yang siap berkembang.
-                            </p>
-                        </div>
-
-                        <div class="bento-principles-row">
-                            <span class="principle-pill">Mobile-First UI</span>
-                            <span class="principle-pill">Semantic HTML &amp; WCAG</span>
-                            <span class="principle-pill">Modular Architecture</span>
-                            <span class="principle-pill">Git Workflow</span>
-                        </div>
-                    </article>
-
-                    <aside class="bento-metrics-card" aria-label="Ringkasan pencapaian dan kapabilitas">
-                        <div class="metrics-header">
-                            <span class="metrics-title" translate="no">ENGINEERING SNAPSHOT</span>
-                            <span class="status-dot" aria-hidden="true"></span>
-                        </div>
-
-                        <div class="metrics-grid">
-                            <div class="metric-cell">
-                                <span class="metric-num tabular">6+</span>
-                                <span class="metric-label">Proyek Selesai</span>
-                                <span class="metric-desc">E-commerce, dashboard analitik, platform CMS, dan e-learning</span>
-                            </div>
-                            <div class="metric-cell">
-                                <span class="metric-num tabular">20+</span>
-                                <span class="metric-label">Tech Stack</span>
-                                <span class="metric-desc">Dikelompokkan per bidang UI/UX, frontend, backend &amp; workflow</span>
-                            </div>
-                            <div class="metric-cell">
-                                <span class="metric-num tabular">100%</span>
-                                <span class="metric-label">Responsif</span>
-                                <span class="metric-desc">Tata letak adaptif untuk ponsel, tablet, dan monitor desktop</span>
-                            </div>
-                            <div class="metric-cell">
-                                <span class="metric-num tabular">AA+</span>
-                                <span class="metric-label">Aksesibilitas</span>
-                                <span class="metric-desc">Navigasi keyboard, kontras warna terjaga, dan animasi aman</span>
-                            </div>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
         <!-- ===== PENGALAMAN & PENDIDIKAN (POIN 5 PANDUAN PORTFOLIO) ===== -->
         <section id="experience" class="section-experience">
             <div class="container">
@@ -338,279 +270,11 @@
             </div>
         </section>
 
-        <!-- ===== KEAHLIAN & TECH STACK: STACKED CARD DECK BERGESER ===== -->
-        <section id="skills" class="section-skills" aria-labelledby="skills-heading">
-            <div class="container">
-                <div class="skills-topbar">
-                    <div class="section-header">
-                        <h2 class="section-title" id="skills-heading">Keahlian &amp; Tech Stack</h2>
-                        <p class="section-subtitle">Bidang keahlian utama beserta tech stack pendukungnya - kartu bergeser otomatis atau pilih keahlian untuk menelusuri detail.</p>
-                    </div>
-
-                    <div class="skills-controls-bar">
-                        <div class="skills-tabs" role="tablist" aria-label="Pilih bidang keahlian">
-                            <button type="button" class="skill-tab-btn" role="tab" aria-selected="true" data-skill-idx="0">UI/UX Designer</button>
-                            <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-idx="1">Frontend</button>
-                            <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-idx="2">Backend &amp; DB</button>
-                            <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-idx="3">Tools &amp; Workflow</button>
-                        </div>
-
-                        <div class="skills-nav-group" aria-label="Kontrol geser kartu keahlian">
-                            <button type="button" class="skills-nav-btn" id="skills-prev" aria-label="Keahlian sebelumnya">
-                                <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                            </button>
-                            <button type="button" class="skills-play-btn" id="skills-play-toggle" aria-pressed="false" aria-label="Jeda atau putar pergeseran otomatis kartu keahlian">
-                                <i class="fas fa-pause" aria-hidden="true"></i>
-                                <span>Jeda</span>
-                            </button>
-                            <button type="button" class="skills-nav-btn" id="skills-next" aria-label="Keahlian berikutnya">
-                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-deck-stage" id="skills-deck-stage">
-                    <div class="skills-deck" id="skills-deck" aria-live="polite">
-
-                        <!-- CARD 0: UI/UX DESIGNER -->
-                        <article class="skill-deck-card" data-card-idx="0" data-stack-pos="0" data-skill-theme="design" aria-hidden="false">
-                            <div class="skill-card-head">
-                                <div class="skill-role-badge">
-                                    <span class="skill-role-icon" aria-hidden="true"><i class="fas fa-pen-nib"></i></span>
-                                    <span class="skill-role-index tabular">01 / 04 - DESIGN &amp; PROTOTYPE</span>
-                                </div>
-                                <span class="skill-count-pill tabular">5 Keahlian &amp; Tools</span>
-                            </div>
-
-                            <div class="skill-card-body">
-                                <h3 class="skill-role-title">UI/UX Designer</h3>
-                                <p class="skill-role-desc">Merancang struktur informasi, wireframe, design system yang konsisten antara mode terang dan gelap, hingga prototipe interaktif sebelum tahap implementasi kode.</p>
-
-                                <div class="skill-tech-spotlight" data-spotlight>
-                                    <span class="spotlight-tag" translate="no">Figma</span>
-                                    <span class="spotlight-text">Wireframing, auto-layout komponen UI, dan prototipe antarmuka.</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-card-foot">
-                                <span class="skill-stack-caption">Tech Stack &amp; Metode UI/UX (klik untuk lihat peran):</span>
-                                <div class="skill-stack-pills">
-                                    <button type="button" class="deck-tech-pill is-active" data-tech="figma" data-context="Wireframing, auto-layout komponen UI, dan prototipe antarmuka." aria-pressed="true">
-                                        <i class="fab fa-figma" aria-hidden="true"></i>
-                                        <span translate="no">Figma</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="wireframe" data-context="Penyusunan alur halaman (user flow) dan hierarki visual sebelum coding." aria-pressed="false">
-                                        <i class="fas fa-object-group" aria-hidden="true"></i>
-                                        <span>Wireframing</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="designsystem" data-context="Token warna, tipografi, radius, dan skala spasi terstandar." aria-pressed="false">
-                                        <i class="fas fa-palette" aria-hidden="true"></i>
-                                        <span translate="no">Design System</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="prototype" data-context="Simulasi transisi mikro dan interaksi state tombol/kartu." aria-pressed="false">
-                                        <i class="fas fa-swatchbook" aria-hidden="true"></i>
-                                        <span>Prototyping</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="a11y" data-context="Kontras warna WCAG, navigasi keyboard, dan dukungan reduced-motion." aria-pressed="false">
-                                        <i class="fas fa-universal-access" aria-hidden="true"></i>
-                                        <span translate="no">WCAG A11y</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- CARD 1: FRONTEND DEVELOPER -->
-                        <article class="skill-deck-card" data-card-idx="1" data-stack-pos="1" data-skill-theme="frontend" aria-hidden="true">
-                            <div class="skill-card-head">
-                                <div class="skill-role-badge">
-                                    <span class="skill-role-icon" aria-hidden="true"><i class="fas fa-laptop-code"></i></span>
-                                    <span class="skill-role-index tabular">02 / 04 - CLIENT INTERFACE</span>
-                                </div>
-                                <span class="skill-count-pill tabular">8 Tech Stack</span>
-                            </div>
-
-                            <div class="skill-card-body">
-                                <h3 class="skill-role-title">Frontend Developer</h3>
-                                <p class="skill-role-desc">Mengubah rancangan UI menjadi antarmuka web yang cepat, responsif di seluruh perangkat, terstruktur semantik, dan terintegrasi langsung dengan data aplikasi.</p>
-
-                                <div class="skill-tech-spotlight" data-spotlight>
-                                    <span class="spotlight-tag" translate="no">React</span>
-                                    <span class="spotlight-text">Komponen UI reaktif pada aplikasi Koperasi FT Unila dan landing page.</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-card-foot">
-                                <span class="skill-stack-caption">Tech Stack Frontend (klik untuk lihat peran):</span>
-                                <div class="skill-stack-pills">
-                                    <button type="button" class="deck-tech-pill" data-tech="html5" data-context="Markup semantik terstruktur dan ramah SEO di seluruh proyek." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-html5" aria-hidden="true"></i>
-                                        <span translate="no">HTML5</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="css3" data-context="CSS Grid, Flexbox, token tema Light/Dark, dan animasi antarmuka." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-css3-alt" aria-hidden="true"></i>
-                                        <span translate="no">CSS3</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="javascript" data-context="Logika interaktif, manipulasi DOM, dan state cart pada Litera Store." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-js" aria-hidden="true"></i>
-                                        <span translate="no">JavaScript</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill is-active" data-tech="react" data-context="Komponen UI reaktif pada aplikasi Koperasi FT Unila dan landing page." aria-pressed="true" tabindex="-1">
-                                        <i class="fab fa-react" aria-hidden="true"></i>
-                                        <span translate="no">React</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="tailwind" data-context="Utility styling cepat dan konsisten di Koperasi FT Unila &amp; MERS." aria-pressed="false" tabindex="-1">
-                                        <i class="fas fa-wind" aria-hidden="true"></i>
-                                        <span translate="no">Tailwind CSS</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="vue" data-context="Antarmuka Dashboard Analytics dengan filter data dan grafik interaktif." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-vuejs" aria-hidden="true"></i>
-                                        <span translate="no">Vue.js</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="nextjs" data-context="Routing halaman terstruktur dan rendering cepat pada Learning Hub." aria-pressed="false" tabindex="-1">
-                                        <i class="fas fa-bolt" aria-hidden="true"></i>
-                                        <span translate="no">Next.js</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="bootstrap" data-context="Komponen tata letak responsif pada sistem web restoran." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-bootstrap" aria-hidden="true"></i>
-                                        <span translate="no">Bootstrap</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- CARD 2: BACKEND & DATABASE DEVELOPER -->
-                        <article class="skill-deck-card" data-card-idx="2" data-stack-pos="2" data-skill-theme="backend" aria-hidden="true">
-                            <div class="skill-card-head">
-                                <div class="skill-role-badge">
-                                    <span class="skill-role-icon" aria-hidden="true"><i class="fas fa-server"></i></span>
-                                    <span class="skill-role-index tabular">03 / 04 - SERVER &amp; DATA</span>
-                                </div>
-                                <span class="skill-count-pill tabular">8 Tech Stack</span>
-                            </div>
-
-                            <div class="skill-card-body">
-                                <h3 class="skill-role-title">Backend &amp; Database Engineer</h3>
-                                <p class="skill-role-desc">Merancang logika bisnis, autentikasi hak akses berjenjang (RBAC), REST API, dan arsitektur basis data relasional maupun dokumen yang handal untuk sistem produksi.</p>
-
-                                <div class="skill-tech-spotlight" data-spotlight>
-                                    <span class="spotlight-tag" translate="no">Laravel</span>
-                                    <span class="spotlight-text">Framework utama pada sistem produksi Koperasi FT Unila dan MERS RSUD Kotabumi.</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-card-foot">
-                                <span class="skill-stack-caption">Tech Stack Backend &amp; Data (klik untuk lihat peran):</span>
-                                <div class="skill-stack-pills">
-                                    <button type="button" class="deck-tech-pill is-active" data-tech="laravel" data-context="Framework utama pada sistem produksi Koperasi FT Unila dan MERS RSUD Kotabumi." aria-pressed="true" tabindex="-1">
-                                        <i class="fab fa-laravel" aria-hidden="true"></i>
-                                        <span translate="no">Laravel</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="inertia" data-context="Menghubungkan controller Laravel dengan React secara mulus di Koperasi FT Unila." aria-pressed="false" tabindex="-1">
-                                        <i class="fas fa-link" aria-hidden="true"></i>
-                                        <span translate="no">Inertia.js</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="php" data-context="Pengembangan sisi server aplikasi web dan kustomisasi tema Blog CMS." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-php" aria-hidden="true"></i>
-                                        <span translate="no">PHP</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="nodejs" data-context="Runtime JavaScript server dan layanan REST API modular." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-node-js" aria-hidden="true"></i>
-                                        <span translate="no">Node.js</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="python" data-context="Otomasi scripting dan pemrosesan data terstruktur." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-python" aria-hidden="true"></i>
-                                        <span translate="no">Python</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="mysql" data-context="Basis data relasional dengan kunci asing ketat untuk transaksi keuangan &amp; rumah sakit." aria-pressed="false" tabindex="-1">
-                                        <i class="fas fa-database" aria-hidden="true"></i>
-                                        <span translate="no">MySQL</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="postgresql" data-context="Kueri terstruktur kompleks dan agregasi laporan analitik." aria-pressed="false" tabindex="-1">
-                                        <i class="fas fa-database" aria-hidden="true"></i>
-                                        <span translate="no">PostgreSQL</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="mongodb" data-context="Skema dokumen fleksibel untuk modul kursus di E-Learning Hub." aria-pressed="false" tabindex="-1">
-                                        <i class="fas fa-leaf" aria-hidden="true"></i>
-                                        <span translate="no">MongoDB</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-
-                        <!-- CARD 3: TOOLS, COLLABORATION & WORKFLOW -->
-                        <article class="skill-deck-card" data-card-idx="3" data-stack-pos="3" data-skill-theme="tools" aria-hidden="true">
-                            <div class="skill-card-head">
-                                <div class="skill-role-badge">
-                                    <span class="skill-role-icon" aria-hidden="true"><i class="fas fa-toolbox"></i></span>
-                                    <span class="skill-role-index tabular">04 / 04 - WORKFLOW &amp; QA</span>
-                                </div>
-                                <span class="skill-count-pill tabular">5 Tools</span>
-                            </div>
-
-                            <div class="skill-card-body">
-                                <h3 class="skill-role-title">Tools, Git &amp; Workflow</h3>
-                                <p class="skill-role-desc">Menjaga kolaborasi tim 2 orang hingga proyek mandiri tetap terkontrol lewat version control, pengujian endpoint API, serta pengelolaan CMS &amp; rilis statis.</p>
-
-                                <div class="skill-tech-spotlight" data-spotlight>
-                                    <span class="spotlight-tag" translate="no">Git</span>
-                                    <span class="spotlight-text">Branching fitur, pull request, dan sinkronisasi kode tim 2 orang.</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-card-foot">
-                                <span class="skill-stack-caption">Tools Kerja Sehari-hari (klik untuk lihat peran):</span>
-                                <div class="skill-stack-pills">
-                                    <button type="button" class="deck-tech-pill is-active" data-tech="git" data-context="Branching fitur, pull request, dan sinkronisasi kode tim 2 orang." aria-pressed="true" tabindex="-1">
-                                        <i class="fab fa-git-alt" aria-hidden="true"></i>
-                                        <span translate="no">Git</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="github" data-context="Manajemen repositori, dokumentasi proyek, dan deployment GitHub Pages." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-github" aria-hidden="true"></i>
-                                        <span translate="no">GitHub</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="vscode" data-context="Editor utama dengan ekstensi linting, formatting, dan terminal terintegrasi." aria-pressed="false" tabindex="-1">
-                                        <i class="fas fa-code" aria-hidden="true"></i>
-                                        <span translate="no">VS Code</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="postman" data-context="Pengujian endpoint API, header otentikasi, dan skema respons JSON." aria-pressed="false" tabindex="-1">
-                                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                                        <span translate="no">Postman</span>
-                                    </button>
-                                    <button type="button" class="deck-tech-pill" data-tech="wordpress" data-context="Pengelolaan konten terstruktur, custom post type, dan optimasi tema Blog CMS." aria-pressed="false" tabindex="-1">
-                                        <i class="fab fa-wordpress" aria-hidden="true"></i>
-                                        <span translate="no">WordPress</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-
-                    </div>
-
-                    <div class="skills-deck-footer">
-                        <div class="skills-progress-wrap">
-                            <span class="skills-active-label" id="skills-active-label">01 / 04 - UI/UX Designer</span>
-                            <div class="skills-progress-track" aria-hidden="true">
-                                <div class="skills-progress-fill is-running" id="skills-progress-fill"></div>
-                            </div>
-                        </div>
-
-                        <div class="skills-dots" role="tablist" aria-label="Indikator kartu keahlian">
-                            <button type="button" class="skill-dot-btn" data-skill-idx="0" aria-selected="true" aria-label="Tampilkan keahlian UI/UX Designer"></button>
-                            <button type="button" class="skill-dot-btn" data-skill-idx="1" aria-selected="false" aria-label="Tampilkan keahlian Frontend Developer"></button>
-                            <button type="button" class="skill-dot-btn" data-skill-idx="2" aria-selected="false" aria-label="Tampilkan keahlian Backend dan Database"></button>
-                            <button type="button" class="skill-dot-btn" data-skill-idx="3" aria-selected="false" aria-label="Tampilkan keahlian Tools dan Workflow"></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- ===== SELECTED WORKS: 2 PROYEK UNGGULAN (ALTERNATING LIVE AUTO-SCROLL PREVIEWS) ===== -->
         <section id="portfolio" class="section-works">
             <div class="container">
                 <div class="section-header section-header--center">
-                    <h2 class="section-title">Karya Terpilih</h2>
+                    <h2 class="section-title">Work Result</h2>
                     <p class="section-subtitle">Dua aplikasi web produksi nyata - arahkan kursor atau klik tautan domain untuk mengunjungi langsung website aslinya.</p>
                 </div>
 
@@ -1202,35 +866,270 @@
             </div>
         </section>
 
-        <!-- ===== STANDAR KUALITAS KODE (POIN 6 PANDUAN PORTFOLIO) ===== -->
-        <section class="section-quality">
+        <!-- ===== KEAHLIAN & TECH STACK: STACKED CARD DECK BERGESER ===== -->
+        <section id="skills" class="section-skills" aria-labelledby="skills-heading">
             <div class="container">
-                <div class="section-header section-header--center">
-                    <h2 class="section-title">Standar Kualitas Kode</h2>
-                    <p class="section-subtitle">Prinsip rekayasa perangkat lunak yang menjaga aplikasi tetap cepat, terawat, dan ramah bagi setiap pengguna.</p>
+                <div class="skills-topbar">
+                    <div class="section-header">
+                        <h2 class="section-title" id="skills-heading">Keahlian &amp; Tech Stack</h2>
+                        <p class="section-subtitle">Bidang keahlian utama beserta tech stack pendukungnya - kartu bergeser otomatis atau pilih keahlian untuk menelusuri detail.</p>
+                    </div>
+
+                    <div class="skills-controls-bar">
+                        <div class="skills-tabs" role="tablist" aria-label="Pilih bidang keahlian">
+                            <button type="button" class="skill-tab-btn" role="tab" aria-selected="true" data-skill-idx="0">UI/UX Designer</button>
+                            <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-idx="1">Frontend</button>
+                            <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-idx="2">Backend &amp; DB</button>
+                            <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-idx="3">Tools &amp; Workflow</button>
+                        </div>
+
+                        <div class="skills-nav-group" aria-label="Kontrol geser kartu keahlian">
+                            <button type="button" class="skills-nav-btn" id="skills-prev" aria-label="Keahlian sebelumnya">
+                                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="skills-play-btn" id="skills-play-toggle" aria-pressed="false" aria-label="Jeda atau putar pergeseran otomatis kartu keahlian">
+                                <i class="fas fa-pause" aria-hidden="true"></i>
+                                <span>Jeda</span>
+                            </button>
+                            <button type="button" class="skills-nav-btn" id="skills-next" aria-label="Keahlian berikutnya">
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="quality-grid">
-                    <article class="quality-item">
-                        <div class="quality-icon" aria-hidden="true"><i class="fas fa-code-branch"></i></div>
-                        <h3>Git Workflow &amp; Dokumentasi</h3>
-                        <p>Riwayat commit terstruktur, branching rapi, dan panduan instalasi README yang jelas di GitHub.</p>
-                    </article>
-                    <article class="quality-item">
-                        <div class="quality-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
-                        <h3>Arsitektur Modular</h3>
-                        <p>Pemisahan tanggung jawab kode, komponen yang dapat digunakan ulang, dan penamaan variabel yang konsisten.</p>
-                    </article>
-                    <article class="quality-item">
-                        <div class="quality-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
-                        <h3>Performa &amp; Efisiensi</h3>
-                        <p>Dimensi gambar eksplisit untuk mencegah pergeseran tata letak (CLS) serta animasi berbasis GPU compositor.</p>
-                    </article>
-                    <article class="quality-item">
-                        <div class="quality-icon" aria-hidden="true"><i class="fas fa-universal-access"></i></div>
-                        <h3>Aksesibilitas (WCAG)</h3>
-                        <p>HTML semantik, fokus keyboard yang jelas, rasio kontras tinggi, dan dukungan preferensi pengurangan gerak.</p>
-                    </article>
+                <div class="skills-deck-stage" id="skills-deck-stage">
+                    <div class="skills-deck" id="skills-deck" aria-live="polite">
+
+                        <!-- CARD 0: UI/UX DESIGNER -->
+                        <article class="skill-deck-card" data-card-idx="0" data-stack-pos="0" data-skill-theme="design" aria-hidden="false">
+                            <div class="skill-card-head">
+                                <div class="skill-role-badge">
+                                    <span class="skill-role-icon" aria-hidden="true"><i class="fas fa-pen-nib"></i></span>
+                                    <span class="skill-role-index tabular">01 / 04 - DESIGN &amp; PROTOTYPE</span>
+                                </div>
+                                <span class="skill-count-pill tabular">5 Keahlian &amp; Tools</span>
+                            </div>
+
+                            <div class="skill-card-body">
+                                <h3 class="skill-role-title">UI/UX Designer</h3>
+                                <p class="skill-role-desc">Merancang struktur informasi, wireframe, design system yang konsisten antara mode terang dan gelap, hingga prototipe interaktif sebelum tahap implementasi kode.</p>
+
+                                <div class="skill-tech-spotlight" data-spotlight>
+                                    <span class="spotlight-tag" translate="no">Figma</span>
+                                    <span class="spotlight-text">Wireframing, auto-layout komponen UI, dan prototipe antarmuka.</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-card-foot">
+                                <span class="skill-stack-caption">Tech Stack &amp; Metode UI/UX (klik untuk lihat peran):</span>
+                                <div class="skill-stack-pills">
+                                    <button type="button" class="deck-tech-pill is-active" data-tech="figma" data-context="Wireframing, auto-layout komponen UI, dan prototipe antarmuka." aria-pressed="true">
+                                        <i class="fab fa-figma" aria-hidden="true"></i>
+                                        <span translate="no">Figma</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="wireframe" data-context="Penyusunan alur halaman (user flow) dan hierarki visual sebelum coding." aria-pressed="false">
+                                        <i class="fas fa-object-group" aria-hidden="true"></i>
+                                        <span>Wireframing</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="designsystem" data-context="Token warna, tipografi, radius, dan skala spasi terstandar." aria-pressed="false">
+                                        <i class="fas fa-palette" aria-hidden="true"></i>
+                                        <span translate="no">Design System</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="prototype" data-context="Simulasi transisi mikro dan interaksi state tombol/kartu." aria-pressed="false">
+                                        <i class="fas fa-swatchbook" aria-hidden="true"></i>
+                                        <span>Prototyping</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="a11y" data-context="Kontras warna WCAG, navigasi keyboard, dan dukungan reduced-motion." aria-pressed="false">
+                                        <i class="fas fa-universal-access" aria-hidden="true"></i>
+                                        <span translate="no">WCAG A11y</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- CARD 1: FRONTEND DEVELOPER -->
+                        <article class="skill-deck-card" data-card-idx="1" data-stack-pos="1" data-skill-theme="frontend" aria-hidden="true">
+                            <div class="skill-card-head">
+                                <div class="skill-role-badge">
+                                    <span class="skill-role-icon" aria-hidden="true"><i class="fas fa-laptop-code"></i></span>
+                                    <span class="skill-role-index tabular">02 / 04 - CLIENT INTERFACE</span>
+                                </div>
+                                <span class="skill-count-pill tabular">8 Tech Stack</span>
+                            </div>
+
+                            <div class="skill-card-body">
+                                <h3 class="skill-role-title">Frontend Developer</h3>
+                                <p class="skill-role-desc">Mengubah rancangan UI menjadi antarmuka web yang cepat, responsif di seluruh perangkat, terstruktur semantik, dan terintegrasi langsung dengan data aplikasi.</p>
+
+                                <div class="skill-tech-spotlight" data-spotlight>
+                                    <span class="spotlight-tag" translate="no">React</span>
+                                    <span class="spotlight-text">Komponen UI reaktif pada aplikasi Koperasi FT Unila dan landing page.</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-card-foot">
+                                <span class="skill-stack-caption">Tech Stack Frontend (klik untuk lihat peran):</span>
+                                <div class="skill-stack-pills">
+                                    <button type="button" class="deck-tech-pill" data-tech="html5" data-context="Markup semantik terstruktur dan ramah SEO di seluruh proyek." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-html5" aria-hidden="true"></i>
+                                        <span translate="no">HTML5</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="css3" data-context="CSS Grid, Flexbox, token tema Light/Dark, dan animasi antarmuka." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-css3-alt" aria-hidden="true"></i>
+                                        <span translate="no">CSS3</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="javascript" data-context="Logika interaktif, manipulasi DOM, dan state cart pada Litera Store." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-js" aria-hidden="true"></i>
+                                        <span translate="no">JavaScript</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill is-active" data-tech="react" data-context="Komponen UI reaktif pada aplikasi Koperasi FT Unila dan landing page." aria-pressed="true" tabindex="-1">
+                                        <i class="fab fa-react" aria-hidden="true"></i>
+                                        <span translate="no">React</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="tailwind" data-context="Utility styling cepat dan konsisten di Koperasi FT Unila &amp; MERS." aria-pressed="false" tabindex="-1">
+                                        <i class="fas fa-wind" aria-hidden="true"></i>
+                                        <span translate="no">Tailwind CSS</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="vue" data-context="Antarmuka Dashboard Analytics dengan filter data dan grafik interaktif." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-vuejs" aria-hidden="true"></i>
+                                        <span translate="no">Vue.js</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="nextjs" data-context="Routing halaman terstruktur dan rendering cepat pada Learning Hub." aria-pressed="false" tabindex="-1">
+                                        <i class="fas fa-bolt" aria-hidden="true"></i>
+                                        <span translate="no">Next.js</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="bootstrap" data-context="Komponen tata letak responsif pada sistem web restoran." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-bootstrap" aria-hidden="true"></i>
+                                        <span translate="no">Bootstrap</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- CARD 2: BACKEND & DATABASE DEVELOPER -->
+                        <article class="skill-deck-card" data-card-idx="2" data-stack-pos="2" data-skill-theme="backend" aria-hidden="true">
+                            <div class="skill-card-head">
+                                <div class="skill-role-badge">
+                                    <span class="skill-role-icon" aria-hidden="true"><i class="fas fa-server"></i></span>
+                                    <span class="skill-role-index tabular">03 / 04 - SERVER &amp; DATA</span>
+                                </div>
+                                <span class="skill-count-pill tabular">8 Tech Stack</span>
+                            </div>
+
+                            <div class="skill-card-body">
+                                <h3 class="skill-role-title">Backend &amp; Database Engineer</h3>
+                                <p class="skill-role-desc">Merancang logika bisnis, autentikasi hak akses berjenjang (RBAC), REST API, dan arsitektur basis data relasional maupun dokumen yang handal untuk sistem produksi.</p>
+
+                                <div class="skill-tech-spotlight" data-spotlight>
+                                    <span class="spotlight-tag" translate="no">Laravel</span>
+                                    <span class="spotlight-text">Framework utama pada sistem produksi Koperasi FT Unila dan MERS RSUD Kotabumi.</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-card-foot">
+                                <span class="skill-stack-caption">Tech Stack Backend &amp; Data (klik untuk lihat peran):</span>
+                                <div class="skill-stack-pills">
+                                    <button type="button" class="deck-tech-pill is-active" data-tech="laravel" data-context="Framework utama pada sistem produksi Koperasi FT Unila dan MERS RSUD Kotabumi." aria-pressed="true" tabindex="-1">
+                                        <i class="fab fa-laravel" aria-hidden="true"></i>
+                                        <span translate="no">Laravel</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="inertia" data-context="Menghubungkan controller Laravel dengan React secara mulus di Koperasi FT Unila." aria-pressed="false" tabindex="-1">
+                                        <i class="fas fa-link" aria-hidden="true"></i>
+                                        <span translate="no">Inertia.js</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="php" data-context="Pengembangan sisi server aplikasi web dan kustomisasi tema Blog CMS." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-php" aria-hidden="true"></i>
+                                        <span translate="no">PHP</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="nodejs" data-context="Runtime JavaScript server dan layanan REST API modular." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-node-js" aria-hidden="true"></i>
+                                        <span translate="no">Node.js</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="python" data-context="Otomasi scripting dan pemrosesan data terstruktur." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-python" aria-hidden="true"></i>
+                                        <span translate="no">Python</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="mysql" data-context="Basis data relasional dengan kunci asing ketat untuk transaksi keuangan &amp; rumah sakit." aria-pressed="false" tabindex="-1">
+                                        <i class="fas fa-database" aria-hidden="true"></i>
+                                        <span translate="no">MySQL</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="postgresql" data-context="Kueri terstruktur kompleks dan agregasi laporan analitik." aria-pressed="false" tabindex="-1">
+                                        <i class="fas fa-database" aria-hidden="true"></i>
+                                        <span translate="no">PostgreSQL</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="mongodb" data-context="Skema dokumen fleksibel untuk modul kursus di E-Learning Hub." aria-pressed="false" tabindex="-1">
+                                        <i class="fas fa-leaf" aria-hidden="true"></i>
+                                        <span translate="no">MongoDB</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- CARD 3: TOOLS, COLLABORATION & WORKFLOW -->
+                        <article class="skill-deck-card" data-card-idx="3" data-stack-pos="3" data-skill-theme="tools" aria-hidden="true">
+                            <div class="skill-card-head">
+                                <div class="skill-role-badge">
+                                    <span class="skill-role-icon" aria-hidden="true"><i class="fas fa-toolbox"></i></span>
+                                    <span class="skill-role-index tabular">04 / 04 - WORKFLOW &amp; QA</span>
+                                </div>
+                                <span class="skill-count-pill tabular">5 Tools</span>
+                            </div>
+
+                            <div class="skill-card-body">
+                                <h3 class="skill-role-title">Tools, Git &amp; Workflow</h3>
+                                <p class="skill-role-desc">Menjaga kolaborasi tim 2 orang hingga proyek mandiri tetap terkontrol lewat version control, pengujian endpoint API, serta pengelolaan CMS &amp; rilis statis.</p>
+
+                                <div class="skill-tech-spotlight" data-spotlight>
+                                    <span class="spotlight-tag" translate="no">Git</span>
+                                    <span class="spotlight-text">Branching fitur, pull request, dan sinkronisasi kode tim 2 orang.</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-card-foot">
+                                <span class="skill-stack-caption">Tools Kerja Sehari-hari (klik untuk lihat peran):</span>
+                                <div class="skill-stack-pills">
+                                    <button type="button" class="deck-tech-pill is-active" data-tech="git" data-context="Branching fitur, pull request, dan sinkronisasi kode tim 2 orang." aria-pressed="true" tabindex="-1">
+                                        <i class="fab fa-git-alt" aria-hidden="true"></i>
+                                        <span translate="no">Git</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="github" data-context="Manajemen repositori, dokumentasi proyek, dan deployment GitHub Pages." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-github" aria-hidden="true"></i>
+                                        <span translate="no">GitHub</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="vscode" data-context="Editor utama dengan ekstensi linting, formatting, dan terminal terintegrasi." aria-pressed="false" tabindex="-1">
+                                        <i class="fas fa-code" aria-hidden="true"></i>
+                                        <span translate="no">VS Code</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="postman" data-context="Pengujian endpoint API, header otentikasi, dan skema respons JSON." aria-pressed="false" tabindex="-1">
+                                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                        <span translate="no">Postman</span>
+                                    </button>
+                                    <button type="button" class="deck-tech-pill" data-tech="wordpress" data-context="Pengelolaan konten terstruktur, custom post type, dan optimasi tema Blog CMS." aria-pressed="false" tabindex="-1">
+                                        <i class="fab fa-wordpress" aria-hidden="true"></i>
+                                        <span translate="no">WordPress</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <div class="skills-deck-footer">
+                        <div class="skills-progress-wrap">
+                            <span class="skills-active-label" id="skills-active-label">01 / 04 - UI/UX Designer</span>
+                            <div class="skills-progress-track" aria-hidden="true">
+                                <div class="skills-progress-fill is-running" id="skills-progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="skills-dots" role="tablist" aria-label="Indikator kartu keahlian">
+                            <button type="button" class="skill-dot-btn" data-skill-idx="0" aria-selected="true" aria-label="Tampilkan keahlian UI/UX Designer"></button>
+                            <button type="button" class="skill-dot-btn" data-skill-idx="1" aria-selected="false" aria-label="Tampilkan keahlian Frontend Developer"></button>
+                            <button type="button" class="skill-dot-btn" data-skill-idx="2" aria-selected="false" aria-label="Tampilkan keahlian Backend dan Database"></button>
+                            <button type="button" class="skill-dot-btn" data-skill-idx="3" aria-selected="false" aria-label="Tampilkan keahlian Tools dan Workflow"></button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

@@ -931,149 +931,7 @@ main[id] {
   }
 }
 
-/* ===== 6. ABOUT BENTO & TELEMETRY (ONLY 1 PHOTO SITE-WIDE) ===== */
-.section-about {
-  padding: var(--s-9) 0;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.bento-about-grid {
-  display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  gap: var(--s-5);
-  align-items: stretch;
-}
-
-.bento-bio-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-lg);
-  padding: var(--s-6);
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.bento-bio-lead {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--ink-strong);
-  text-wrap: balance;
-  margin-bottom: var(--s-4);
-}
-
-.bento-bio-copy {
-  font-size: var(--text-body);
-  color: var(--ink-muted);
-  line-height: 1.7;
-  max-width: 65ch;
-  text-wrap: pretty;
-  margin-bottom: var(--s-4);
-}
-
-.bento-bio-copy:last-of-type {
-  margin-bottom: var(--s-5);
-}
-
-.bento-principles-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.principle-pill {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--ink-muted);
-  background: var(--bg-elevated);
-  padding: 5px 12px;
-  border-radius: var(--r-pill);
-}
-
-/* Right Dark Contrast Telemetry Bento */
-.bento-metrics-card {
-  background: var(--bg-dark-band);
-  color: #F8FAFC;
-  border: 1px solid var(--border-dark);
-  border-radius: var(--r-lg);
-  padding: var(--s-6);
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.metrics-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--s-5);
-  padding-bottom: var(--s-3);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.metrics-title {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: #9CA3AF;
-  letter-spacing: 0.04em;
-}
-
-.metrics-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-4);
-}
-
-.metric-cell {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--r-md);
-  padding: var(--s-4);
-  transition: border-color 180ms ease, background-color 180ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .metric-cell:hover {
-    border-color: rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.07);
-  }
-}
-
-.metric-num {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-  color: #FFFFFF;
-  margin-bottom: 4px;
-}
-
-.metric-label {
-  display: block;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: #E2E8F0;
-  margin-bottom: 2px;
-}
-
-.metric-desc {
-  display: block;
-  font-size: var(--text-xs);
-  color: #94A3B8;
-  line-height: 1.4;
-}
-
-/* ===== 7. EXPERIENCE & EDUCATION TIMELINE (POIN 5) ===== */
+/* ===== 6. EXPERIENCE & EDUCATION TIMELINE (POIN 5) ===== */
 .section-experience {
   padding: var(--s-9) 0;
   border-top: 1px solid var(--border-subtle);
@@ -2543,65 +2401,10 @@ main[id] {
   }
 }
 
-/* ===== 11. STANDAR KUALITAS KODE (POIN 6) ===== */
-.section-quality {
-  padding: var(--s-8) 0;
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.quality-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s-4);
-}
-
-.quality-item {
-  padding: var(--s-5);
-  background: var(--bg-page);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-md);
-  transition: transform 180ms var(--ease-out), border-color 160ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .quality-item:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-strong);
-  }
-}
-
-.quality-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--r-xs);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  color: var(--accent);
-  margin-bottom: var(--s-3);
-}
-
-.quality-item h3 {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--ink-strong);
-  margin-bottom: 4px;
-}
-
-.quality-item p {
-  font-size: var(--text-xs);
-  color: var(--ink-muted);
-  line-height: 1.55;
-}
-
-/* ===== 12. CONTACT SECTION (STATIC DIRECT HUB & CHANNELS) ===== */
+/* ===== 11. CONTACT SECTION (STATIC DIRECT HUB & CHANNELS) ===== */
 .section-contact {
   padding: var(--s-9) 0;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .contact-bento {
@@ -2932,7 +2735,6 @@ main[id] {
     justify-content: center;
   }
 
-  .bento-about-grid,
   .experience-columns,
   .work-showcase-row,
   .work-showcase-row--reversed,
@@ -2944,10 +2746,6 @@ main[id] {
   .work-showcase-row--reversed .work-preview-col,
   .work-showcase-row--reversed .work-info-col {
     order: initial;
-  }
-
-  .quality-grid {
-    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -2996,8 +2794,6 @@ main[id] {
     justify-content: center;
   }
 
-  .metrics-grid,
-  .quality-grid,
   .contact-channels-grid,
   .kp-visi-misi,
   .kp-board-grid,
