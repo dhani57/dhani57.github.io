@@ -1,21 +1,38 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Litera Store — E-Commerce Book Website | Portofolio</title>
+    <meta name="theme-color" content="#F6F7FA" id="theme-color-meta">
+    <title>Litera Store — E-Commerce Book Website | Ramadhani Ahmad</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            var meta = document.getElementById('theme-color-meta');
+            if (meta) meta.setAttribute('content', '#0B0D12');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;700&family=Newsreader:ital,wght@0,400;1,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/project-detail.css">
 </head>
 <body>
-    <!-- ===== HEADER ===== -->
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
     <header class="site-header" id="site-header">
         <div class="header-inner">
-            <a href="index.html#home" class="site-logo">Ramadhani<span>.</span></a>
+            <a href="index.html#home" class="site-logo" translate="no">Ramadhani<span class="logo-dot" aria-hidden="true"></span></a>
             <nav class="site-nav" aria-label="Navigasi utama">
                 <ul class="nav-list">
                     <li><a href="index.html#home" class="nav-link">Home</a></li>
@@ -27,10 +44,13 @@
                 </ul>
             </nav>
             <div class="header-actions">
-                <span class="nav-clock" id="nav-clock" aria-label="Waktu WIB"></span>
-                <a href="index.html#contact" class="btn-header-cta">Let's Talk</a>
+                <span class="nav-clock tabular" id="nav-clock" aria-label="Waktu Indonesia Barat"></span>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ubah mode gelap atau terang" aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <a href="index.html#contact" class="btn-header-cta">Hubungi</a>
             </div>
-            <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -45,227 +65,214 @@
                 <li><a href="index.html#portfolio" class="mobile-nav-link">Portofolio</a></li>
                 <li><a href="index.html#contact" class="mobile-nav-link">Kontak</a></li>
             </ul>
+            <div class="mobile-menu-footer">
+                <span class="nav-clock tabular" id="mobile-clock" aria-label="Waktu Indonesia Barat"></span>
+                <button type="button" class="btn-secondary" id="mobile-theme-toggle" style="padding: 8px 14px; font-size: 0.75rem;">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                    <span>Ubah Tema</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Project Header -->
-    <section class="project-header">
-        <div class="container">
-            <a href="index.html#portfolio" class="back-link">
-                <i class="fas fa-arrow-left"></i> Kembali ke Portofolio
-            </a>
-            <h1 class="project-title">Litera Store</h1>
-            <p class="project-subtitle">E-Commerce Book Website — Platform Belanja Buku Online Modern</p>
-            <div class="project-meta">
-                <div class="meta-item">
-                    <i class="fas fa-calendar"></i>
-                    <span>2024</span>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-tag"></i>
-                    <span>E-Commerce</span>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-code"></i>
-                    <span>HTML, CSS, JavaScript</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Image -->
-    <section class="project-showcase">
-        <div class="container">
-            <div class="showcase-image">
-                <img src="assets/images/Litera_store.png" alt="Litera Store — E-Commerce Book Website">
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Details -->
-    <section class="project-details">
-        <div class="container">
-            <div class="details-grid">
-                <div class="details-main">
-                    <h2>Tentang Project</h2>
-                    <p>
-                        Litera Store adalah platform e-commerce yang dirancang khusus untuk penjualan buku online. 
-                        Website ini menyediakan pengalaman berbelanja buku yang modern dan user-friendly, 
-                        memudahkan pengguna untuk mencari, menelusuri, dan membeli buku favorit mereka.
-                    </p>
-                    
-                    <h3>Fitur Utama</h3>
-                    <ul class="feature-list">
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <div>
-                                <strong>Katalog Buku Lengkap</strong>
-                                <p>Sistem katalog yang terorganisir dengan kategori dan filter pencarian</p>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <div>
-                                <strong>Shopping Cart</strong>
-                                <p>Keranjang belanja interaktif dengan update real-time</p>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <div>
-                                <strong>Detail Produk</strong>
-                                <p>Informasi lengkap setiap buku termasuk deskripsi, penulis, dan review</p>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <div>
-                                <strong>Responsive Design</strong>
-                                <p>Tampilan optimal di semua perangkat (desktop, tablet, mobile)</p>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <div>
-                                <strong>User Authentication</strong>
-                                <p>Sistem login dan registrasi untuk pengguna</p>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <div>
-                                <strong>Search & Filter</strong>
-                                <p>Pencarian cepat dengan filter berdasarkan kategori, harga, dan rating</p>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <h3>Teknologi yang Digunakan</h3>
-                    <div class="tech-stack">
-                        <div class="tech-item">
-                            <i class="fab fa-html5"></i>
-                            <span>HTML5</span>
-                        </div>
-                        <div class="tech-item">
-                            <i class="fab fa-css3-alt"></i>
-                            <span>CSS3</span>
-                        </div>
-                        <div class="tech-item">
-                            <i class="fab fa-js"></i>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="tech-item">
-                            <i class="fas fa-database"></i>
-                            <span>Local Storage</span>
-                        </div>
+    <main id="main-content">
+        <section class="project-header">
+            <div class="container">
+                <a href="index.html#portfolio" class="back-link">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    <span>Kembali ke Portofolio</span>
+                </a>
+                <h1 class="project-title">Litera Store</h1>
+                <p class="project-subtitle">E-Commerce Book Website — Platform Belanja Buku Online Modern</p>
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-calendar" aria-hidden="true"></i>
+                        <span>2024</span>
                     </div>
-
-                    <h3>Tantangan & Solusi</h3>
-                    <div class="challenge-section">
-                        <div class="challenge-item">
-                            <h4><i class="fas fa-exclamation-triangle"></i> Tantangan</h4>
-                            <p>Membuat sistem keranjang belanja yang persistent tanpa backend</p>
-                            <h4><i class="fas fa-lightbulb"></i> Solusi</h4>
-                            <p>Menggunakan Local Storage untuk menyimpan data keranjang belanja, sehingga data tetap tersimpan meskipun halaman di-refresh</p>
-                        </div>
-                        <div class="challenge-item">
-                            <h4><i class="fas fa-exclamation-triangle"></i> Tantangan</h4>
-                            <p>Membuat tampilan yang menarik dan responsif di semua perangkat</p>
-                            <h4><i class="fas fa-lightbulb"></i> Solusi</h4>
-                            <p>Menggunakan CSS Grid dan Flexbox dengan pendekatan mobile-first design</p>
-                        </div>
+                    <div class="meta-item">
+                        <i class="fas fa-tag" aria-hidden="true"></i>
+                        <span>E-Commerce</span>
                     </div>
-
-                    <h3>Hasil & Pembelajaran</h3>
-                    <p>
-                        Melalui project ini, saya berhasil mengembangkan pemahaman yang lebih dalam tentang:
-                    </p>
-                    <ul class="learning-list">
-                        <li>Manipulasi DOM dengan JavaScript</li>
-                        <li>Penggunaan Local Storage untuk data persistence</li>
-                        <li>Implementasi responsive design dengan CSS</li>
-                        <li>Pengelolaan state aplikasi tanpa framework</li>
-                        <li>User experience design untuk e-commerce</li>
-                    </ul>
-                </div>
-
-                <div class="details-sidebar">
-                    <div class="sidebar-card">
-                        <h3>Info Project</h3>
-                        <div class="info-list">
-                            <div class="info-item">
-                                <strong>Status</strong>
-                                <span class="status-badge completed">Selesai</span>
-                            </div>
-                            <div class="info-item">
-                                <strong>Tahun</strong>
-                                <span>2024</span>
-                            </div>
-                            <div class="info-item">
-                                <strong>Kategori</strong>
-                                <span>E-Commerce</span>
-                            </div>
-                            <div class="info-item">
-                                <strong>Platform</strong>
-                                <span>Web</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="sidebar-card">
-                        <h3>Links</h3>
-                        <div class="project-links">
-                            <a href="https://github.com/dhani57" target="_blank" rel="noopener" class="project-btn">
-                                <i class="fab fa-github"></i>
-                                View on GitHub
-                            </a>
-                            <a href="index.html#contact" class="project-btn secondary">
-                                <i class="fas fa-envelope"></i>
-                                Hubungi Saya
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="sidebar-card">
-                        <h3>Project Lainnya</h3>
-                        <div class="related-projects">
-                            <a href="project-landing-page.html" class="related-item">
-                                <i class="fas fa-mobile-alt"></i>
-                                <span>Landing Page</span>
-                            </a>
-                            <a href="project-dashboard.html" class="related-item">
-                                <i class="fas fa-chart-line"></i>
-                                <span>Dashboard Analytics</span>
-                            </a>
-                            <a href="project-restaurant.html" class="related-item">
-                                <i class="fas fa-utensils"></i>
-                                <span>Restaurant Website</span>
-                            </a>
-                        </div>
+                    <div class="meta-item" translate="no">
+                        <i class="fas fa-code" aria-hidden="true"></i>
+                        <span>HTML5, CSS3, JavaScript</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <h2>Tertarik dengan Project Saya?</h2>
-            <p>Mari diskusikan project Anda selanjutnya</p>
-            <a href="index.html#contact" class="btn-pill btn-pill--primary">Hubungi Saya</a>
-        </div>
-    </section>
+        <section class="project-showcase">
+            <div class="container">
+                <div class="showcase-image">
+                    <img src="assets/images/Litera_store.png" alt="Tampilan antarmuka Litera Store" width="1919" height="872" loading="eager" fetchpriority="high">
+                </div>
+            </div>
+        </section>
 
-    <!-- Footer -->
+        <section class="project-details">
+            <div class="container">
+                <div class="details-grid">
+                    <div class="details-main">
+                        <h2>Tentang Project</h2>
+                        <p>
+                            Litera Store adalah platform e-commerce yang dirancang khusus untuk penjualan buku online.
+                            Website ini menyediakan pengalaman berbelanja buku yang modern dan ramah pengguna,
+                            memudahkan pembaca untuk mencari, menelusuri, dan membeli buku favorit mereka.
+                        </p>
+
+                        <h3>Fitur Utama</h3>
+                        <ul class="feature-list">
+                            <li>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Katalog Buku Lengkap</strong>
+                                    <p>Sistem katalog yang terorganisir dengan kategori dan filter pencarian cepat.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Shopping Cart Persisten</strong>
+                                    <p>Keranjang belanja interaktif dengan pembaruan jumlah item dan total harga real-time.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Detail Produk Komprehensif</strong>
+                                    <p>Informasi lengkap setiap buku termasuk sinopsis, penulis, dan ringkasan ulasan.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Desain Responsif</strong>
+                                    <p>Tampilan optimal di perangkat ponsel, tablet, hingga monitor desktop.</p>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <h3>Teknologi yang Digunakan</h3>
+                        <div class="tech-stack">
+                            <div class="tech-item" translate="no">
+                                <i class="fab fa-html5" aria-hidden="true"></i>
+                                <span>HTML5</span>
+                            </div>
+                            <div class="tech-item" translate="no">
+                                <i class="fab fa-css3-alt" aria-hidden="true"></i>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="tech-item" translate="no">
+                                <i class="fab fa-js" aria-hidden="true"></i>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="tech-item" translate="no">
+                                <i class="fas fa-database" aria-hidden="true"></i>
+                                <span>LocalStorage</span>
+                            </div>
+                        </div>
+
+                        <h3>Tantangan &amp; Solusi</h3>
+                        <div class="challenge-section">
+                            <div class="challenge-item">
+                                <h4><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Tantangan</h4>
+                                <p>Membuat sistem keranjang belanja yang persisten tanpa ketergantungan backend server.</p>
+                                <h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Solusi</h4>
+                                <p>Memanfaatkan LocalStorage API untuk menyimpan dan menyinkronkan item keranjang secara instan di sisi klien.</p>
+                            </div>
+                            <div class="challenge-item">
+                                <h4><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Tantangan</h4>
+                                <p>Menjaga konsistensi kartu produk dan keterbacaan katalog di berbagai ukuran layar.</p>
+                                <h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Solusi</h4>
+                                <p>Menerapkan CSS Grid dan Flexbox dengan pendekatan mobile-first.</p>
+                            </div>
+                        </div>
+
+                        <h3>Hasil &amp; Pembelajaran</h3>
+                        <ul class="learning-list">
+                            <li>Manipulasi DOM efisien dengan JavaScript ES6+</li>
+                            <li>Persistensi state klien via LocalStorage</li>
+                            <li>Implementasi layout katalog responsif</li>
+                            <li>Pengelolaan alur UX transaksi e-commerce</li>
+                        </ul>
+                    </div>
+
+                    <aside class="details-sidebar">
+                        <div class="sidebar-card">
+                            <h3>Info Project</h3>
+                            <div class="info-list">
+                                <div class="info-item">
+                                    <strong>Status</strong>
+                                    <span class="status-badge completed">Selesai</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Tahun</strong>
+                                    <span class="tabular">2024</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Kategori</strong>
+                                    <span>E-Commerce</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Platform</strong>
+                                    <span>Web</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Tautan</h3>
+                            <div class="project-links">
+                                <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" class="project-btn">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>Lihat di GitHub</span>
+                                </a>
+                                <a href="index.html#contact" class="project-btn secondary">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    <span>Hubungi Saya</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Project Lainnya</h3>
+                            <div class="related-projects">
+                                <a href="project-dashboard.html" class="related-item">
+                                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                                    <span>Dashboard Analytics</span>
+                                </a>
+                                <a href="project-landing-page.html" class="related-item">
+                                    <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                                    <span>Landing Page</span>
+                                </a>
+                                <a href="project-restaurant.html" class="related-item">
+                                    <i class="fas fa-utensils" aria-hidden="true"></i>
+                                    <span>Restaurant Website</span>
+                                </a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Tertarik dengan Project Saya?</h2>
+                <p>Mari diskusikan kebutuhan proyek web Anda selanjutnya.</p>
+                <a href="index.html#contact" class="btn-primary">Hubungi Saya</a>
+            </div>
+        </section>
+    </main>
+
     <footer class="site-footer">
         <div class="container footer-inner">
-            <a href="index.html#home" class="site-logo site-logo--inverse">Ramadhani<span>.</span></a>
-            <p class="footer-copy">&copy; 2025 Ramadhani Ahmad. All rights reserved.</p>
-            <div class="footer-social">
-                <a href="https://github.com/dhani57" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon social-icon--inverse"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon social-icon--inverse"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon social-icon--inverse"><i class="fab fa-instagram"></i></a>
+            <a href="index.html#home" class="site-logo site-logo--footer" translate="no">Ramadhani<span class="logo-dot" aria-hidden="true"></span></a>
+            <p class="footer-copy">&copy; 2025 Ramadhani Ahmad. Dirancang dan dibangun dengan fokus pada performa, keterbacaan, dan ketelitian detail.</p>
+            <div class="footer-links">
+                <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-circle social-circle--footer"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-circle social-circle--footer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-circle social-circle--footer"><i class="fab fa-instagram" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>

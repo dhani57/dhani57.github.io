@@ -3,42 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F6F7FA" id="theme-color-meta">
     <title>Ramadhani Ahmad — Fullstack Web Developer Portfolio</title>
-    <meta name="description" content="Portofolio Ramadhani Ahmad — Fullstack Web Developer yang merancang dan membangun produk web modern, responsif, terukur, dan berorientasi pada hasil nyata.">
-    <meta name="keywords" content="Ramadhani Ahmad, Web Developer, Fullstack Developer, Frontend Developer, Portofolio, HTML, CSS, JavaScript, React, Vue, PHP, Tailwind">
+    <meta name="description" content="Portofolio Ramadhani Ahmad — Fullstack Web Developer yang merancang antarmuka presisi dan aplikasi web cepat, responsif, dan terukur.">
+    <meta name="keywords" content="Ramadhani Ahmad, Web Developer, Fullstack Developer, Frontend Developer, Portofolio, React, Vue, Next.js, JavaScript">
     <meta name="author" content="Ramadhani Ahmad">
 
     <!-- Open Graph / LinkedIn / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dhani57.github.io/">
     <meta property="og:title" content="Ramadhani Ahmad — Fullstack Web Developer">
-    <meta property="og:description" content="Membangun aplikasi web modern, responsif, dan ramah pengguna dengan arsitektur kode bersih.">
+    <meta property="og:description" content="Merancang antarmuka presisi dan sistem web modern yang cepat, responsif, dan ramah pengguna.">
     <meta property="og:image" content="assets/images/PasFoto.jpg">
 
     <!-- Twitter Card -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://dhani57.github.io/">
     <meta property="twitter:title" content="Ramadhani Ahmad — Fullstack Web Developer">
-    <meta property="twitter:description" content="Membangun aplikasi web modern, responsif, dan ramah pengguna dengan arsitektur kode bersih.">
+    <meta property="twitter:description" content="Merancang antarmuka presisi dan sistem web modern yang cepat, responsif, dan ramah pengguna.">
     <meta property="twitter:image" content="assets/images/PasFoto.jpg">
 
-    <!-- Google Fonts -->
+    <!-- Theme Hydration Guard (Prevents FOUC) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            var meta = document.getElementById('theme-color-meta');
+            if (meta) meta.setAttribute('content', '#0B0D12');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts: Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Newsreader:ital,wght@0,400;1,400;1,500&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <!-- Font Awesome Icons -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Stylesheet -->
+
+    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <!-- ===== FLOATING ISLAND HEADER ===== -->
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+    <!-- ===== FLOATING DOCK NAVIGATION ===== -->
     <header class="site-header" id="site-header">
         <div class="header-inner">
-            <a href="#home" class="site-logo">Ramadhani<span>.</span></a>
+            <a href="#home" class="site-logo" translate="no">Ramadhani<span class="logo-dot" aria-hidden="true"></span></a>
 
             <nav class="site-nav" aria-label="Navigasi utama">
                 <ul class="nav-list">
@@ -52,18 +72,21 @@
             </nav>
 
             <div class="header-actions">
-                <span class="nav-clock" id="nav-clock" aria-label="Waktu WIB"></span>
-                <a href="#contact" class="btn-header-cta">Let's Talk</a>
+                <span class="nav-clock tabular" id="nav-clock" aria-label="Waktu Indonesia Barat"></span>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ubah mode gelap atau terang" aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <a href="#contact" class="btn-header-cta">Hubungi</a>
             </div>
 
-            <button class="hamburger" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
         </div>
 
-        <!-- Mobile Navigation Menu -->
+        <!-- Mobile Drawer Navigation -->
         <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
             <ul class="mobile-nav-list">
                 <li><a href="#home" class="mobile-nav-link">Home</a></li>
@@ -73,90 +96,96 @@
                 <li><a href="#portfolio" class="mobile-nav-link">Portofolio</a></li>
                 <li><a href="#contact" class="mobile-nav-link">Kontak</a></li>
             </ul>
+            <div class="mobile-menu-footer">
+                <span class="nav-clock tabular" id="mobile-clock" aria-label="Waktu Indonesia Barat"></span>
+                <button type="button" class="btn-secondary" id="mobile-theme-toggle" style="padding: 8px 14px; font-size: 0.75rem;">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                    <span>Ubah Tema</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
 
-        <!-- ===== HERO SECTION (PAS FOTO DI KIRI DENGAN ANIMASI) ===== -->
+        <!-- ===== HERO SECTION (PAS FOTO DI KIRI + ANIMASI TERORKESTRASI) ===== -->
         <section id="home" class="section-hero">
             <div class="container hero-grid">
 
-                <!-- Left Column: PasFoto with Ambient Glow & Floating Animated Badges -->
+                <!-- Left Column: PasFoto Portrait (Satu-satunya Foto di Website) -->
                 <div class="hero-visual-col">
-                    <div class="hero-avatar-wrapper">
-                        <div class="hero-avatar-glow"></div>
-                        <div class="hero-avatar-aura"></div>
+                    <div class="hero-portrait-stage">
+                        <div class="hero-avatar-ambient" aria-hidden="true"></div>
+                        <div class="hero-avatar-ring" aria-hidden="true"></div>
                         <div class="hero-avatar-frame">
-                            <img src="assets/images/PasFoto.jpg" alt="Pas Foto Ramadhani Ahmad" loading="eager">
+                            <img src="assets/images/PasFoto.jpg" alt="Pas foto Ramadhani Ahmad" width="1884" height="2471" loading="eager" fetchpriority="high">
                         </div>
 
-                        <!-- Floating Animated Tech Badges -->
-                        <div class="floating-badge badge-react">
+                        <!-- Floating Stack Pills -->
+                        <div class="orbit-chip orbit-chip--1" translate="no" aria-hidden="true">
                             <i class="fab fa-react"></i>
                             <span>React</span>
                         </div>
-                        <div class="floating-badge badge-js">
+                        <div class="orbit-chip orbit-chip--2" translate="no" aria-hidden="true">
                             <i class="fab fa-js"></i>
                             <span>JavaScript</span>
                         </div>
-                        <div class="floating-badge badge-python">
+                        <div class="orbit-chip orbit-chip--3" translate="no" aria-hidden="true">
                             <i class="fab fa-python"></i>
                             <span>Python</span>
                         </div>
-                        <div class="floating-badge badge-fullstack">
+                        <div class="orbit-chip orbit-chip--4" translate="no" aria-hidden="true">
                             <i class="fas fa-layer-group"></i>
                             <span>Fullstack</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Hero Information -->
+                <!-- Right Column: Editorial Introduction -->
                 <div class="hero-content-col">
-                    <div class="hero-status-pill">
-                        <span class="status-dot"></span>
-                        <span>Tersedia untuk Proyek &amp; Full-time</span>
+                    <div class="availability-pill hero-stagger hero-stagger--1">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Tersedia untuk proyek freelance &amp; posisi full-time</span>
                     </div>
 
-                    <p class="hero-eyebrow">HALO, SAYA</p>
-                    <h1 class="hero-name">Ramadhani Ahmad</h1>
+                    <h1 class="hero-name hero-stagger hero-stagger--2">Ramadhani Ahmad</h1>
 
-                    <div class="hero-role-wrapper">
-                        <span class="hero-role-text">Fullstack Web Developer</span>
-                        <span class="hero-role-cursor">|</span>
+                    <div class="hero-role-row hero-stagger hero-stagger--3">
+                        <span>Peran:</span>
+                        <span class="hero-role-dynamic" id="hero-role-dynamic">Fullstack Web Developer</span>
                     </div>
 
-                    <p class="hero-description">
-                        Saya merancang dan membangun produk web berkinerja tinggi, responsif, dan mudah digunakan — memadukan arsitektur kode bersih dengan interaksi antarmuka yang intuitif.
+                    <p class="hero-value-prop hero-stagger hero-stagger--4">
+                        Merancang dan membangun aplikasi web yang cepat, responsif, dan terstruktur rapi untuk bisnis maupun produk digital — dari antarmuka interaktif hingga integrasi data.
                     </p>
 
-                    <div class="hero-actions">
+                    <div class="hero-actions hero-stagger hero-stagger--5">
                         <a href="#portfolio" class="btn-primary">
-                            <i class="fas fa-arrow-down"></i>
                             <span>Lihat Proyek</span>
+                            <i class="fas fa-arrow-down" aria-hidden="true"></i>
                         </a>
                         <a href="assets/images/PasFoto.jpg" class="btn-secondary" download="CV-Ramadhani-Ahmad.pdf">
-                            <i class="fas fa-file-download"></i>
+                            <i class="fas fa-file-download" aria-hidden="true"></i>
                             <span>Unduh CV</span>
                         </a>
-                        <button type="button" class="btn-copy-email" data-copy-email aria-label="Salin alamat email">
-                            <i class="far fa-copy"></i>
-                            <span>Salin Email</span>
+                        <button type="button" class="btn-copy-email" data-copy-email aria-label="Salin alamat email dhnahmad32@gmail.com">
+                            <i class="far fa-copy" aria-hidden="true"></i>
+                            <span class="copy-label">Salin Email</span>
                         </button>
                     </div>
 
-                    <div class="hero-social-list">
-                        <a href="https://github.com/dhani57" target="_blank" rel="noopener" aria-label="GitHub Ramadhani" class="social-pill-link">
-                            <i class="fab fa-github"></i>
+                    <div class="hero-social-row hero-stagger hero-stagger--5">
+                        <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" aria-label="GitHub Ramadhani Ahmad" class="social-circle">
+                            <i class="fab fa-github" aria-hidden="true"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener" aria-label="LinkedIn Ramadhani" class="social-pill-link">
-                            <i class="fab fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Ramadhani Ahmad" class="social-circle">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
                         </a>
-                        <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener" aria-label="Instagram Ramadhani" class="social-pill-link">
-                            <i class="fab fa-instagram"></i>
+                        <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ramadhani Ahmad" class="social-circle">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
                         </a>
-                        <a href="mailto:dhnahmad32@gmail.com" aria-label="Kirim Email Langsung" class="social-pill-link">
-                            <i class="fas fa-envelope"></i>
+                        <a href="mailto:dhnahmad32@gmail.com" aria-label="Kirim email ke dhnahmad32@gmail.com" class="social-circle">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
@@ -164,265 +193,311 @@
             </div>
         </section>
 
-        <!-- ===== ABOUT SECTION (FOTO HANYA 1 DI HERO, EDITORIAL + METRIK) ===== -->
+        <!-- ===== ABOUT SECTION (BENTO EDITORIAL + DARK TELEMETRY BLOCK) ===== -->
         <section id="about" class="section-about">
             <div class="container">
-                <div class="section-heading-wrap">
-                    <span class="section-category-badge"><i class="fas fa-user"></i> Tentang Saya</span>
-                    <h2 class="section-title">Dedikasi pada Kualitas Kode &amp; Hasil Nyata</h2>
+                <div class="section-header">
+                    <h2 class="section-title">Tentang Saya</h2>
+                    <p class="section-subtitle">Latar belakang, prinsip kerja, dan fokus rekayasa perangkat lunak web.</p>
                 </div>
 
-                <div class="about-editorial-wrap">
-                    <div class="about-narrative">
-                        <h3 class="about-lead-statement">
-                            Fokus pada rekayasa web yang bersih, performa kilat, dan pengalaman digital yang menyenangkan pengguna.
-                        </h3>
-                        <p class="body-text">
-                            Saya adalah seorang web developer dengan fokus kuat pada pengembangan aplikasi web modern yang fungsional, teruji, dan nyaman digunakan. Dari perancangan antarmuka landing page interaktif hingga aplikasi web kompleks dengan manajemen state persisten.
-                        </p>
-                        <p class="body-text">
-                            Dalam setiap proyek, saya memegang teguh standar <em>engineering best practices</em>: arsitektur modular, penulisan semantic HTML, styling responsif mobile-first, serta optimasi kecepatan muat halaman. Setiap baris kode ditulis dengan tujuan memberikan nilai tambah bagi bisnis dan kenyamanan pengguna.
-                        </p>
-                        <p class="body-text">
-                            Saya terus memperdalam eksplorasi teknologi fullstack modern, arsitektur REST API, dan integrasi basis data efisien untuk menghadirkan produk digital yang tahan masa depan.
-                        </p>
-                    </div>
+                <div class="bento-about-grid">
+                    <article class="bento-bio-card">
+                        <div>
+                            <h3 class="bento-bio-lead">
+                                Membangun web yang terasa cepat, jelas secara visual, dan terawat hingga ke struktur kodenya.
+                            </h3>
+                            <p class="bento-bio-copy">
+                                Saya adalah pengembang web yang berfokus pada pembuatan antarmuka modern sekaligus arsitektur aplikasi yang handal — mulai dari landing page berkonversi tinggi, toko online interaktif, hingga dashboard pemantauan data bisnis.
+                            </p>
+                            <p class="bento-bio-copy">
+                                Dalam pengerjaan proyek, saya mengutamakan desain responsif mobile-first, penulisan semantic HTML, standar aksesibilitas keyboard dan kontras warna, serta efisiensi pemuatan aset agar halaman tetap ringan di berbagai perangkat.
+                            </p>
+                            <p class="bento-bio-copy">
+                                Saat ini saya terus memperdalam pengembangan ekosistem JavaScript modern, integrasi REST API, serta pengelolaan basis data relasional maupun dokumen untuk menghadirkan produk yang siap berkembang.
+                            </p>
+                        </div>
 
-                    <!-- Highlight Stat Cards -->
-                    <div class="about-stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
-                            <span class="stat-number">6+</span>
-                            <span class="stat-label">Proyek Selesai</span>
-                            <span class="stat-sub">E-commerce, dashboard analitik, platform CMS, &amp; landing page</span>
+                        <div class="bento-principles-row">
+                            <span class="principle-pill">Mobile-First UI</span>
+                            <span class="principle-pill">Semantic HTML &amp; WCAG</span>
+                            <span class="principle-pill">Modular Architecture</span>
+                            <span class="principle-pill">Git Workflow</span>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-icon"><i class="fas fa-code"></i></div>
-                            <span class="stat-number">15+</span>
-                            <span class="stat-label">Teknologi Dikuasai</span>
-                            <span class="stat-sub">Frontend modern, backend modular, database, &amp; development tools</span>
+                    </article>
+
+                    <aside class="bento-metrics-card" aria-label="Ringkasan pencapaian dan kapabilitas">
+                        <div class="metrics-header">
+                            <span class="metrics-title" translate="no">ENGINEERING SNAPSHOT</span>
+                            <span class="status-dot" aria-hidden="true"></span>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-icon"><i class="fas fa-mobile-alt"></i></div>
-                            <span class="stat-number">100%</span>
-                            <span class="stat-label">Mobile-First Ready</span>
-                            <span class="stat-sub">Tampilan optimal dan responsif di smartphone, tablet, &amp; desktop</span>
+
+                        <div class="metrics-grid">
+                            <div class="metric-cell">
+                                <span class="metric-num tabular">6+</span>
+                                <span class="metric-label">Proyek Selesai</span>
+                                <span class="metric-desc">E-commerce, dashboard analitik, platform CMS, dan e-learning</span>
+                            </div>
+                            <div class="metric-cell">
+                                <span class="metric-num tabular">20</span>
+                                <span class="metric-label">Tech Stack</span>
+                                <span class="metric-desc">Frontend modern, backend, basis data, dan tools kolaborasi</span>
+                            </div>
+                            <div class="metric-cell">
+                                <span class="metric-num tabular">100%</span>
+                                <span class="metric-label">Responsif</span>
+                                <span class="metric-desc">Tata letak adaptif untuk ponsel, tablet, dan monitor desktop</span>
+                            </div>
+                            <div class="metric-cell">
+                                <span class="metric-num tabular">AA+</span>
+                                <span class="metric-label">Aksesibilitas</span>
+                                <span class="metric-desc">Navigasi keyboard, kontras warna terjaga, dan animasi aman</span>
+                            </div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-icon"><i class="fas fa-bolt"></i></div>
-                            <span class="stat-number">&lt;1s</span>
-                            <span class="stat-label">Performa Cepat</span>
-                            <span class="stat-sub">Struktur kode ringan, aksesibel, dan ramah optimasi SEO</span>
-                        </div>
-                    </div>
+                    </aside>
                 </div>
             </div>
         </section>
 
-        <!-- ===== PENGALAMAN & PENDIDIKAN (POIN 5 PANDUAN) ===== -->
+        <!-- ===== PENGALAMAN & PENDIDIKAN (POIN 5 PANDUAN PORTFOLIO) ===== -->
         <section id="experience" class="section-experience">
             <div class="container">
-                <div class="section-heading-wrap centered">
-                    <span class="section-category-badge"><i class="fas fa-history"></i> Rekam Jejak</span>
-                    <h2 class="section-title">Pengalaman &amp; Fondasi Akademik</h2>
-                    <p class="section-desc">Kombinasi pengalaman proyek praktis dan pembelajaran terstruktur di bidang rekayasa perangkat lunak.</p>
+                <div class="section-header section-header--center">
+                    <h2 class="section-title">Pengalaman &amp; Pendidikan</h2>
+                    <p class="section-subtitle">Kontribusi proyek praktis serta fondasi pendidikan di bidang teknologi informasi.</p>
                 </div>
 
-                <div class="experience-grid">
-                    
-                    <!-- Column 1: Pengalaman Proyek Praktik -->
-                    <div class="experience-column">
-                        <div class="experience-column-header">
-                            <i class="fas fa-briefcase"></i>
-                            <h3 class="experience-column-title">Pengalaman &amp; Proyek Praktik</h3>
-                        </div>
-                        <div class="timeline-list">
-                            <div class="timeline-item">
-                                <div class="timeline-meta">
-                                    <span class="timeline-period">2023 — Sekarang</span>
-                                    <span class="timeline-badge">Aktif</span>
+                <div class="experience-columns">
+                    <!-- Column 1: Pengalaman -->
+                    <div>
+                        <h3 class="exp-col-title">
+                            <i class="fas fa-briefcase" aria-hidden="true"></i>
+                            <span>Pengalaman &amp; Proyek Praktik</span>
+                        </h3>
+                        <div class="timeline-stack">
+                            <article class="timeline-card">
+                                <div class="timeline-top">
+                                    <span class="timeline-period tabular">2023 — Sekarang</span>
+                                    <span class="timeline-status">Aktif</span>
                                 </div>
                                 <h4 class="timeline-role">Freelance Web Developer</h4>
-                                <p class="timeline-institution">Proyek Mandiri &amp; Kolaborasi</p>
-                                <p class="timeline-desc">
-                                    Merancang dan membangun antarmuka web responsif, slicing desain Figma ke kode produksi siap pakai, serta mengintegrasikan sistem interaktif seperti shopping cart dan dashboard analitik.
+                                <p class="timeline-org">Proyek Mandiri &amp; Klien</p>
+                                <p class="timeline-summary">
+                                    Mengubah kebutuhan bisnis menjadi antarmuka web responsif, melakukan slicing desain ke HTML/CSS/JS modern, serta mengimplementasikan fitur interaktif seperti manajemen keranjang dan validasi formulir.
                                 </p>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-meta">
-                                    <span class="timeline-period">2024</span>
-                                    <span class="timeline-badge">Selesai</span>
+                            </article>
+
+                            <article class="timeline-card">
+                                <div class="timeline-top">
+                                    <span class="timeline-period tabular">2024</span>
+                                    <span class="timeline-status">Studi Kasus</span>
                                 </div>
-                                <h4 class="timeline-role">Frontend &amp; UI Implementation</h4>
-                                <p class="timeline-institution">Litera Store &amp; Analytic Suite</p>
-                                <p class="timeline-desc">
-                                    Memimpin pengembangan frontend platform katalog e-commerce buku dengan data persistence menggunakan LocalStorage dan arsitektur visualisasi data bisnis interaktif.
+                                <h4 class="timeline-role">Lead Frontend Implementation</h4>
+                                <p class="timeline-org">Litera Store &amp; Dashboard Analytics</p>
+                                <p class="timeline-summary">
+                                    Merancang sistem katalog dan keranjang persisten berbasis LocalStorage pada platform e-commerce, serta membangun komponen grafik bisnis real-time menggunakan Vue.js dan Chart.js.
                                 </p>
-                            </div>
+                            </article>
                         </div>
                     </div>
 
-                    <!-- Column 2: Pendidikan & Kompetensi -->
-                    <div class="experience-column">
-                        <div class="experience-column-header">
-                            <i class="fas fa-graduation-cap"></i>
-                            <h3 class="experience-column-title">Pendidikan &amp; Kompetensi</h3>
-                        </div>
-                        <div class="timeline-list">
-                            <div class="timeline-item">
-                                <div class="timeline-meta">
-                                    <span class="timeline-period">Pendidikan Formal</span>
+                    <!-- Column 2: Pendidikan -->
+                    <div>
+                        <h3 class="exp-col-title">
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                            <span>Pendidikan &amp; Kompetensi</span>
+                        </h3>
+                        <div class="timeline-stack">
+                            <article class="timeline-card">
+                                <div class="timeline-top">
+                                    <span class="timeline-period tabular">Pendidikan Formal</span>
                                 </div>
                                 <h4 class="timeline-role">Pendidikan Teknologi / Ilmu Komputer</h4>
-                                <p class="timeline-institution">Lampung, Indonesia</p>
-                                <p class="timeline-desc">
-                                    Mempelajari fondasi algoritma pemrograman, struktur data, rekayasa perangkat lunak, pemrograman web, dan basis data relasional.
+                                <p class="timeline-org">Lampung, Indonesia</p>
+                                <p class="timeline-summary">
+                                    Mendalami algoritma pemrograman, struktur data, rekayasa perangkat lunak, pemrograman berbasis web, serta perancangan basis data relasional.
                                 </p>
-                            </div>
-                            <div class="timeline-item">
-                                <div class="timeline-meta">
-                                    <span class="timeline-period">Sertifikasi &amp; Kurikulum Mandiri</span>
+                            </article>
+
+                            <article class="timeline-card">
+                                <div class="timeline-top">
+                                    <span class="timeline-period tabular">Pelatihan Intensif</span>
                                 </div>
-                                <h4 class="timeline-role">Fullstack Web Development Curriculum</h4>
-                                <p class="timeline-institution">Online Coding Bootcamp &amp; Documentation</p>
-                                <p class="timeline-desc">
-                                    Menyelesaikan kurikulum intensif pengembangan web modern: penguasaan JavaScript ES6+, framework React &amp; Vue, manajemen basis data SQL/NoSQL, dan version control Git.
+                                <h4 class="timeline-role">Kurikulum Fullstack Web Development</h4>
+                                <p class="timeline-org">Bootcamp &amp; Dokumentasi Resmi</p>
+                                <p class="timeline-summary">
+                                    Menyelesaikan pembelajaran terstruktur meliputi JavaScript ES6+, React, Vue.js, Node.js, pengelolaan basis data SQL/NoSQL, dan alur kerja version control Git.
                                 </p>
-                            </div>
+                            </article>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
 
-        <!-- ===== SKILLS / TECH STACK DENGAN WARNA BRAND HIDUP ===== -->
+        <!-- ===== KEAHLIAN / INTERACTIVE BRAND-COLORED TECH STACK (POIN 3) ===== -->
         <section id="skills" class="section-skills">
             <div class="container">
-                <div class="section-heading-wrap centered">
-                    <span class="section-category-badge"><i class="fas fa-layer-group"></i> Tech Stack</span>
-                    <h2 class="section-title">Keahlian &amp; Instrumen Teknis</h2>
-                    <p class="section-desc">Teknologi yang saya gunakan secara aktif untuk membangun solusi web modern yang stabil dan terukur.</p>
+                <div class="skills-topbar">
+                    <div class="section-header">
+                        <h2 class="section-title">Keahlian &amp; Tech Stack</h2>
+                        <p class="section-subtitle">Teknologi yang dikelompokkan berdasarkan peran dan konteks penerapannya pada proyek.</p>
+                    </div>
+
+                    <div class="skills-tabs" role="tablist" aria-label="Filter kategori keahlian">
+                        <button type="button" class="skill-tab-btn" role="tab" aria-selected="true" data-skill-filter="all">Semua</button>
+                        <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-filter="frontend">Frontend</button>
+                        <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-filter="backend">Backend &amp; DB</button>
+                        <button type="button" class="skill-tab-btn" role="tab" aria-selected="false" data-skill-filter="tools">Tools</button>
+                    </div>
                 </div>
 
-                <div class="skills-groups">
-
-                    <!-- Frontend Group -->
-                    <div class="skills-group">
-                        <div class="skills-group-header">
-                            <div class="skills-group-icon" style="background: rgba(8, 126, 164, 0.1); color: #087EA4;">
-                                <i class="fas fa-laptop-code"></i>
-                            </div>
-                            <h3 class="skills-group-title">Frontend Development</h3>
+                <div class="tech-grid" id="tech-grid">
+                    <!-- Frontend -->
+                    <div class="tech-tile" data-tech="html5" data-group="frontend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-html5"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">HTML5</span>
+                            <span class="tech-context">Semantik di seluruh proyek</span>
                         </div>
-                        <div class="vibrant-chips-grid">
-                            <div class="tech-chip" data-tech="html5">
-                                <i class="fab fa-html5"></i>
-                                <span>HTML5</span>
-                            </div>
-                            <div class="tech-chip" data-tech="css3">
-                                <i class="fab fa-css3-alt"></i>
-                                <span>CSS3</span>
-                            </div>
-                            <div class="tech-chip" data-tech="javascript">
-                                <i class="fab fa-js"></i>
-                                <span>JavaScript</span>
-                            </div>
-                            <div class="tech-chip" data-tech="react">
-                                <i class="fab fa-react"></i>
-                                <span>React</span>
-                            </div>
-                            <div class="tech-chip" data-tech="vue">
-                                <i class="fab fa-vuejs"></i>
-                                <span>Vue.js</span>
-                            </div>
-                            <div class="tech-chip" data-tech="nextjs">
-                                <i class="fas fa-arrow-circle-right"></i>
-                                <span>Next.js</span>
-                            </div>
-                            <div class="tech-chip" data-tech="tailwind">
-                                <i class="fas fa-wind"></i>
-                                <span>Tailwind CSS</span>
-                            </div>
-                            <div class="tech-chip" data-tech="bootstrap">
-                                <i class="fab fa-bootstrap"></i>
-                                <span>Bootstrap</span>
-                            </div>
+                    </div>
+                    <div class="tech-tile" data-tech="css3" data-group="frontend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-css3-alt"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">CSS3</span>
+                            <span class="tech-context">Grid, Flexbox &amp; animasi UI</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="javascript" data-group="frontend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-js"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">JavaScript</span>
+                            <span class="tech-context">State cart di Litera Store</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="react" data-group="frontend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-react"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">React</span>
+                            <span class="tech-context">Komponen UI Landing Page</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="vue" data-group="frontend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-vuejs"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Vue.js</span>
+                            <span class="tech-context">Dashboard Analytics interaktif</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="nextjs" data-group="frontend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fas fa-bolt"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Next.js</span>
+                            <span class="tech-context">Routing &amp; SSR Learning Hub</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="tailwind" data-group="frontend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fas fa-wind"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Tailwind CSS</span>
+                            <span class="tech-context">Utility styling cepat &amp; konsisten</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="bootstrap" data-group="frontend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-bootstrap"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Bootstrap</span>
+                            <span class="tech-context">Layout sistem Restaurant Web</span>
                         </div>
                     </div>
 
-                    <!-- Backend & Database Group -->
-                    <div class="skills-group">
-                        <div class="skills-group-header">
-                            <div class="skills-group-icon" style="background: rgba(51, 153, 51, 0.1); color: #339933;">
-                                <i class="fas fa-server"></i>
-                            </div>
-                            <h3 class="skills-group-title">Backend &amp; Database</h3>
+                    <!-- Backend & Database -->
+                    <div class="tech-tile" data-tech="nodejs" data-group="backend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-node-js"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Node.js</span>
+                            <span class="tech-context">Runtime &amp; layanan REST API</span>
                         </div>
-                        <div class="vibrant-chips-grid">
-                            <div class="tech-chip" data-tech="nodejs">
-                                <i class="fab fa-node-js"></i>
-                                <span>Node.js</span>
-                            </div>
-                            <div class="tech-chip" data-tech="python">
-                                <i class="fab fa-python"></i>
-                                <span>Python</span>
-                            </div>
-                            <div class="tech-chip" data-tech="php">
-                                <i class="fab fa-php"></i>
-                                <span>PHP</span>
-                            </div>
-                            <div class="tech-chip" data-tech="mysql">
-                                <i class="fas fa-database"></i>
-                                <span>MySQL</span>
-                            </div>
-                            <div class="tech-chip" data-tech="mongodb">
-                                <i class="fas fa-leaf"></i>
-                                <span>MongoDB</span>
-                            </div>
-                            <div class="tech-chip" data-tech="postgresql">
-                                <i class="fas fa-database"></i>
-                                <span>PostgreSQL</span>
-                            </div>
+                    </div>
+                    <div class="tech-tile" data-tech="python" data-group="backend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-python"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Python</span>
+                            <span class="tech-context">Scripting &amp; pemrosesan data</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="php" data-group="backend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-php"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">PHP</span>
+                            <span class="tech-context">Kustomisasi tema Blog CMS</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="mysql" data-group="backend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fas fa-database"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">MySQL</span>
+                            <span class="tech-context">Basis data relasional aplikasi</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="mongodb" data-group="backend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fas fa-leaf"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">MongoDB</span>
+                            <span class="tech-context">Skema modul E-Learning Hub</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="postgresql" data-group="backend">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fas fa-database"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">PostgreSQL</span>
+                            <span class="tech-context">Kueri terstruktur &amp; analitik</span>
                         </div>
                     </div>
 
-                    <!-- Tools & Workflow Group -->
-                    <div class="skills-group">
-                        <div class="skills-group-header">
-                            <div class="skills-group-icon" style="background: rgba(240, 80, 50, 0.1); color: #F05032;">
-                                <i class="fas fa-toolbox"></i>
-                            </div>
-                            <h3 class="skills-group-title">Tools &amp; Workflow</h3>
-                        </div>
-                        <div class="vibrant-chips-grid">
-                            <div class="tech-chip" data-tech="git">
-                                <i class="fab fa-git-alt"></i>
-                                <span>Git</span>
-                            </div>
-                            <div class="tech-chip" data-tech="github">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </div>
-                            <div class="tech-chip" data-tech="figma">
-                                <i class="fab fa-figma"></i>
-                                <span>Figma</span>
-                            </div>
-                            <div class="tech-chip" data-tech="vscode">
-                                <i class="fas fa-code"></i>
-                                <span>VS Code</span>
-                            </div>
-                            <div class="tech-chip" data-tech="postman">
-                                <i class="fas fa-paper-plane"></i>
-                                <span>Postman</span>
-                            </div>
-                            <div class="tech-chip" data-tech="wordpress">
-                                <i class="fab fa-wordpress"></i>
-                                <span>WordPress</span>
-                            </div>
+                    <!-- Tools & Workflow -->
+                    <div class="tech-tile" data-tech="git" data-group="tools">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-git-alt"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Git</span>
+                            <span class="tech-context">Branching &amp; kontrol versi</span>
                         </div>
                     </div>
-
+                    <div class="tech-tile" data-tech="github" data-group="tools">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-github"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">GitHub</span>
+                            <span class="tech-context">Hosting repositori &amp; Pages</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="figma" data-group="tools">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-figma"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Figma</span>
+                            <span class="tech-context">Wireframing &amp; desain UI</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="vscode" data-group="tools">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fas fa-code"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">VS Code</span>
+                            <span class="tech-context">Lingkungan pengembangan utama</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="postman" data-group="tools">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fas fa-paper-plane"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">Postman</span>
+                            <span class="tech-context">Pengujian endpoint API</span>
+                        </div>
+                    </div>
+                    <div class="tech-tile" data-tech="wordpress" data-group="tools">
+                        <div class="tech-icon-wrap" aria-hidden="true"><i class="fab fa-wordpress"></i></div>
+                        <div class="tech-meta">
+                            <span class="tech-name" translate="no">WordPress</span>
+                            <span class="tech-context">Pengelolaan konten Blog CMS</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -430,140 +505,140 @@
         <!-- ===== SELECTED WORKS: 2 PROYEK UNGGULAN (POIN 2 PANDUAN) ===== -->
         <section id="portfolio" class="section-works">
             <div class="container">
-                <div class="section-heading-wrap centered">
-                    <span class="section-category-badge"><i class="fas fa-star"></i> Selected Works</span>
-                    <h2 class="section-title">2 Studi Kasus Proyek Unggulan</h2>
-                    <p class="section-desc">Eksplorasi mendalam mengenai pemecahan masalah pengguna, arsitektur teknis, dan hasil konkret.</p>
+                <div class="section-header section-header--center">
+                    <h2 class="section-title">Karya Terpilih</h2>
+                    <p class="section-subtitle">Dua studi kasus unggulan dengan rincian masalah, peran pengembangan, solusi teknis, dan hasilnya.</p>
                 </div>
 
                 <div class="featured-works-grid">
 
                     <!-- Featured Case Study 1: Litera Store -->
-                    <article class="case-study-card" aria-label="Studi Kasus Litera Store">
-                        <a href="project-litera-store.html" class="case-study-media-link" aria-label="Buka studi kasus Litera Store">
-                            <div class="case-study-media">
-                                <img src="assets/images/Litera_store.png" alt="Tampilan Platform E-Commerce Litera Store" loading="lazy">
-                            </div>
+                    <article class="case-study-card">
+                        <a href="project-litera-store.html" class="case-study-viewport" aria-label="Buka studi kasus Litera Store">
+                            <img src="assets/images/Litera_store.png" alt="Antarmuka toko buku online Litera Store" width="1919" height="872" loading="lazy">
                         </a>
+
                         <div class="case-study-body">
-                            <div class="case-study-badge-row">
-                                <span class="case-study-category">E-Commerce &bull; Full Web App</span>
-                                <span class="case-study-year">2024</span>
+                            <div class="case-study-meta">
+                                <span class="case-study-type">E-Commerce Web App</span>
+                                <span class="case-study-year tabular">2024</span>
                             </div>
 
                             <h3 class="case-study-title">
-                                <a href="project-litera-store.html">Litera Store — Toko Buku Online Modern</a>
+                                <a href="project-litera-store.html">Litera Store — Toko Buku Online</a>
                             </h3>
 
                             <p class="case-study-desc">
-                                Platform belanja buku online interaktif yang dirancang untuk memberikan pengalaman pencarian dan transaksi yang mulus tanpa beban pemuatan ulang halaman.
+                                Platform belanja buku online yang mengutamakan pencarian katalog cepat, rincian ulasan buku, dan keranjang belanja interaktif tanpa muat ulang halaman.
                             </p>
 
-                            <!-- Structured Case Study Specs -->
-                            <div class="case-study-specs">
-                                <div><strong>Masalah:</strong> Sulitnya proses pemesanan buku online dengan keranjang yang sering hilang saat refresh.</div>
-                                <div><strong>Peran:</strong> Lead Developer — Merancang alur UI, state keranjang belanja, &amp; data persistence.</div>
-                                <div><strong>Tantangan &amp; Solusi:</strong> Mengimplementasikan LocalStorage API untuk sinkronisasi data cart instan tanpa ketergantungan server database.</div>
+                            <div class="case-study-points">
+                                <div><strong>Masalah:</strong> Pengguna kerap kehilangan daftar belanja saat berpindah halaman atau me-refresh browser.</div>
+                                <div><strong>Peran &amp; Solusi:</strong> Mengembangkan antarmuka responsif dan state keranjang persisten menggunakan <span translate="no">LocalStorage</span> API.</div>
+                                <div><strong>Hasil:</strong> Waktu interaksi keranjang instan (0&nbsp;ms latensi server) dan navigasi lancar di layar ponsel hingga desktop.</div>
                             </div>
 
-                            <div class="case-study-tags">
-                                <span class="tag-mini">HTML5</span>
-                                <span class="tag-mini">CSS Grid</span>
-                                <span class="tag-mini">JavaScript ES6</span>
-                                <span class="tag-mini">Local Storage</span>
+                            <div class="tag-row">
+                                <span class="tag-chip" translate="no">HTML5</span>
+                                <span class="tag-chip" translate="no">CSS Grid</span>
+                                <span class="tag-chip" translate="no">JavaScript ES6</span>
+                                <span class="tag-chip" translate="no">LocalStorage</span>
                             </div>
 
-                            <div class="case-study-actions">
-                                <a href="project-litera-store.html" class="action-link">
-                                    <span>Lihat Studi Kasus</span>
-                                    <i class="fas fa-arrow-right"></i>
+                            <div class="case-study-footer">
+                                <a href="project-litera-store.html" class="case-link-primary">
+                                    <span>Baca Studi Kasus</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </a>
-                                <a href="https://github.com/dhani57" target="_blank" rel="noopener" class="action-link-secondary" aria-label="Lihat repositori GitHub Litera Store">
-                                    <i class="fab fa-github"></i> Repository
+                                <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" class="case-link-repo" aria-label="Repositori GitHub Litera Store">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>Repositori</span>
                                 </a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Featured Case Study 2: Dashboard Analytics (Interactive Mockup Component) -->
-                    <article class="case-study-card" aria-label="Studi Kasus Dashboard Analytics">
-                        <a href="project-dashboard.html" class="case-study-media-link" aria-label="Buka studi kasus Dashboard Analytics">
-                            <div class="case-study-media">
-                                <!-- Realistic Interactive Dashboard Mockup Preview -->
-                                <div class="dashboard-mockup-wrapper">
-                                    <div class="mockup-window-bar">
-                                        <div class="mockup-dot red"></div>
-                                        <div class="mockup-dot yellow"></div>
-                                        <div class="mockup-dot green"></div>
-                                        <span class="mockup-window-title">Analytics Intelligence &bull; Live Preview</span>
+                    <!-- Featured Case Study 2: Dashboard Analytics (Interactive Preview!) -->
+                    <article class="case-study-card">
+                        <div class="case-study-viewport">
+                            <div class="dashboard-mockup" aria-label="Pratinjau interaktif Dashboard Analytics">
+                                <div class="mockup-bar">
+                                    <div class="mockup-dots" aria-hidden="true">
+                                        <span></span><span></span><span></span>
                                     </div>
-                                    <div class="mockup-kpi-row">
-                                        <div class="mockup-kpi-card">
-                                            <span class="mockup-kpi-label">Revenue</span>
-                                            <span class="mockup-kpi-val">$24.8K <span class="badge-up">+14%</span></span>
-                                        </div>
-                                        <div class="mockup-kpi-card">
-                                            <span class="mockup-kpi-label">Active Users</span>
-                                            <span class="mockup-kpi-val">1,420 <span class="badge-up">+8.5%</span></span>
-                                        </div>
-                                        <div class="mockup-kpi-card">
-                                            <span class="mockup-kpi-label">Conversion</span>
-                                            <span class="mockup-kpi-val">3.82% <span class="badge-up">+1.2%</span></span>
-                                        </div>
-                                    </div>
-                                    <div class="mockup-chart-box">
-                                        <span class="mockup-chart-header">Monthly Growth Trend (Real-time)</span>
-                                        <svg class="mockup-chart-svg" viewBox="0 0 300 80" preserveAspectRatio="none">
-                                            <defs>
-                                                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35"/>
-                                                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0"/>
-                                                </linearGradient>
-                                            </defs>
-                                            <path d="M0,60 Q40,55 75,35 T150,42 T225,18 T300,8 L300,80 L0,80 Z" fill="url(#chartGrad)"/>
-                                            <path d="M0,60 Q40,55 75,35 T150,42 T225,18 T300,8" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
-                                            <circle cx="225" cy="18" r="3.5" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.5"/>
-                                            <circle cx="300" cy="8" r="4" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
-                                        </svg>
+                                    <div class="mockup-range-tabs" role="group" aria-label="Pilih rentang waktu pratinjau analitik">
+                                        <button type="button" class="mockup-range-btn" aria-pressed="false" data-range="7d">7H</button>
+                                        <button type="button" class="mockup-range-btn" aria-pressed="true" data-range="30d">30H</button>
+                                        <button type="button" class="mockup-range-btn" aria-pressed="false" data-range="1y">1T</button>
                                     </div>
                                 </div>
+
+                                <div class="mockup-kpis">
+                                    <div class="mockup-kpi">
+                                        <span class="mockup-kpi-name">Pendapatan</span>
+                                        <span class="mockup-kpi-num tabular" id="kpi-revenue">$24.8K <span class="mockup-kpi-delta" id="kpi-rev-delta">+14%</span></span>
+                                    </div>
+                                    <div class="mockup-kpi">
+                                        <span class="mockup-kpi-name">Pengguna Aktif</span>
+                                        <span class="mockup-kpi-num tabular" id="kpi-users">1,420 <span class="mockup-kpi-delta" id="kpi-users-delta">+8.5%</span></span>
+                                    </div>
+                                    <div class="mockup-kpi">
+                                        <span class="mockup-kpi-name">Konversi</span>
+                                        <span class="mockup-kpi-num tabular" id="kpi-conv">3.82% <span class="mockup-kpi-delta" id="kpi-conv-delta">+1.2%</span></span>
+                                    </div>
+                                </div>
+
+                                <div class="mockup-chart-area">
+                                    <span class="mockup-chart-label" id="mockup-chart-label">Tren Pertumbuhan (30 Hari Terakhir)</span>
+                                    <svg class="mockup-svg" viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="dashGradient" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="#5B82FF" stop-opacity="0.38" />
+                                                <stop offset="100%" stop-color="#5B82FF" stop-opacity="0" />
+                                            </linearGradient>
+                                        </defs>
+                                        <path id="mockup-area-path" d="M0,58 Q45,50 80,34 T155,38 T228,16 T300,8 L300,76 L0,76 Z" fill="url(#dashGradient)" />
+                                        <path id="mockup-line-path" d="M0,58 Q45,50 80,34 T155,38 T228,16 T300,8" fill="none" stroke="#5B82FF" stroke-width="2.5" stroke-linecap="round" />
+                                    </svg>
+                                </div>
                             </div>
-                        </a>
+                        </div>
+
                         <div class="case-study-body">
-                            <div class="case-study-badge-row">
-                                <span class="case-study-category">Business Intelligence &bull; Dashboard</span>
-                                <span class="case-study-year">2024</span>
+                            <div class="case-study-meta">
+                                <span class="case-study-type">Business Intelligence</span>
+                                <span class="case-study-year tabular">2024</span>
                             </div>
 
                             <h3 class="case-study-title">
-                                <a href="project-dashboard.html">Dashboard Analytics — Monitoring Data Bisnis</a>
+                                <a href="project-dashboard.html">Dashboard Analytics — Monitoring Bisnis</a>
                             </h3>
 
                             <p class="case-study-desc">
-                                Antarmuka analitik real-time yang memvisualisasikan performa penjualan, tren pengguna, dan metrik bisnis terpadu dalam dashboard terintegrasi.
+                                Antarmuka analitik terpadu untuk memantau tren penjualan, pertumbuhan pengguna, dan konversi secara real-time dengan filter rentang waktu interaktif.
                             </p>
 
-                            <!-- Structured Case Study Specs -->
-                            <div class="case-study-specs">
-                                <div><strong>Masalah:</strong> Pelaporan data penjualan manual memakan waktu lama dan lambat diinterpretasikan pimpinan.</div>
-                                <div><strong>Peran:</strong> Frontend Engineer — Membangun komponen UI modular dan integrasi grafik dinamis Chart.js.</div>
-                                <div><strong>Tantangan &amp; Solusi:</strong> Mengoptimalkan rendering grafik multi-dimensi agar tetap lancar saat memproses ratusan titik data.</div>
+                            <div class="case-study-points">
+                                <div><strong>Masalah:</strong> Rekap data bisnis manual membutuhkan waktu berjam-jam dan rentan salah baca tren.</div>
+                                <div><strong>Peran &amp; Solusi:</strong> Merancang komponen UI modular <span translate="no">Vue.js</span> dengan visualisasi dinamis <span translate="no">Chart.js</span> dan filter periode.</div>
+                                <div><strong>Hasil:</strong> Ringkasan metrik terbaca dalam hitungan detik serta siap mengekspor laporan ringkas.</div>
                             </div>
 
-                            <div class="case-study-tags">
-                                <span class="tag-mini">Vue.js</span>
-                                <span class="tag-mini">Chart.js</span>
-                                <span class="tag-mini">Modular CSS</span>
-                                <span class="tag-mini">REST API Ready</span>
+                            <div class="tag-row">
+                                <span class="tag-chip" translate="no">Vue.js</span>
+                                <span class="tag-chip" translate="no">Chart.js</span>
+                                <span class="tag-chip" translate="no">Modular CSS</span>
+                                <span class="tag-chip" translate="no">REST API Ready</span>
                             </div>
 
-                            <div class="case-study-actions">
-                                <a href="project-dashboard.html" class="action-link">
-                                    <span>Lihat Studi Kasus</span>
-                                    <i class="fas fa-arrow-right"></i>
+                            <div class="case-study-footer">
+                                <a href="project-dashboard.html" class="case-link-primary">
+                                    <span>Baca Studi Kasus</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </a>
-                                <a href="https://github.com/dhani57" target="_blank" rel="noopener" class="action-link-secondary" aria-label="Lihat repositori GitHub Dashboard">
-                                    <i class="fab fa-github"></i> Repository
+                                <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" class="case-link-repo" aria-label="Repositori GitHub Dashboard Analytics">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>Repositori</span>
                                 </a>
                             </div>
                         </div>
@@ -573,103 +648,108 @@
             </div>
         </section>
 
-        <!-- ===== LAYAR BERGERAK: PROYEK LAINNYA (INFINITE MARQUEE SHOWCASE) ===== -->
-        <section class="section-marquee-showcase">
+        <!-- ===== LAYAR BERGERAK: PROYEK LAINNYA (DENGAN KONTROL PAUSE/PLAY AKSESIBEL) ===== -->
+        <section class="section-marquee" aria-label="Layar bergerak proyek lainnya">
             <div class="container">
-                <div class="marquee-header-wrap">
-                    <span class="section-category-badge"><i class="fas fa-sliders-h"></i> Layar Bergerak</span>
-                    <h3 class="marquee-title">Eksplorasi Proyek Lainnya</h3>
-                    <p class="marquee-subtitle">Arahkan kursor untuk menjeda putaran &bull; Klik kartu untuk membuka detail studi kasus</p>
+                <div class="marquee-header">
+                    <div>
+                        <h3 class="marquee-title">Proyek Lainnya</h3>
+                        <p class="marquee-sub">Layar bergerak menampilkan eksplorasi aplikasi web tambahan — arahkan kursor atau tekan jeda untuk membaca.</p>
+                    </div>
+
+                    <button type="button" class="marquee-control-btn" id="marquee-toggle" aria-pressed="false" aria-label="Jeda atau putar layar bergerak proyek">
+                        <i class="fas fa-pause" aria-hidden="true"></i>
+                        <span>Jeda Gerakan</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- Continuous Infinite Moving Marquee Track -->
-            <div class="marquee-container" aria-label="Layar bergerak menampilkan proyek web lainnya">
+            <div class="marquee-viewport" id="marquee-viewport">
                 <div class="marquee-track">
 
-                    <!-- Project Card 1: Landing Page -->
-                    <div class="marquee-card">
-                        <div class="marquee-card-top">
-                            <div class="marquee-card-icon"><i class="fas fa-mobile-alt"></i></div>
-                            <span class="tag-mini">Frontend &bull; React</span>
+                    <!-- Card 1 -->
+                    <article class="marquee-card">
+                        <div class="marquee-card-head">
+                            <div class="marquee-icon" aria-hidden="true"><i class="fas fa-mobile-alt"></i></div>
+                            <span class="tag-chip" translate="no">React &bull; Tailwind</span>
                         </div>
                         <h4 class="marquee-card-title">Startup Landing Page</h4>
-                        <p class="marquee-card-desc">Halaman promosi startup teknologi responsif dengan fokus tinggi pada konversi dan performa.</p>
+                        <p class="marquee-card-desc">Halaman promosi startup teknologi responsif dengan tata letak bersih yang berfokus pada konversi pengunjung.</p>
                         <div class="marquee-card-tags">
-                            <span class="tag-mini">React</span>
-                            <span class="tag-mini">Tailwind CSS</span>
+                            <span class="tag-chip" translate="no">React</span>
+                            <span class="tag-chip" translate="no">Tailwind CSS</span>
                         </div>
                         <a href="project-landing-page.html" class="marquee-card-link">
                             <span>Buka Detail</span>
-                            <i class="fas fa-arrow-right"></i>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
-                    </div>
+                    </article>
 
-                    <!-- Project Card 2: Restaurant Website -->
-                    <div class="marquee-card">
-                        <div class="marquee-card-top">
-                            <div class="marquee-card-icon"><i class="fas fa-utensils"></i></div>
-                            <span class="tag-mini">Food &amp; Beverage</span>
+                    <!-- Card 2 -->
+                    <article class="marquee-card">
+                        <div class="marquee-card-head">
+                            <div class="marquee-icon" aria-hidden="true"><i class="fas fa-utensils"></i></div>
+                            <span class="tag-chip" translate="no">HTML5 &bull; Bootstrap</span>
                         </div>
                         <h4 class="marquee-card-title">Restaurant Website</h4>
-                        <p class="marquee-card-desc">Situs restoran elegan dilengkapi sistem reservasi meja online dan katalog menu digital.</p>
+                        <p class="marquee-card-desc">Situs restoran modern yang dilengkapi katalog menu digital dan alur pemesanan meja secara daring.</p>
                         <div class="marquee-card-tags">
-                            <span class="tag-mini">HTML5</span>
-                            <span class="tag-mini">Bootstrap 5</span>
+                            <span class="tag-chip" translate="no">HTML5</span>
+                            <span class="tag-chip" translate="no">Bootstrap 5</span>
                         </div>
                         <a href="project-restaurant.html" class="marquee-card-link">
                             <span>Buka Detail</span>
-                            <i class="fas fa-arrow-right"></i>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
-                    </div>
+                    </article>
 
-                    <!-- Project Card 3: Blog Platform -->
-                    <div class="marquee-card">
-                        <div class="marquee-card-top">
-                            <div class="marquee-card-icon"><i class="fas fa-blog"></i></div>
-                            <span class="tag-mini">CMS Platform</span>
+                    <!-- Card 3 -->
+                    <article class="marquee-card">
+                        <div class="marquee-card-head">
+                            <div class="marquee-icon" aria-hidden="true"><i class="fas fa-blog"></i></div>
+                            <span class="tag-chip" translate="no">WordPress &bull; PHP</span>
                         </div>
                         <h4 class="marquee-card-title">Modern Blog CMS</h4>
-                        <p class="marquee-card-desc">Platform publikasi konten dengan custom theme WordPress yang ringan, terstruktur, dan ramah SEO.</p>
+                        <p class="marquee-card-desc">Platform publikasi artikel dengan tema kustom yang ringan, struktur konten rapi, dan ramah optimasi SEO.</p>
                         <div class="marquee-card-tags">
-                            <span class="tag-mini">WordPress</span>
-                            <span class="tag-mini">PHP</span>
+                            <span class="tag-chip" translate="no">WordPress</span>
+                            <span class="tag-chip" translate="no">PHP</span>
                         </div>
                         <a href="project-blog.html" class="marquee-card-link">
                             <span>Buka Detail</span>
-                            <i class="fas fa-arrow-right"></i>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
-                    </div>
+                    </article>
 
-                    <!-- Project Card 4: Learning Platform -->
-                    <div class="marquee-card">
-                        <div class="marquee-card-top">
-                            <div class="marquee-card-icon"><i class="fas fa-graduation-cap"></i></div>
-                            <span class="tag-mini">E-Learning App</span>
+                    <!-- Card 4 -->
+                    <article class="marquee-card">
+                        <div class="marquee-card-head">
+                            <div class="marquee-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+                            <span class="tag-chip" translate="no">Next.js &bull; MongoDB</span>
                         </div>
                         <h4 class="marquee-card-title">Interactive Learning Hub</h4>
-                        <p class="marquee-card-desc">Aplikasi kursus online interaktif dengan modul terstruktur, kuis mandiri, dan progress tracker.</p>
+                        <p class="marquee-card-desc">Aplikasi pembelajaran daring dengan modul kursus terstruktur, kuis evaluasi, dan pelacakan progres belajar.</p>
                         <div class="marquee-card-tags">
-                            <span class="tag-mini">Next.js</span>
-                            <span class="tag-mini">MongoDB</span>
+                            <span class="tag-chip" translate="no">Next.js</span>
+                            <span class="tag-chip" translate="no">MongoDB</span>
                         </div>
                         <a href="project-learning.html" class="marquee-card-link">
                             <span>Buka Detail</span>
-                            <i class="fas fa-arrow-right"></i>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
-                    </div>
+                    </article>
 
-                    <!-- DUPLICATE TRACK FOR SEAMLESS INFINITE LOOP -->
+                    <!-- Duplicate Loop Track (Hidden from Screen Readers & Tab Navigation) -->
                     <div class="marquee-card" aria-hidden="true">
-                        <div class="marquee-card-top">
-                            <div class="marquee-card-icon"><i class="fas fa-mobile-alt"></i></div>
-                            <span class="tag-mini">Frontend &bull; React</span>
+                        <div class="marquee-card-head">
+                            <div class="marquee-icon"><i class="fas fa-mobile-alt"></i></div>
+                            <span class="tag-chip">React &bull; Tailwind</span>
                         </div>
                         <h4 class="marquee-card-title">Startup Landing Page</h4>
-                        <p class="marquee-card-desc">Halaman promosi startup teknologi responsif dengan fokus tinggi pada konversi dan performa.</p>
+                        <p class="marquee-card-desc">Halaman promosi startup teknologi responsif dengan tata letak bersih yang berfokus pada konversi pengunjung.</p>
                         <div class="marquee-card-tags">
-                            <span class="tag-mini">React</span>
-                            <span class="tag-mini">Tailwind CSS</span>
+                            <span class="tag-chip">React</span>
+                            <span class="tag-chip">Tailwind CSS</span>
                         </div>
                         <a href="project-landing-page.html" class="marquee-card-link" tabindex="-1">
                             <span>Buka Detail</span>
@@ -678,15 +758,15 @@
                     </div>
 
                     <div class="marquee-card" aria-hidden="true">
-                        <div class="marquee-card-top">
-                            <div class="marquee-card-icon"><i class="fas fa-utensils"></i></div>
-                            <span class="tag-mini">Food &amp; Beverage</span>
+                        <div class="marquee-card-head">
+                            <div class="marquee-icon"><i class="fas fa-utensils"></i></div>
+                            <span class="tag-chip">HTML5 &bull; Bootstrap</span>
                         </div>
                         <h4 class="marquee-card-title">Restaurant Website</h4>
-                        <p class="marquee-card-desc">Situs restoran elegan dilengkapi sistem reservasi meja online dan katalog menu digital.</p>
+                        <p class="marquee-card-desc">Situs restoran modern yang dilengkapi katalog menu digital dan alur pemesanan meja secara daring.</p>
                         <div class="marquee-card-tags">
-                            <span class="tag-mini">HTML5</span>
-                            <span class="tag-mini">Bootstrap 5</span>
+                            <span class="tag-chip">HTML5</span>
+                            <span class="tag-chip">Bootstrap 5</span>
                         </div>
                         <a href="project-restaurant.html" class="marquee-card-link" tabindex="-1">
                             <span>Buka Detail</span>
@@ -695,15 +775,15 @@
                     </div>
 
                     <div class="marquee-card" aria-hidden="true">
-                        <div class="marquee-card-top">
-                            <div class="marquee-card-icon"><i class="fas fa-blog"></i></div>
-                            <span class="tag-mini">CMS Platform</span>
+                        <div class="marquee-card-head">
+                            <div class="marquee-icon"><i class="fas fa-blog"></i></div>
+                            <span class="tag-chip">WordPress &bull; PHP</span>
                         </div>
                         <h4 class="marquee-card-title">Modern Blog CMS</h4>
-                        <p class="marquee-card-desc">Platform publikasi konten dengan custom theme WordPress yang ringan, terstruktur, dan ramah SEO.</p>
+                        <p class="marquee-card-desc">Platform publikasi artikel dengan tema kustom yang ringan, struktur konten rapi, dan ramah optimasi SEO.</p>
                         <div class="marquee-card-tags">
-                            <span class="tag-mini">WordPress</span>
-                            <span class="tag-mini">PHP</span>
+                            <span class="tag-chip">WordPress</span>
+                            <span class="tag-chip">PHP</span>
                         </div>
                         <a href="project-blog.html" class="marquee-card-link" tabindex="-1">
                             <span>Buka Detail</span>
@@ -712,15 +792,15 @@
                     </div>
 
                     <div class="marquee-card" aria-hidden="true">
-                        <div class="marquee-card-top">
-                            <div class="marquee-card-icon"><i class="fas fa-graduation-cap"></i></div>
-                            <span class="tag-mini">E-Learning App</span>
+                        <div class="marquee-card-head">
+                            <div class="marquee-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <span class="tag-chip">Next.js &bull; MongoDB</span>
                         </div>
                         <h4 class="marquee-card-title">Interactive Learning Hub</h4>
-                        <p class="marquee-card-desc">Aplikasi kursus online interaktif dengan modul terstruktur, kuis mandiri, dan progress tracker.</p>
+                        <p class="marquee-card-desc">Aplikasi pembelajaran daring dengan modul kursus terstruktur, kuis evaluasi, dan pelacakan progres belajar.</p>
                         <div class="marquee-card-tags">
-                            <span class="tag-mini">Next.js</span>
-                            <span class="tag-mini">MongoDB</span>
+                            <span class="tag-chip">Next.js</span>
+                            <span class="tag-chip">MongoDB</span>
                         </div>
                         <a href="project-learning.html" class="marquee-card-link" tabindex="-1">
                             <span>Buka Detail</span>
@@ -732,143 +812,137 @@
             </div>
         </section>
 
-        <!-- ===== STANDAR KUALITAS KODE (POIN 6 PANDUAN) ===== -->
-        <section class="section-code-quality">
+        <!-- ===== STANDAR KUALITAS KODE (POIN 6 PANDUAN PORTFOLIO) ===== -->
+        <section class="section-quality">
             <div class="container">
-                <div class="section-heading-wrap centered">
-                    <span class="section-category-badge"><i class="fas fa-shield-alt"></i> Standar Rekayasa</span>
-                    <h2 class="section-title">Komitmen Kualitas &amp; Best Practices</h2>
-                    <p class="section-desc">Setiap kode yang dibangun mematuhi prinsip arsitektur perangkat lunak yang teruji dan mudah dipelihara.</p>
+                <div class="section-header section-header--center">
+                    <h2 class="section-title">Standar Kualitas Kode</h2>
+                    <p class="section-subtitle">Prinsip rekayasa perangkat lunak yang menjaga aplikasi tetap cepat, terawat, dan ramah bagi setiap pengguna.</p>
                 </div>
 
-                <div class="code-quality-grid">
-                    <div class="quality-card">
-                        <div class="quality-icon"><i class="fas fa-code-branch"></i></div>
-                        <h4>Version Control &amp; Git Flow</h4>
-                        <p>Commit message jelas, branching teratur, dan dokumentasi README instalasi yang ramah developer.</p>
-                    </div>
-                    <div class="quality-card">
-                        <div class="quality-icon"><i class="fas fa-cubes"></i></div>
-                        <h4>Arsitektur Bersih &amp; Modular</h4>
-                        <p>Komponen kode mudah dibaca, dapat digunakan kembali (reusable), dan minim redundant code.</p>
-                    </div>
-                    <div class="quality-card">
-                        <div class="quality-icon"><i class="fas fa-tachometer-alt"></i></div>
-                        <h4>Performa &amp; Core Web Vitals</h4>
-                        <p>Lazy loading media, kompresi aset, penataan CSS efisien, dan rendering DOM tanpa lag.</p>
-                    </div>
-                    <div class="quality-card">
-                        <div class="quality-icon"><i class="fas fa-universal-access"></i></div>
-                        <h4>Aksesibilitas &amp; Semantik</h4>
-                        <p>Penggunaan tag semantik HTML5, atribut ARIA, navigasi keyboard, dan kontras warna standar WCAG.</p>
-                    </div>
+                <div class="quality-grid">
+                    <article class="quality-item">
+                        <div class="quality-icon" aria-hidden="true"><i class="fas fa-code-branch"></i></div>
+                        <h3>Git Workflow &amp; Dokumentasi</h3>
+                        <p>Riwayat commit terstruktur, branching rapi, dan panduan instalasi README yang jelas di GitHub.</p>
+                    </article>
+                    <article class="quality-item">
+                        <div class="quality-icon" aria-hidden="true"><i class="fas fa-cubes"></i></div>
+                        <h3>Arsitektur Modular</h3>
+                        <p>Pemisahan tanggung jawab kode, komponen yang dapat digunakan ulang, dan penamaan variabel yang konsisten.</p>
+                    </article>
+                    <article class="quality-item">
+                        <div class="quality-icon" aria-hidden="true"><i class="fas fa-tachometer-alt"></i></div>
+                        <h3>Performa &amp; Efisiensi</h3>
+                        <p>Dimensi gambar eksplisit untuk mencegah pergeseran tata letak (CLS) serta animasi berbasis GPU compositor.</p>
+                    </article>
+                    <article class="quality-item">
+                        <div class="quality-icon" aria-hidden="true"><i class="fas fa-universal-access"></i></div>
+                        <h3>Aksesibilitas (WCAG)</h3>
+                        <p>HTML semantik, fokus keyboard yang jelas, rasio kontras tinggi, dan dukungan preferensi pengurangan gerak.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- ===== KONTAK & LINK PROFESIONAL (POIN 7 PANDUAN) ===== -->
+        <!-- ===== KONTAK & LINK PROFESIONAL (POIN 7 PANDUAN PORTFOLIO) ===== -->
         <section id="contact" class="section-contact">
             <div class="container">
-                <div class="section-heading-wrap centered">
-                    <span class="section-category-badge"><i class="fas fa-paper-plane"></i> Kontak</span>
-                    <h2 class="section-title">Mari Terhubung &amp; Berkolaborasi</h2>
-                    <p class="section-desc">Punya ide proyek, tawaran pekerjaan, atau ingin berdiskusi teknis? Pintu komunikasi selalu terbuka.</p>
+                <div class="section-header section-header--center">
+                    <h2 class="section-title">Hubungi Saya</h2>
+                    <p class="section-subtitle">Terbuka untuk peluang kerja full-time, magang, maupun kolaborasi pengembangan proyek web.</p>
                 </div>
 
-                <div class="contact-layout">
-
-                    <!-- Interactive Form with Instant Validation -->
+                <div class="contact-grid">
                     <form class="contact-form" id="contact-form" novalidate>
-                        <div id="form-success" class="form-success" aria-live="polite" hidden>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Terima kasih! Pesan Anda telah terkirim. Saya akan segera membalas email Anda.</span>
+                        <div id="form-feedback" class="form-feedback" aria-live="polite" hidden>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span>Pesan Anda telah dicatat. Terima kasih telah menghubungi, saya akan segera membalasnya.</span>
                         </div>
 
                         <div class="form-field">
-                            <label class="input-label" for="name">Nama Lengkap</label>
-                            <input class="input" type="text" id="name" name="name" placeholder="Nama Anda" required autocomplete="name">
+                            <label class="form-label" for="name">Nama Lengkap</label>
+                            <input class="form-control" type="text" id="name" name="name" placeholder="cth. Budi Santoso…" autocomplete="name" required>
                             <span class="field-error" id="name-error" role="alert"></span>
                         </div>
 
                         <div class="form-field">
-                            <label class="input-label" for="email">Alamat Email</label>
-                            <input class="input" type="email" id="email" name="email" placeholder="email@contoh.com" required autocomplete="email">
+                            <label class="form-label" for="email">Alamat Email</label>
+                            <input class="form-control" type="email" id="email" name="email" inputmode="email" spellcheck="false" placeholder="nama@perusahaan.com…" autocomplete="email" required>
                             <span class="field-error" id="email-error" role="alert"></span>
                         </div>
 
                         <div class="form-field">
-                            <label class="input-label" for="subject">Subjek / Topik Proyek</label>
-                            <input class="input" type="text" id="subject" name="subject" placeholder="Tawaran proyek, kolaborasi, atau peluang kerja" required>
+                            <label class="form-label" for="subject">Subjek Pesan</label>
+                            <input class="form-control" type="text" id="subject" name="subject" placeholder="cth. Tawaran proyek landing page…" autocomplete="off" required>
                             <span class="field-error" id="subject-error" role="alert"></span>
                         </div>
 
                         <div class="form-field">
-                            <label class="input-label" for="message">Pesan Anda</label>
-                            <textarea class="input input--textarea" id="message" name="message" rows="5" placeholder="Ceritakan kebutuhan atau detail proyek Anda..." required></textarea>
+                            <label class="form-label" for="message">Pesan</label>
+                            <textarea class="form-control form-textarea" id="message" name="message" rows="5" placeholder="Jelaskan kebutuhan, jadwal, atau hal yang ingin didiskusikan…" autocomplete="off" required></textarea>
                             <span class="field-error" id="message-error" role="alert"></span>
                         </div>
 
-                        <button type="submit" class="btn-primary" style="justify-content: center; width: 100%;">
-                            <i class="fas fa-paper-plane"></i>
-                            <span>Kirim Pesan Sekarang</span>
+                        <button type="submit" class="btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            <span>Kirim Pesan</span>
                         </button>
                     </form>
 
-                    <!-- Contact Details & Direct Actions -->
-                    <div class="contact-info">
-                        
-                        <div class="contact-status-card">
-                            <span class="status-dot"></span>
+                    <div class="contact-sidebar">
+                        <div class="contact-card">
+                            <div class="contact-card-icon" style="background: var(--status-live-soft); color: var(--status-live);" aria-hidden="true">
+                                <span class="status-dot"></span>
+                            </div>
                             <div>
-                                <span class="contact-info-label">Status Ketersediaan</span>
-                                <span class="contact-info-value">Open for Freelance &amp; Full-time Work</span>
+                                <span class="contact-card-label">Status Ketersediaan</span>
+                                <span class="contact-card-value">Tersedia untuk Freelance &amp; Full-time</span>
                             </div>
                         </div>
 
-                        <div class="contact-info-card">
-                            <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-card">
+                            <div class="contact-card-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
                             <div>
-                                <span class="contact-info-label">Email Utama</span>
-                                <a href="mailto:dhnahmad32@gmail.com" class="contact-info-value">dhnahmad32@gmail.com</a>
+                                <span class="contact-card-label">Email</span>
+                                <a href="mailto:dhnahmad32@gmail.com" class="contact-card-value">dhnahmad32@gmail.com</a>
                             </div>
                         </div>
 
-                        <div class="contact-info-card">
-                            <div class="contact-icon-box"><i class="fas fa-phone"></i></div>
+                        <div class="contact-card">
+                            <div class="contact-card-icon" aria-hidden="true"><i class="fas fa-phone"></i></div>
                             <div>
-                                <span class="contact-info-label">WhatsApp / Telepon</span>
-                                <a href="tel:+6281377930636" class="contact-info-value">+62 813-7793-0636</a>
+                                <span class="contact-card-label">WhatsApp / Telepon</span>
+                                <a href="tel:+6281377930636" class="contact-card-value tabular">+62 813-7793-0636</a>
                             </div>
                         </div>
 
-                        <div class="contact-info-card">
-                            <div class="contact-icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-card">
+                            <div class="contact-card-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
                             <div>
-                                <span class="contact-info-label">Lokasi Domisili</span>
-                                <span class="contact-info-value">Lampung, Indonesia (Tersedia Remote)</span>
+                                <span class="contact-card-label">Lokasi</span>
+                                <span class="contact-card-value">Lampung, Indonesia (Tersedia Remote)</span>
                             </div>
                         </div>
 
-                        <div class="contact-info-card">
-                            <div class="contact-icon-box"><i class="fas fa-file-pdf"></i></div>
+                        <div class="contact-card">
+                            <div class="contact-card-icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></div>
                             <div>
-                                <span class="contact-info-label">Curriculum Vitae</span>
-                                <a href="assets/images/PasFoto.jpg" download="CV-Ramadhani-Ahmad.pdf" class="contact-info-value" style="color: var(--accent-blue);">Unduh Berkas CV (PDF)</a>
+                                <span class="contact-card-label">Curriculum Vitae</span>
+                                <a href="assets/images/PasFoto.jpg" download="CV-Ramadhani-Ahmad.pdf" class="contact-card-value" style="color: var(--accent);">Unduh Berkas CV (PDF)</a>
                             </div>
                         </div>
 
-                        <div class="contact-social-row">
-                            <a href="https://github.com/dhani57" target="_blank" rel="noopener" aria-label="GitHub" class="social-pill-link"><i class="fab fa-github"></i></a>
-                            <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-pill-link"><i class="fab fa-linkedin"></i></a>
-                            <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener" aria-label="Instagram" class="social-pill-link"><i class="fab fa-instagram"></i></a>
-                            <button type="button" class="btn-copy-email" data-copy-email aria-label="Salin email ke clipboard">
-                                <i class="far fa-copy"></i>
-                                <span>Salin Email</span>
+                        <div class="contact-social-strip">
+                            <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" aria-label="GitHub Ramadhani Ahmad" class="social-circle"><i class="fab fa-github" aria-hidden="true"></i></a>
+                            <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Ramadhani Ahmad" class="social-circle"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                            <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ramadhani Ahmad" class="social-circle"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                            <button type="button" class="btn-copy-email" data-copy-email aria-label="Salin alamat email dhnahmad32@gmail.com">
+                                <i class="far fa-copy" aria-hidden="true"></i>
+                                <span class="copy-label">Salin Email</span>
                             </button>
                         </div>
-
                     </div>
-
                 </div>
             </div>
         </section>
@@ -878,20 +952,20 @@
     <!-- ===== FOOTER ===== -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <a href="#home" class="site-logo site-logo--inverse">Ramadhani<span>.</span></a>
-            <p class="footer-copy">&copy; 2025 Ramadhani Ahmad &bull; Dirancang &amp; dibangun dengan standar performa tinggi, aksesibilitas, dan kode bersih.</p>
-            <div class="footer-social">
-                <a href="https://github.com/dhani57" target="_blank" rel="noopener" aria-label="GitHub" class="social-pill-link" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.1); color: #FFF;"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-pill-link" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.1); color: #FFF;"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener" aria-label="Instagram" class="social-pill-link" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.1); color: #FFF;"><i class="fab fa-instagram"></i></a>
+            <a href="#home" class="site-logo site-logo--footer" translate="no">Ramadhani<span class="logo-dot" aria-hidden="true"></span></a>
+            <p class="footer-copy">&copy; 2025 Ramadhani Ahmad. Dirancang dan dibangun dengan fokus pada performa, keterbacaan, dan ketelitian detail.</p>
+            <div class="footer-links">
+                <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-circle social-circle--footer"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-circle social-circle--footer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-circle social-circle--footer"><i class="fab fa-instagram" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Toast Notification Container -->
-    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+    <!-- Sonner-style Toast Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Scripts -->
+    <!-- Main Script -->
     <script src="js/main.js"></script>
 </body>
 </html>
