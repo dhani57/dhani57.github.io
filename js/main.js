@@ -181,7 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const skillDotBtns = Array.from(document.querySelectorAll('.skill-dot-btn[data-skill-idx]'));
   const skillsPrevBtn = document.getElementById('skills-prev');
   const skillsNextBtn = document.getElementById('skills-next');
-  const skillsPlayToggle = document.getElementById('skills-play-toggle');
   const skillsActiveLabel = document.getElementById('skills-active-label');
   const skillsProgressFill = document.getElementById('skills-progress-fill');
 
@@ -193,18 +192,19 @@ document.addEventListener('DOMContentLoaded', () => {
       '04 / 04 - Tools, Git & Workflow'
     ];
     let activeDeckIdx = 0;
-    let isDeckPaused = prefersReducedMotion;
+    let isDeckHovered = false;
     let deckTimer = null;
     let shiftLock = false;
     let pointerStartX = null;
 
     const resetDeckProgress = () => {
       if (!skillsProgressFill) return;
-      skillsProgressFill.classList.remove('is-running');
-      if (!isDeckPaused) {
+      skillsProgressFill.classList.remove('is-running', 'is-paused');
+      if (!prefersReducedMotion) {
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             skillsProgressFill.classList.add('is-running');
+            if (isDeckHovered) skillsProgressFill.classList.add('is-paused');
           });
         });
       }
@@ -267,23 +267,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startDeckAuto = () => {
       if (deckTimer) clearInterval(deckTimer);
-      if (isDeckPaused) return;
+      if (prefersReducedMotion || isDeckHovered) return;
       deckTimer = setInterval(() => {
         goToDeckCard(activeDeckIdx + 1, 1);
       }, 6000);
-    };
-
-    const syncDeckPlayBtn = () => {
-      if (!skillsPlayToggle) return;
-      skillsPlayToggle.setAttribute('aria-pressed', String(isDeckPaused));
-      const icon = skillsPlayToggle.querySelector('i');
-      const label = skillsPlayToggle.querySelector('span');
-      if (icon) icon.className = isDeckPaused ? 'fas fa-play' : 'fas fa-pause';
-      if (label) label.textContent = isDeckPaused ? 'Putar' : 'Jeda';
-      if (skillsProgressFill) {
-        skillsProgressFill.classList.toggle('is-paused', isDeckPaused);
-        if (!isDeckPaused) skillsProgressFill.classList.add('is-running');
-      }
     };
 
     // Role Tabs & Bottom Dots
@@ -311,28 +298,26 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    if (skillsPlayToggle) {
-      skillsPlayToggle.addEventListener('click', () => {
-        isDeckPaused = !isDeckPaused;
-        syncDeckPlayBtn();
-        startDeckAuto();
-      });
-    }
-
-    // Clicking a peeking card behind promotes it to the front
+    // Clicking a card shifts to the next card (or brings a clicked back card to the front);
+    // clicking a tech stack pill inspects its context inside the card without shifting.
     deckCards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
-        if (idx === activeDeckIdx) return;
+        if (e.target.closest('.deck-tech-pill')) return;
         e.preventDefault();
-        goToDeckCard(idx, 1);
+        if (idx === activeDeckIdx) {
+          goToDeckCard(activeDeckIdx + 1, 1);
+        } else {
+          goToDeckCard(idx, idx > activeDeckIdx ? 1 : -1);
+        }
         startDeckAuto();
       });
 
-      // Clicking or focusing any Tech Stack pill updates its spotlight context inside the card
       const spotlight = card.querySelector('[data-spotlight]');
       const pills = card.querySelectorAll('.deck-tech-pill');
       pills.forEach(pill => {
-        const activatePill = () => {
+        pill.addEventListener('click', (e) => {
+          if (idx !== activeDeckIdx) return;
+          e.stopPropagation();
           pills.forEach(p => {
             const isMatch = p === pill;
             p.classList.toggle('is-active', isMatch);
@@ -346,18 +331,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (tagEl) tagEl.textContent = techTitle;
             if (textEl) textEl.textContent = techContext;
           }
-        };
-
-        pill.addEventListener('click', (e) => {
-          if (idx !== activeDeckIdx) return;
-          e.stopPropagation();
-          activatePill();
         });
       });
     });
 
     // Touch / pointer swipe support across cards
     skillsDeck.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.deck-tech-pill')) return;
       pointerStartX = e.clientX;
     });
 
@@ -371,15 +351,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Pause auto-shift while pointer hovers or keyboard focus is inside the deck stage
+    // Implicit pause when cursor enters the skill deck stage
     if (skillsDeckStage) {
       skillsDeckStage.addEventListener('mouseenter', () => {
+        isDeckHovered = true;
         if (deckTimer) clearInterval(deckTimer);
         if (skillsProgressFill) skillsProgressFill.classList.add('is-paused');
       });
 
       skillsDeckStage.addEventListener('mouseleave', () => {
-        if (!isDeckPaused) {
+        isDeckHovered = false;
+        if (!prefersReducedMotion) {
           if (skillsProgressFill) skillsProgressFill.classList.remove('is-paused');
           startDeckAuto();
         }
@@ -387,53 +369,237 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     updateStackPositions();
-    syncDeckPlayBtn();
     resetDeckProgress();
     startDeckAuto();
   }
 
-  // ===== 7. LIVE PREVIEW AUTO-SCROLL PAUSE / PLAY CONTROLS =====
-  const scrollToggleBtns = document.querySelectorAll('.live-scroll-btn[data-toggle-scroll]');
+  // ===== 7. WORK RESULT LIVE PREVIEWS (IMPLICIT HOVER PAUSE + FREE USER SCROLL) =====
+  const previewViewports = document.querySelectorAll('.live-browser-viewport');
 
-  scrollToggleBtns.forEach((btn) => {
-    const targetId = btn.getAttribute('data-toggle-scroll');
-    const viewport = targetId ? document.getElementById(targetId) : null;
-    if (!viewport) return;
+  previewViewports.forEach((viewport) => {
+    const browserBox = viewport.closest('.live-browser') || viewport;
+    let isHovered = false;
+    let isTouching = false;
+    let isFocused = false;
+    let touchResumeTimer = null;
+    let posY = 0;
+    let dir = 1;
+    let holdUntil = performance.now() + 900;
+    let lastTs = 0;
 
-    if (prefersReducedMotion) {
-      viewport.classList.add('is-paused');
-      btn.setAttribute('aria-pressed', 'true');
-      const icon = btn.querySelector('i');
-      const label = btn.querySelector('span');
-      if (icon) icon.className = 'fas fa-play';
-      if (label) label.textContent = 'Putar';
-    }
-
-    btn.addEventListener('click', () => {
-      const isPaused = viewport.classList.toggle('is-paused');
-      btn.setAttribute('aria-pressed', String(isPaused));
-
-      const icon = btn.querySelector('i');
-      const label = btn.querySelector('span');
-      if (icon) icon.className = isPaused ? 'fas fa-play' : 'fas fa-pause';
-      if (label) label.textContent = isPaused ? 'Putar' : 'Jeda';
+    browserBox.addEventListener('mouseenter', () => {
+      isHovered = true;
+      posY = viewport.scrollTop;
     });
+
+    browserBox.addEventListener('mouseleave', () => {
+      isHovered = false;
+      posY = viewport.scrollTop;
+      lastTs = 0;
+    });
+
+    browserBox.addEventListener('focusin', () => {
+      isFocused = true;
+      posY = viewport.scrollTop;
+    });
+
+    browserBox.addEventListener('focusout', () => {
+      isFocused = false;
+      posY = viewport.scrollTop;
+      lastTs = 0;
+    });
+
+    viewport.addEventListener('touchstart', () => {
+      isTouching = true;
+      if (touchResumeTimer) clearTimeout(touchResumeTimer);
+      posY = viewport.scrollTop;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      if (touchResumeTimer) clearTimeout(touchResumeTimer);
+      touchResumeTimer = setTimeout(() => {
+        isTouching = false;
+        posY = viewport.scrollTop;
+        lastTs = 0;
+      }, 1200);
+    }, { passive: true });
+
+    viewport.addEventListener('scroll', () => {
+      if (isHovered || isTouching || isFocused || prefersReducedMotion) {
+        posY = viewport.scrollTop;
+      }
+    }, { passive: true });
+
+    if (!prefersReducedMotion) {
+      const stepPreviewScroll = (now) => {
+        const maxScroll = viewport.scrollHeight - viewport.clientHeight;
+        if (!isHovered && !isTouching && !isFocused && maxScroll > 4) {
+          if (!lastTs) lastTs = now;
+          const dt = Math.min((now - lastTs) / 1000, 0.1);
+          lastTs = now;
+
+          if (now >= holdUntil) {
+            posY += dir * 34 * dt;
+            if (posY >= maxScroll) {
+              posY = maxScroll;
+              dir = -1;
+              holdUntil = now + 1100;
+            } else if (posY <= 0) {
+              posY = 0;
+              dir = 1;
+              holdUntil = now + 1100;
+            }
+            viewport.scrollTop = posY;
+          }
+        } else {
+          lastTs = now;
+        }
+        requestAnimationFrame(stepPreviewScroll);
+      };
+      requestAnimationFrame(stepPreviewScroll);
+    }
   });
 
-  // ===== 8. MARQUEE PLAY / PAUSE CONTROL =====
-  const marqueeToggle = document.getElementById('marquee-toggle');
+  // ===== 8. EKSPLORASI PROYEK HORIZONTAL SCROLLER (IMPLICIT HOVER PAUSE + DRAG/WHEEL LEFT-RIGHT) =====
   const marqueeViewport = document.getElementById('marquee-viewport');
+  const marqueeTrack = marqueeViewport ? marqueeViewport.querySelector('.marquee-track') : null;
 
-  if (marqueeToggle && marqueeViewport) {
-    marqueeToggle.addEventListener('click', () => {
-      const isPaused = marqueeViewport.classList.toggle('is-paused');
-      marqueeToggle.setAttribute('aria-pressed', String(isPaused));
+  if (marqueeViewport && marqueeTrack) {
+    const allMarqueeCards = marqueeTrack.querySelectorAll('.marquee-card');
+    const halfCardCount = Math.floor(allMarqueeCards.length / 2);
+    let isHoveringMarquee = false;
+    let isTouchingMarquee = false;
+    let isFocusedMarquee = false;
+    let isDraggingMarquee = false;
+    let didDrag = false;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    let touchEndTimer = null;
+    let posX = 0;
+    let lastMarqueeTs = 0;
 
-      const icon = marqueeToggle.querySelector('i');
-      const label = marqueeToggle.querySelector('span');
-      if (icon) icon.className = isPaused ? 'fas fa-play' : 'fas fa-pause';
-      if (label) label.textContent = isPaused ? 'Putar Gerakan' : 'Jeda Gerakan';
+    const getLoopWidth = () => {
+      if (halfCardCount > 0 && allMarqueeCards[halfCardCount]) {
+        return allMarqueeCards[halfCardCount].offsetLeft - allMarqueeCards[0].offsetLeft;
+      }
+      return marqueeTrack.scrollWidth / 2;
+    };
+
+    const normalizeScrollForHover = () => {
+      const loopW = getLoopWidth();
+      if (loopW > 0 && marqueeViewport.scrollLeft < 40) {
+        marqueeViewport.scrollLeft += loopW;
+        posX = marqueeViewport.scrollLeft;
+      }
+    };
+
+    marqueeViewport.addEventListener('mouseenter', () => {
+      isHoveringMarquee = true;
+      normalizeScrollForHover();
+      posX = marqueeViewport.scrollLeft;
     });
+
+    marqueeViewport.addEventListener('mouseleave', () => {
+      isHoveringMarquee = false;
+      isDraggingMarquee = false;
+      marqueeViewport.classList.remove('is-dragging');
+      const loopW = getLoopWidth();
+      posX = loopW > 0 ? marqueeViewport.scrollLeft % loopW : marqueeViewport.scrollLeft;
+      lastMarqueeTs = 0;
+    });
+
+    marqueeViewport.addEventListener('focusin', () => {
+      isFocusedMarquee = true;
+      posX = marqueeViewport.scrollLeft;
+    });
+
+    marqueeViewport.addEventListener('focusout', () => {
+      isFocusedMarquee = false;
+      const loopW = getLoopWidth();
+      posX = loopW > 0 ? marqueeViewport.scrollLeft % loopW : marqueeViewport.scrollLeft;
+      lastMarqueeTs = 0;
+    });
+
+    marqueeViewport.addEventListener('touchstart', () => {
+      isTouchingMarquee = true;
+      if (touchEndTimer) clearTimeout(touchEndTimer);
+      normalizeScrollForHover();
+      posX = marqueeViewport.scrollLeft;
+    }, { passive: true });
+
+    marqueeViewport.addEventListener('touchend', () => {
+      if (touchEndTimer) clearTimeout(touchEndTimer);
+      touchEndTimer = setTimeout(() => {
+        isTouchingMarquee = false;
+        const loopW = getLoopWidth();
+        posX = loopW > 0 ? marqueeViewport.scrollLeft % loopW : marqueeViewport.scrollLeft;
+        lastMarqueeTs = 0;
+      }, 1200);
+    }, { passive: true });
+
+    marqueeViewport.addEventListener('scroll', () => {
+      if (isHoveringMarquee || isTouchingMarquee || isDraggingMarquee || isFocusedMarquee || prefersReducedMotion) {
+        posX = marqueeViewport.scrollLeft;
+      }
+    }, { passive: true });
+
+    // Grab-and-drag horizontally with mouse on desktop
+    marqueeViewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      isDraggingMarquee = true;
+      didDrag = false;
+      dragStartX = e.clientX;
+      dragStartScroll = marqueeViewport.scrollLeft;
+      marqueeViewport.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDraggingMarquee) return;
+      const deltaX = e.clientX - dragStartX;
+      if (Math.abs(deltaX) >= 6) didDrag = true;
+      marqueeViewport.scrollLeft = dragStartScroll - deltaX;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDraggingMarquee) return;
+      isDraggingMarquee = false;
+      marqueeViewport.classList.remove('is-dragging');
+      posX = marqueeViewport.scrollLeft;
+    });
+
+    marqueeViewport.addEventListener('click', (e) => {
+      if (didDrag) {
+        e.preventDefault();
+        didDrag = false;
+      }
+    }, true);
+
+    marqueeViewport.addEventListener('dragstart', (e) => {
+      e.preventDefault();
+    });
+
+    if (!prefersReducedMotion) {
+      const stepMarquee = (now) => {
+        const loopW = getLoopWidth();
+        if (!isHoveringMarquee && !isTouchingMarquee && !isDraggingMarquee && !isFocusedMarquee && loopW > 0) {
+          if (!lastMarqueeTs) lastMarqueeTs = now;
+          const dt = Math.min((now - lastMarqueeTs) / 1000, 0.1);
+          lastMarqueeTs = now;
+
+          posX += 42 * dt;
+          if (posX >= loopW) {
+            posX -= loopW;
+          }
+          marqueeViewport.scrollLeft = posX;
+        } else {
+          lastMarqueeTs = now;
+        }
+        requestAnimationFrame(stepMarquee);
+      };
+      requestAnimationFrame(stepMarquee);
+    } else {
+      normalizeScrollForHover();
+    }
   }
 
   // ===== 9. SONNER-STYLE TOAST & MORPHING COPY EMAIL =====
