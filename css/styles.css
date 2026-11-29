@@ -2728,13 +2728,14 @@ main[id] {
 
 .marquee-card {
   position: relative;
-  width: 348px;
-  height: 268px;
+  width: clamp(360px, 32vw, 460px);
   flex-shrink: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-lg);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   box-shadow: var(--shadow-card);
   transition: transform 240ms var(--ease-out), border-color 180ms ease, box-shadow 240ms ease;
 }
@@ -2748,230 +2749,80 @@ main[id] {
 }
 
 .mq-visual {
+  position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1917 / 910;
+  background: #FFFFFF;
   overflow: hidden;
-  transition: transform 420ms var(--ease-out);
-  will-change: transform;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .marquee-card:hover .mq-visual {
-    transform: scale(1.045);
-  }
 }
 
 .mq-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
   display: block;
+  transition: transform 380ms var(--ease-out);
+  will-change: transform;
 }
 
-/* Visual Artwork Frames for Domain UI Cards */
-.mq-canvas {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 12px 14px 56px;
-  gap: 10px;
+@media (hover: hover) and (pointer: fine) {
+  .marquee-card:hover .mq-photo {
+    transform: scale(1.025);
+  }
 }
 
-.mq-canvas--mers {
-  background: linear-gradient(155deg, #083332 0%, #116462 56%, #0d9f99 100%);
-}
-
-.mq-canvas--apotek {
-  background: linear-gradient(155deg, #022C22 0%, #065F46 58%, #047857 100%);
-}
-
-.mq-mini-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.mq-mini-dots {
-  display: inline-flex;
-  gap: 4px;
-}
-
-.mq-mini-dots span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.mq-mini-url {
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.mq-mini-hero {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: 10px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
-}
-
-.mq-mini-card {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.mq-mini-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #3ae3dc, #116462);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-}
-
-.mq-mini-lines {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.mq-mini-lines span {
-  display: block;
-  height: 8px;
-  border-radius: 4px;
-  background: #E2E8F0;
-}
-
-.mq-mini-lines span:last-child {
-  width: 72%;
-  margin: 0 auto;
-}
-
-.mq-mini-cta {
-  width: 62%;
-  height: 11px;
-  border-radius: 999px;
-  background: #0d9f99;
-}
-
-.mq-mini-pill {
-  display: block;
-  width: 88px;
-  height: 7px;
-  border-radius: 999px;
-  background: #10B981;
-}
-
-.mq-mini-bars {
-  height: 62px;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  align-items: end;
-}
-
-.mq-mini-bar {
-  display: block;
-  width: 100%;
-  border-radius: 4px 4px 0 0;
-  background: rgba(37, 79, 34, 0.26);
-}
-
-.mq-mini-bar.is-peak {
-  background: #254F22;
-}
-
-.mq-mini-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-}
-
-.mq-mini-tile {
-  height: 22px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Minimal Scrim + Project Title + Hover-Reveal Detail Button */
-.mq-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(10, 14, 22, 0.02) 45%, rgba(10, 14, 22, 0.88) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px 18px;
-  transition: background 240ms ease;
-}
-
-.mq-bottom {
+/* Minimal Footer Strip Below Uncropped Image */
+.mq-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  padding: 13px 16px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .mq-title {
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: clamp(0.9rem, 1.25vw, 1.02rem);
   font-weight: 700;
   line-height: 1.25;
-  color: #FFFFFF;
+  color: var(--ink-strong);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mq-detail-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 13px;
+  padding: 6px 13px;
   border-radius: var(--r-pill);
-  background: #FFFFFF;
-  color: #0C0E14;
+  background: var(--ink-strong);
+  color: var(--bg-surface);
   font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
   box-shadow: var(--shadow-xs);
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateX(8px);
   pointer-events: none;
   transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out), background-color 150ms ease, color 150ms ease;
 }
 
 .marquee-card:focus-within .mq-detail-btn {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateX(0);
   pointer-events: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .marquee-card:hover .mq-detail-btn {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
     pointer-events: auto;
   }
 
@@ -4882,8 +4733,11 @@ body.is-film-open:not(.is-film-unveiling) main * {
   }
 
   .marquee-card {
-    width: 296px;
-    height: 236px;
+    width: min(84vw, 336px);
+  }
+
+  .mq-bar {
+    padding: 11px 13px;
   }
 
   .skills-deck {
