@@ -1,12 +1,12 @@
 /**
- * main.js — Interactive & Accessible Portfolio Logic
+ * main.js - Interactive & Accessible Portfolio Logic
  * Implements:
  * - Intl.DateTimeFormat real-time WIB clock
  * - Theme switcher (Light / Midnight Studio Dark) + meta theme-color sync
  * - Emil-inspired blur-masked role crossfade (respects reduced motion)
- * - Skill category tabs & interactive Dashboard mockup timeframe preview
+ * - Skill category tabs & interactive 3D Featured Stage showcase (Koperasi & MERS)
  * - Accessible Marquee Play/Pause toggle & Mobile Drawer
- * - Morphing Copy Email + Sonner-style Toast & WCAG Form Validation
+ * - Morphing Copy Email + Sonner-style Toast
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -195,69 +195,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ===== 7. INTERACTIVE DASHBOARD MOCKUP TIMEFRAME SWITCHER =====
-  const rangeBtns = document.querySelectorAll('.mockup-range-btn');
-  const kpiRevenue = document.getElementById('kpi-revenue');
-  const kpiUsers = document.getElementById('kpi-users');
-  const kpiConv = document.getElementById('kpi-conv');
-  const chartLabel = document.getElementById('mockup-chart-label');
-  const areaPath = document.getElementById('mockup-area-path');
-  const linePath = document.getElementById('mockup-line-path');
+  // ===== 7. LIVE PREVIEW AUTO-SCROLL PAUSE / PLAY CONTROLS =====
+  const scrollToggleBtns = document.querySelectorAll('.live-scroll-btn[data-toggle-scroll]');
 
-  const dashboardData = {
-    '7d': {
-      revenue: '$6.4K',
-      revDelta: '+6.2%',
-      users: '384',
-      usersDelta: '+4.1%',
-      conv: '4.15%',
-      convDelta: '+0.8%',
-      label: 'Tren Pertumbuhan (7 Hari Terakhir)',
-      line: 'M0,50 Q55,44 100,26 T185,30 T240,18 T300,14',
-      area: 'M0,50 Q55,44 100,26 T185,30 T240,18 T300,14 L300,76 L0,76 Z'
-    },
-    '30d': {
-      revenue: '$24.8K',
-      revDelta: '+14%',
-      users: '1,420',
-      usersDelta: '+8.5%',
-      conv: '3.82%',
-      convDelta: '+1.2%',
-      label: 'Tren Pertumbuhan (30 Hari Terakhir)',
-      line: 'M0,58 Q45,50 80,34 T155,38 T228,16 T300,8',
-      area: 'M0,58 Q45,50 80,34 T155,38 T228,16 T300,8 L300,76 L0,76 Z'
-    },
-    '1y': {
-      revenue: '$286K',
-      revDelta: '+38%',
-      users: '16.9K',
-      usersDelta: '+29%',
-      conv: '4.48%',
-      convDelta: '+2.4%',
-      label: 'Tren Pertumbuhan (1 Tahun Penuh)',
-      line: 'M0,66 Q60,54 115,48 T195,24 T255,14 T300,4',
-      area: 'M0,66 Q60,54 115,48 T195,24 T255,14 T300,4 L300,76 L0,76 Z'
+  scrollToggleBtns.forEach((btn) => {
+    const targetId = btn.getAttribute('data-toggle-scroll');
+    const viewport = targetId ? document.getElementById(targetId) : null;
+    if (!viewport) return;
+
+    if (prefersReducedMotion) {
+      viewport.classList.add('is-paused');
+      btn.setAttribute('aria-pressed', 'true');
+      const icon = btn.querySelector('i');
+      const label = btn.querySelector('span');
+      if (icon) icon.className = 'fas fa-play';
+      if (label) label.textContent = 'Putar';
     }
-  };
 
-  if (rangeBtns.length && kpiRevenue && kpiUsers && kpiConv) {
-    rangeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const range = btn.getAttribute('data-range');
-        const data = dashboardData[range];
-        if (!data) return;
+    btn.addEventListener('click', () => {
+      const isPaused = viewport.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(isPaused));
 
-        rangeBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-
-        kpiRevenue.innerHTML = `${data.revenue} <span class="mockup-kpi-delta">${data.revDelta}</span>`;
-        kpiUsers.innerHTML = `${data.users} <span class="mockup-kpi-delta">${data.usersDelta}</span>`;
-        kpiConv.innerHTML = `${data.conv} <span class="mockup-kpi-delta">${data.convDelta}</span>`;
-        if (chartLabel) chartLabel.textContent = data.label;
-        if (linePath) linePath.setAttribute('d', data.line);
-        if (areaPath) areaPath.setAttribute('d', data.area);
-      });
+      const icon = btn.querySelector('i');
+      const label = btn.querySelector('span');
+      if (icon) icon.className = isPaused ? 'fas fa-play' : 'fas fa-pause';
+      if (label) label.textContent = isPaused ? 'Putar' : 'Jeda';
     });
-  }
+  });
 
   // ===== 8. MARQUEE PLAY / PAUSE CONTROL =====
   const marqueeToggle = document.getElementById('marquee-toggle');
@@ -321,71 +285,4 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-
-  // ===== 10. ACCESSIBLE CONTACT FORM VALIDATION =====
-  const contactForm = document.getElementById('contact-form');
-  const formFeedback = document.getElementById('form-feedback');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const fields = [
-        {
-          input: document.getElementById('name'),
-          error: document.getElementById('name-error'),
-          validate: val => val.trim() ? '' : 'Masukkan nama lengkap Anda agar saya tahu siapa yang menghubungi.'
-        },
-        {
-          input: document.getElementById('email'),
-          error: document.getElementById('email-error'),
-          validate: val => {
-            const v = val.trim();
-            if (!v) return 'Masukkan alamat email aktif Anda untuk balasan.';
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Format email belum sesuai (contoh: nama@perusahaan.com).';
-            return '';
-          }
-        },
-        {
-          input: document.getElementById('subject'),
-          error: document.getElementById('subject-error'),
-          validate: val => val.trim() ? '' : 'Isi subjek singkat mengenai proyek atau diskusi.'
-        },
-        {
-          input: document.getElementById('message'),
-          error: document.getElementById('message-error'),
-          validate: val => val.trim() ? '' : 'Tuliskan detail pesan atau kebutuhan Anda sebelum mengirim.'
-        }
-      ];
-
-      let firstInvalid = null;
-
-      fields.forEach(({ input, error, validate }) => {
-        if (!input || !error) return;
-        const msg = validate(input.value);
-        error.textContent = msg;
-
-        if (msg) {
-          input.setAttribute('aria-invalid', 'true');
-          if (!firstInvalid) firstInvalid = input;
-        } else {
-          input.removeAttribute('aria-invalid');
-        }
-      });
-
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return;
-      }
-
-      if (formFeedback) {
-        formFeedback.hidden = false;
-        showToast('Pesan berhasil dicatat! Terima kasih.');
-        setTimeout(() => {
-          formFeedback.hidden = true;
-        }, 6000);
-      }
-      contactForm.reset();
-    });
-  }
 });

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F6F7FA" id="theme-color-meta">
+    <title>MERS RSUD Kotabumi - Sistem Pelaporan Kesalahan Pengobatan | Ramadhani Ahmad</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            var meta = document.getElementById('theme-color-meta');
+            if (meta) meta.setAttribute('content', '#0B0D12');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/project-detail.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html#home" class="site-logo" translate="no">Ramadhani<span class="logo-dot" aria-hidden="true"></span></a>
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <ul class="nav-list">
+                    <li><a href="index.html#home" class="nav-link">Home</a></li>
+                    <li><a href="index.html#about" class="nav-link">Tentang</a></li>
+                    <li><a href="index.html#experience" class="nav-link">Pengalaman</a></li>
+                    <li><a href="index.html#skills" class="nav-link">Keahlian</a></li>
+                    <li><a href="index.html#portfolio" class="nav-link active">Portofolio</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <span class="nav-clock tabular" id="nav-clock" aria-label="Waktu Indonesia Barat"></span>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ubah mode gelap atau terang" aria-pressed="false">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <a href="index.html#contact" class="btn-header-cta">Hubungi</a>
+            </div>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+            <ul class="mobile-nav-list">
+                <li><a href="index.html#home" class="mobile-nav-link">Home</a></li>
+                <li><a href="index.html#about" class="mobile-nav-link">Tentang</a></li>
+                <li><a href="index.html#experience" class="mobile-nav-link">Pengalaman</a></li>
+                <li><a href="index.html#skills" class="mobile-nav-link">Keahlian</a></li>
+                <li><a href="index.html#portfolio" class="mobile-nav-link">Portofolio</a></li>
+                <li><a href="index.html#contact" class="mobile-nav-link">Kontak</a></li>
+            </ul>
+            <div class="mobile-menu-footer">
+                <span class="nav-clock tabular" id="mobile-clock" aria-label="Waktu Indonesia Barat"></span>
+                <button type="button" class="btn-secondary" id="mobile-theme-toggle" style="padding: 8px 14px; font-size: 0.75rem;">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                    <span>Ubah Tema</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="project-header">
+            <div class="container">
+                <a href="index.html#portfolio" class="back-link">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    <span>Kembali ke Portofolio</span>
+                </a>
+                <h1 class="project-title">MERS - RSUD Mayjend. H.M. Ryacudu Kotabumi</h1>
+                <p class="project-subtitle">Sistem Pelaporan Kesalahan Pengobatan (Medication Errors Report) untuk RSUD H.M. Ryacudu Kotabumi yang didukung oleh HETI Project Universitas Lampung.</p>
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-users" aria-hidden="true"></i>
+                        <span>Full-Stack (Tim 2 Orang)</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-hospital" aria-hidden="true"></i>
+                        <span>RSUD H.M. Ryacudu Kotabumi</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-calendar" aria-hidden="true"></i>
+                        <span class="tabular">2024 - 2025</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-details">
+            <div class="container">
+                <div class="details-grid">
+                    <div class="details-main">
+                        <h2>Konteks Masalah &amp; Tujuan</h2>
+                        <p>
+                            Keselamatan pasien di rumah sakit sangat bergantung pada ketepatan pencatatan dan tindak lanjut insiden kesalahan pengobatan (medication error). Sebelum tersedia sistem pelaporan digital terpusat, pencatatan kronologi kejadian antar-unit seperti instalasi farmasi, ruang rawat inap, maupun IGD masih berisiko lambat direkap dan sulit ditelusuri riwayat verifikasinya.
+                        </p>
+                        <p>
+                            Aplikasi web <strong>MERS (Medication Errors Report System)</strong> untuk <strong>RSUD Mayjend. H.M. Ryacudu Kotabumi</strong> yang didukung oleh <strong>HETI Project Universitas Lampung</strong> dirancang untuk menyediakan portal pelaporan insiden pengobatan yang aman, terstruktur, dan mudah diakses oleh petugas farmasi maupun tenaga kesehatan terkait.
+                        </p>
+
+                        <h3>Pembagian Peran Tim (Full-Stack Berdua per Fitur)</h3>
+                        <p>
+                            Proyek ini dikerjakan secara kolaboratif oleh tim yang terdiri dari <strong>2 Full-Stack Developer</strong> dengan pemisahan fitur secara menyeluruh - mulai dari tampilan antarmuka, logika controller Laravel, hingga struktur tabel database:
+                        </p>
+                        <ul class="feature-list">
+                            <li>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Fokus Modul Saya - Portal Autentikasi, Hak Akses &amp; Manajemen Pengguna</strong>
+                                    <p>Membangun alur masuk berbasis NIP/Username dengan proteksi captcha dan pengatur waktu sesi, pembagian hak akses peran (Pelapor Unit, Verifikator Farmasi/Tim Mutu, Pimpinan RS), serta pengelolaan akun petugas.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Fokus Modul Saya - Formulir Pelaporan Insiden &amp; Alur Verifikasi Berjenjang</strong>
+                                    <p>Merancang form pencatatan kejadian kesalahan pengobatan (kronologi, jenis insiden, unit terkait, tindak lanjut) hingga status telaah dan penutupan kasus.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-code-branch" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Kolaborasi Tim - Integrasi Dashboard, Kategori Insiden &amp; Rekapitulasi</strong>
+                                    <p>Menyelaraskan skema database relasional dan integrasi antarmuka Blade bersama rekan pengembang agar seluruh fitur laporan, audit mutu, dan statistik berjalan terpadu.</p>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <h3>Teknologi yang Digunakan</h3>
+                        <div class="tech-stack">
+                            <div class="tech-item" translate="no">
+                                <i class="fab fa-laravel" aria-hidden="true"></i>
+                                <span>Laravel</span>
+                            </div>
+                            <div class="tech-item" translate="no">
+                                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                                <span>Blade &amp; Vite</span>
+                            </div>
+                            <div class="tech-item" translate="no">
+                                <i class="fas fa-wind" aria-hidden="true"></i>
+                                <span>Tailwind CSS</span>
+                            </div>
+                            <div class="tech-item" translate="no">
+                                <i class="fas fa-database" aria-hidden="true"></i>
+                                <span>MySQL / SQL</span>
+                            </div>
+                            <div class="tech-item" translate="no">
+                                <i class="fab fa-git-alt" aria-hidden="true"></i>
+                                <span>Git Kolaborasi</span>
+                            </div>
+                        </div>
+
+                        <h3>Tantangan Teknis &amp; Solusi</h3>
+                        <div class="challenge-section">
+                            <div class="challenge-item">
+                                <h4><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Tantangan</h4>
+                                <p>Memastikan data insiden medis hanya dapat diakses sesuai kewenangan tiap peran di rumah sakit, sekaligus menjaga alur pengisian formulir pelaporan tetap cepat bagi tenaga medis yang sibuk.</p>
+                                <h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Solusi</h4>
+                                <p>Menerapkan kontrol akses berbasis peran (RBAC) di sisi Laravel, validasi input terstruktur per tahap, proteksi captcha saat masuk, serta penggunaan data dummy non-pasien selama pengujian tampilan.</p>
+                            </div>
+                        </div>
+
+                        <h3>Hasil &amp; Pembelajaran</h3>
+                        <ul class="learning-list">
+                            <li>Kolaborasi Git &amp; sinkronisasi migrasi skema database Laravel dalam tim 2 orang</li>
+                            <li>Penerapan Role-Based Access Control (RBAC) pada sistem pelaporan sensitif</li>
+                            <li>Penerjemahan standar pelaporan mutu rumah sakit ke dalam alur aplikasi web</li>
+                            <li>Perancangan antarmuka medis bernuansa teal yang bersih dan mudah digunakan staf</li>
+                        </ul>
+                    </div>
+
+                    <aside class="details-sidebar">
+                        <div class="sidebar-card">
+                            <h3>Info Project</h3>
+                            <div class="info-list">
+                                <div class="info-item">
+                                    <strong>Status</strong>
+                                    <span class="status-badge completed">Produksi Aktif</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Peran</strong>
+                                    <span>Full-Stack (Tim 2)</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Instansi</strong>
+                                    <span>RSUD H.M. Ryacudu</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Pendukung</strong>
+                                    <span>HETI Project Unila</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Tahun</strong>
+                                    <span class="tabular">2024 - 2025</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Tautan</h3>
+                            <div class="project-links">
+                                <a href="https://mers-rsryacudu.com" target="_blank" rel="noopener noreferrer" class="project-btn">
+                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                    <span>Kunjungi Website</span>
+                                </a>
+                                <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" class="project-btn secondary">
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                    <span>Lihat di GitHub</span>
+                                </a>
+                                <a href="index.html#contact" class="project-btn secondary">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    <span>Hubungi Saya</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Project Unggulan Lain</h3>
+                            <div class="related-projects">
+                                <a href="project-koperasi.html" class="related-item">
+                                    <i class="fas fa-landmark" aria-hidden="true"></i>
+                                    <span>Koperasi FT Unila</span>
+                                </a>
+                                <a href="project-litera-store.html" class="related-item">
+                                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                                    <span>Litera Store</span>
+                                </a>
+                                <a href="project-dashboard.html" class="related-item">
+                                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                                    <span>Dashboard Analytics</span>
+                                </a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Tertarik dengan Pengalaman Sistem Ini?</h2>
+                <p>Mari diskusikan kebutuhan proyek atau peluang kolaborasi pengembangan aplikasi web bersama saya.</p>
+                <a href="index.html#contact" class="btn-primary">Hubungi Saya</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a href="index.html#home" class="site-logo site-logo--footer" translate="no">Ramadhani<span class="logo-dot" aria-hidden="true"></span></a>
+            <p class="footer-copy">&copy; 2025 Ramadhani Ahmad. Dirancang dan dibangun dengan fokus pada performa, keterbacaan, dan ketelitian detail.</p>
+            <div class="footer-links">
+                <a href="https://github.com/dhani57" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-circle social-circle--footer"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/ramadhani-ahmad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-circle social-circle--footer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/ramadhnii_ahmd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-circle social-circle--footer"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
