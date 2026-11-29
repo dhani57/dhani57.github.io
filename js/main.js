@@ -373,37 +373,36 @@ document.addEventListener('DOMContentLoaded', () => {
     startDeckAuto();
   }
 
-  // ===== 7. WORK RESULT LIVE PREVIEWS (IMPLICIT HOVER PAUSE + FREE USER SCROLL) =====
-  const previewViewports = document.querySelectorAll('.live-browser-viewport');
-
-  previewViewports.forEach((viewport) => {
-    const browserBox = viewport.closest('.live-browser') || viewport;
+  // ===== SHARED VERTICAL AUTO-SCROLLER (IMPLICIT HOVER PAUSE + FREE USER SCROLL) =====
+  function attachVerticalAutoScroller({ container, viewport, speed = 34, holdMs = 1100, initialHoldMs = 900, isEnabled = () => true }) {
+    if (!viewport) return;
+    const hoverTarget = container || viewport;
     let isHovered = false;
     let isTouching = false;
     let isFocused = false;
     let touchResumeTimer = null;
-    let posY = 0;
+    let posY = viewport.scrollTop;
     let dir = 1;
-    let holdUntil = performance.now() + 900;
+    let holdUntil = performance.now() + initialHoldMs;
     let lastTs = 0;
 
-    browserBox.addEventListener('mouseenter', () => {
+    hoverTarget.addEventListener('mouseenter', () => {
       isHovered = true;
       posY = viewport.scrollTop;
     });
 
-    browserBox.addEventListener('mouseleave', () => {
+    hoverTarget.addEventListener('mouseleave', () => {
       isHovered = false;
       posY = viewport.scrollTop;
       lastTs = 0;
     });
 
-    browserBox.addEventListener('focusin', () => {
+    hoverTarget.addEventListener('focusin', () => {
       isFocused = true;
       posY = viewport.scrollTop;
     });
 
-    browserBox.addEventListener('focusout', () => {
+    hoverTarget.addEventListener('focusout', () => {
       isFocused = false;
       posY = viewport.scrollTop;
       lastTs = 0;
@@ -431,33 +430,80 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     if (!prefersReducedMotion) {
-      const stepPreviewScroll = (now) => {
+      const stepScroll = (now) => {
         const maxScroll = viewport.scrollHeight - viewport.clientHeight;
-        if (!isHovered && !isTouching && !isFocused && maxScroll > 4) {
+        if (isEnabled() && !isHovered && !isTouching && !isFocused && maxScroll > 4) {
           if (!lastTs) lastTs = now;
           const dt = Math.min((now - lastTs) / 1000, 0.1);
           lastTs = now;
 
           if (now >= holdUntil) {
-            posY += dir * 34 * dt;
+            posY += dir * speed * dt;
             if (posY >= maxScroll) {
               posY = maxScroll;
               dir = -1;
-              holdUntil = now + 1100;
+              holdUntil = now + holdMs;
             } else if (posY <= 0) {
               posY = 0;
               dir = 1;
-              holdUntil = now + 1100;
+              holdUntil = now + holdMs;
             }
             viewport.scrollTop = posY;
           }
         } else {
           lastTs = now;
         }
-        requestAnimationFrame(stepPreviewScroll);
+        requestAnimationFrame(stepScroll);
       };
-      requestAnimationFrame(stepPreviewScroll);
+      requestAnimationFrame(stepScroll);
     }
+  }
+
+  // ===== 6B. EXPERIENCE & EDUCATION TIMELINE AUTO-SCROLL (ACTIVE ONLY IF > 2 ITEMS) =====
+  const timelineViewports = document.querySelectorAll('[data-timeline-viewport]');
+
+  timelineViewports.forEach((viewport) => {
+    const wrap = viewport.closest('.timeline-wrap') || viewport;
+    const cards = viewport.querySelectorAll('.timeline-card');
+    if (cards.length <= 2) return;
+
+    const syncTimelineHeight = () => {
+      const secondCard = cards[1];
+      if (!secondCard) return;
+      const twoCardHeight = secondCard.offsetTop + secondCard.offsetHeight + 8;
+      viewport.style.maxHeight = `${twoCardHeight}px`;
+    };
+
+    wrap.classList.add('is-scrollable');
+    viewport.classList.add('is-scrollable');
+    syncTimelineHeight();
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncTimelineHeight);
+    }
+    window.addEventListener('resize', syncTimelineHeight);
+
+    attachVerticalAutoScroller({
+      container: wrap,
+      viewport,
+      speed: 24,
+      holdMs: 1400,
+      initialHoldMs: 1400,
+      isEnabled: () => cards.length > 2
+    });
+  });
+
+  // ===== 7. WORK RESULT LIVE PREVIEWS (IMPLICIT HOVER PAUSE + FREE USER SCROLL) =====
+  const previewViewports = document.querySelectorAll('.live-browser-viewport');
+
+  previewViewports.forEach((viewport) => {
+    attachVerticalAutoScroller({
+      container: viewport.closest('.live-browser') || viewport,
+      viewport,
+      speed: 34,
+      holdMs: 1100,
+      initialHoldMs: 900
+    });
   });
 
   // ===== 8. EKSPLORASI PROYEK HORIZONTAL SCROLLER (IMPLICIT HOVER PAUSE + DRAG/WHEEL LEFT-RIGHT) =====

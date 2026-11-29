@@ -960,12 +960,55 @@ main[id] {
   color: var(--accent);
 }
 
+.timeline-wrap {
+  position: relative;
+}
+
+.timeline-viewport {
+  position: relative;
+}
+
+.timeline-viewport.is-scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 78, 219, 0.35) transparent;
+}
+
+.timeline-viewport.is-scrollable::-webkit-scrollbar {
+  width: 5px;
+}
+
+.timeline-viewport.is-scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.timeline-viewport.is-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(37, 78, 219, 0.35);
+  border-radius: 999px;
+}
+
+.timeline-scroll-note {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  margin-top: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-subtle);
+  transition: opacity 180ms ease;
+}
+
+.timeline-wrap.is-scrollable .timeline-scroll-note {
+  display: inline-flex;
+}
+
 .timeline-stack {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
-  padding-left: 20px;
+  padding: 4px 8px 6px 22px;
 }
 
 .timeline-stack::before {
