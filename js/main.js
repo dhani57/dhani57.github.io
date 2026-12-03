@@ -758,93 +758,103 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ===== 10. CONTINUOUS MOTION WATCH FILM PLAYER (COMPOSITOR-FIRST) =====
-  const filmOverlay = document.getElementById('film-overlay');
+  // ===== 10. IN-HERO CINEMATIC FILM ENGINE (CONTINUOUS TIMELINE, ZERO SCRUBBER LINES) =====
   const heroSection = document.getElementById('home');
+  const heroCinema = document.getElementById('hero-cinema');
   const heroWatchBtn = document.getElementById('hero-watch-film');
   const openFilmBtns = document.querySelectorAll('[data-open-film]');
-  const filmCloseBtn = document.getElementById('film-close');
-  const filmPlayPauseBtn = document.getElementById('film-play-pause');
-  const filmRestartBtn = document.getElementById('film-restart');
-  const filmSoundBtn = document.getElementById('film-sound-toggle');
-  const filmCueLabel = document.getElementById('film-cue-label');
-  const filmTimecode = document.getElementById('film-timecode');
-  const filmEq = document.getElementById('film-eq');
-  const filmScrubber = document.getElementById('film-scrubber');
-  const filmScrubberFill = document.getElementById('film-scrubber-fill');
-  const filmScrubberHead = document.getElementById('film-scrubber-head');
-  const filmCueTicks = Array.from(document.querySelectorAll('.film-cue-tick'));
-  const filmBeats = Array.from(document.querySelectorAll('.film-beat'));
+  const cinemaPlayPauseBtn = document.getElementById('cinema-play-pause');
+  const cinemaSoundBtn = document.getElementById('cinema-sound-toggle');
+  const cinemaExitBtn = document.getElementById('cinema-exit');
+  const cinemaActs = Array.from(document.querySelectorAll('.cinema-act'));
 
-  // Dynamic beat motion targets
-  const filmB1Photo = document.getElementById('film-b1-photo');
-  const filmB2Counter = document.getElementById('film-b2-counter');
-  const filmPipePathA = document.getElementById('film-pipe-path-a');
-  const filmPipePathB = document.getElementById('film-pipe-path-b');
-  const filmPipeDots = [
-    { el: document.getElementById('film-pipe-dot-1'), isPathA: true, phase: 0.05 },
-    { el: document.getElementById('film-pipe-dot-2'), isPathA: true, phase: 0.55 },
-    { el: document.getElementById('film-pipe-dot-3'), isPathA: false, phase: 0.25 },
-    { el: document.getElementById('film-pipe-dot-4'), isPathA: false, phase: 0.75 }
+  // Continuous motion targets across the 5 overlapping acts
+  const cinemaAuroraA = document.getElementById('cinema-aurora-a');
+  const cinemaAuroraB = document.getElementById('cinema-aurora-b');
+  const cinemaA1Img = document.getElementById('cinema-a1-img');
+  const cinemaA1Copy = document.getElementById('cinema-a1-copy');
+  const cinemaA1Kicker = document.getElementById('cinema-a1-kicker');
+  const cinemaA1Lines = [
+    document.getElementById('cinema-a1-l1'),
+    document.getElementById('cinema-a1-l2'),
+    document.getElementById('cinema-a1-l3')
   ];
-  const filmMersSteps = Array.from(document.querySelectorAll('.film-b3-flow-step'));
+  const cinemaCounter = document.getElementById('cinema-counter');
+  const cinemaA2Content = document.getElementById('cinema-a2-content');
+  const cinemaStream1 = document.getElementById('cinema-stream-1');
+  const cinemaStream2 = document.getElementById('cinema-stream-2');
+  const cinemaOrbs = [
+    { el: document.getElementById('cinema-orb-1'), stream: 1, phase: 0.04, speed: 0.00024 },
+    { el: document.getElementById('cinema-orb-2'), stream: 1, phase: 0.42, speed: 0.00028 },
+    { el: document.getElementById('cinema-orb-3'), stream: 2, phase: 0.16, speed: 0.00022 },
+    { el: document.getElementById('cinema-orb-4'), stream: 2, phase: 0.58, speed: 0.00026 },
+    { el: document.getElementById('cinema-orb-5'), stream: 1, phase: 0.76, speed: 0.00021 },
+    { el: document.getElementById('cinema-orb-6'), stream: 2, phase: 0.86, speed: 0.00025 }
+  ];
+  const cinemaFrameLeft = document.getElementById('cinema-frame-left');
+  const cinemaFrameCenter = document.getElementById('cinema-frame-center');
+  const cinemaFrameRight = document.getElementById('cinema-frame-right');
+  const cinemaA3Copy = document.getElementById('cinema-a3-copy');
+  const cinemaKinetic1 = document.getElementById('cinema-kinetic-1');
+  const cinemaKinetic2 = document.getElementById('cinema-kinetic-2');
+  const cinemaA4Content = document.getElementById('cinema-a4-content');
+  const cinemaA5Content = document.getElementById('cinema-a5-content');
+  const cinemaA5Portrait = document.getElementById('cinema-a5-portrait');
 
-  if (filmOverlay && filmBeats.length && openFilmBtns.length) {
-    const TOTAL_MS = 24000;
-    const OUTRO_START_MS = 22850;
-    const LUT_COUNT = 120;
-    const BEAT_WINDOWS = [
-      { inAt: 0, visibleUntil: 5150, outUntil: 5750 },
-      { inAt: 4600, visibleUntil: 10550, outUntil: 11150 },
-      { inAt: 10000, visibleUntil: 16150, outUntil: 16750 },
-      { inAt: 15600, visibleUntil: 20350, outUntil: 20950 },
-      { inAt: 19800, visibleUntil: TOTAL_MS, outUntil: TOTAL_MS + 1000 }
+  if (heroSection && heroCinema && cinemaActs.length && openFilmBtns.length) {
+    const TOTAL_MS = 20200;
+    const AUTO_EXIT_MS = 19350;
+    const LUT_COUNT = 140;
+
+    // Overlapping TransitionSeries acts (~950ms silky cross-dissolve between every act)
+    const ACT_WINDOWS = [
+      { start: 0, peakStart: 900, peakEnd: 4150, end: 5100 },
+      { start: 4200, peakStart: 5150, peakEnd: 8550, end: 9500 },
+      { start: 8600, peakStart: 9550, peakEnd: 13150, end: 14100 },
+      { start: 13200, peakStart: 14150, peakEnd: 16650, end: 17600 },
+      { start: 16700, peakStart: 17650, peakEnd: 19350, end: 20200 }
     ];
-    const CUES = [
-      { start: 0, label: 'Prolog' },
-      { start: 4800, label: 'Telkomsel KP' },
-      { start: 10200, label: 'Karya Aktif' },
-      { start: 16000, label: 'Asisten Lab & Stack' },
-      { start: 20000, label: 'Menuju Hero' }
+
+    const ACT_CHORDS = [
+      [220.00, 277.18, 329.63, 440.00], // A major 9 atmospheric warmth
+      [246.94, 311.13, 369.99, 493.88], // B add9 telemetry swell
+      [196.00, 246.94, 293.66, 392.00], // G major open depth
+      [174.61, 220.00, 261.63, 349.23], // F major 7 reflection
+      [220.00, 329.63, 440.00, 554.37]  // A resolved hero home chord
     ];
-    const CUE_CHORDS = [
-      [261.63, 329.63, 392.00, 493.88],
-      [293.66, 369.99, 440.00, 523.25],
-      [220.00, 329.63, 392.00, 493.88],
-      [174.61, 261.63, 329.63, 440.00],
-      [261.63, 392.00, 493.88, 587.33]
-    ];
+
     const numberFmt = new Intl.NumberFormat('id-ID');
 
-    let isFilmOpen = false;
-    let isPlaying = false;
-    let isFinishing = false;
-    let isCancelling = false;
-    let isSoundOn = false;
-    let isScrubbing = false;
-    let wasPlayingBeforeScrub = false;
-    let filmMs = 0;
-    let activeCueIdx = -1;
-    let activeMersStep = -1;
-    let lastTimecodeText = '';
-    let lastCounterText = '';
-    const prevBeatState = new Array(filmBeats.length).fill(-1);
+    // Easing & interpolation primitives (aligned with HyperFrames / Remotion timing curves)
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    const easeOutQuart = (x) => 1 - Math.pow(1 - x, 4);
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const interpolate = (t, inMin, inMax, outMin, outMax, ease = (x) => x) => {
+      const p = clamp((t - inMin) / (inMax - inMin), 0, 1);
+      return lerp(outMin, outMax, ease(p));
+    };
 
-    let filmRafId = null;
+    let isCinemaOpen = false;
+    let isCinemaClosing = false;
+    let isPlaying = false;
+    let isSoundOn = false;
+    let cinemaMs = 0;
+    let activeChordIdx = -1;
+    let lastCounterText = '';
+    let openedAtMs = 0;
+
+    let cinemaRafId = null;
     let openRafId = null;
-    let lastFilmTs = 0;
-    let finishTimerId = null;
-    let openFocusTimerId = null;
-    let cueSwapTimerId = null;
-    let heroLandTimerId = null;
+    let closeTimerId = null;
+    let focusTimerId = null;
+    let lastTs = 0;
     let lastTriggerEl = null;
 
-    // Pre-sampled SVG path lookup tables (built once, zero getPointAtLength inside rAF)
-    let pipePtsA = null;
-    let pipePtsB = null;
-
-    const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
-    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    // Pre-sampled invisible Bezier trajectories for Act 2 luminous bokeh particles
+    let streamPts1 = null;
+    let streamPts2 = null;
 
     const samplePathLut = (pathEl) => {
       if (!pathEl || typeof pathEl.getTotalLength !== 'function') return null;
@@ -862,12 +872,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const ensureSvgLuts = () => {
-      if (!pipePtsA && filmPipePathA) pipePtsA = samplePathLut(filmPipePathA);
-      if (!pipePtsB && filmPipePathB) pipePtsB = samplePathLut(filmPipePathB);
+    const ensureStreamLuts = () => {
+      if (!streamPts1 && cinemaStream1) streamPts1 = samplePathLut(cinemaStream1);
+      if (!streamPts2 && cinemaStream2) streamPts2 = samplePathLut(cinemaStream2);
     };
 
-    // Subtle Web Audio Ambient Synth (muted until user clicks sound button)
+    // Subtle Web Audio Cinematic Ambient Pad (muted until toggled on)
     let audioCtx = null;
     let masterGain = null;
     let oscNodes = [];
@@ -880,19 +890,19 @@ document.addEventListener('DOMContentLoaded', () => {
         audioCtx = new AudioCtx();
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'lowpass';
-        filter.frequency.value = 520;
+        filter.frequency.value = 460;
 
         masterGain = audioCtx.createGain();
         masterGain.gain.value = 0.0001;
         filter.connect(masterGain);
         masterGain.connect(audioCtx.destination);
 
-        oscNodes = CUE_CHORDS[0].map((freq, idx) => {
+        oscNodes = ACT_CHORDS[0].map((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const voiceGain = audioCtx.createGain();
           osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
           osc.frequency.value = freq;
-          voiceGain.gain.value = 0.024;
+          voiceGain.gain.value = 0.022;
           osc.connect(voiceGain);
           voiceGain.connect(filter);
           osc.start();
@@ -904,11 +914,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const syncAudioChord = (cueIdx) => {
+    const syncAudioChord = (actIdx) => {
       if (!audioCtx || !oscNodes.length) return;
-      const chord = CUE_CHORDS[cueIdx] || CUE_CHORDS[0];
+      const chord = ACT_CHORDS[actIdx] || ACT_CHORDS[0];
       oscNodes.forEach((osc, i) => {
-        osc.frequency.setTargetAtTime(chord[i] || chord[0], audioCtx.currentTime, 0.42);
+        osc.frequency.setTargetAtTime(chord[i] || chord[0], audioCtx.currentTime, 0.55);
       });
     };
 
@@ -918,474 +928,418 @@ document.addEventListener('DOMContentLoaded', () => {
         if (audioCtx.state === 'suspended') {
           audioCtx.resume().catch(() => {});
         }
-        syncAudioChord(Math.max(0, activeCueIdx));
-        masterGain.gain.setTargetAtTime(0.85, audioCtx.currentTime, 0.25);
+        syncAudioChord(Math.max(0, activeChordIdx));
+        masterGain.gain.setTargetAtTime(0.85, audioCtx.currentTime, 0.32);
       } else if (audioCtx && masterGain) {
-        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.22);
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.28);
       }
       isSoundOn = enabled;
-      if (filmSoundBtn) {
-        filmSoundBtn.setAttribute('aria-pressed', String(enabled));
-        filmSoundBtn.classList.toggle('is-unmuted', enabled);
-        const icon = filmSoundBtn.querySelector('i');
-        const label = filmSoundBtn.querySelector('span');
+      if (cinemaSoundBtn) {
+        cinemaSoundBtn.setAttribute('aria-pressed', String(enabled));
+        cinemaSoundBtn.classList.toggle('is-active', enabled);
+        const icon = cinemaSoundBtn.querySelector('i');
+        const label = cinemaSoundBtn.querySelector('span');
         if (icon) icon.className = enabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
-        if (label) label.textContent = enabled ? 'Suara Nyala' : 'Suara Mati';
-      }
-      if (filmEq) {
-        filmEq.classList.toggle('is-active', enabled && isPlaying && !isFinishing);
+        if (label) label.textContent = enabled ? 'Suara Nyala' : 'Suara';
       }
     };
 
-    const formatTimecode = (ms) => {
-      const clampedSec = Math.max(0, ms / 1000);
-      const secInt = Math.floor(clampedSec);
-      const tenths = Math.floor((clampedSec - secInt) * 10);
-      const m = String(Math.floor(secInt / 60)).padStart(2, '0');
-      const s = String(secInt % 60).padStart(2, '0');
-      return `${m}:${s}.${tenths}`;
-    };
-
-    const updateCueUI = (t) => {
-      let nextCue = 0;
-      for (let i = CUES.length - 1; i >= 0; i--) {
-        if (t >= CUES[i].start) {
-          nextCue = i;
-          break;
-        }
-      }
-      if (nextCue === activeCueIdx) return;
-      activeCueIdx = nextCue;
-
-      if (filmCueLabel) {
-        clearTimeout(cueSwapTimerId);
-        if (prefersReducedMotion) {
-          filmCueLabel.textContent = CUES[nextCue].label;
-        } else {
-          filmCueLabel.classList.add('is-swapping');
-          cueSwapTimerId = setTimeout(() => {
-            filmCueLabel.textContent = CUES[nextCue].label;
-            filmCueLabel.classList.remove('is-swapping');
-          }, 140);
-        }
-      }
-
-      filmCueTicks.forEach((tick, i) => {
-        tick.classList.toggle('is-active', i === nextCue);
-      });
-
-      if (isSoundOn) {
-        syncAudioChord(nextCue);
-      }
+    const updatePlayPauseUI = (playing) => {
+      if (!cinemaPlayPauseBtn) return;
+      cinemaPlayPauseBtn.setAttribute('aria-pressed', String(!playing));
+      const icon = cinemaPlayPauseBtn.querySelector('i');
+      if (icon) icon.className = playing ? 'fas fa-pause' : 'fas fa-play';
     };
 
     const renderFrame = (t) => {
-      const totalPct = clamp(t / TOTAL_MS, 0, 1);
-
-      // 1. Compositor scrubber bar & throttled timecode text
-      if (filmScrubberFill) {
-        filmScrubberFill.style.transform = `scaleX(${totalPct.toFixed(4)})`;
-      }
-      if (filmScrubberHead) {
-        filmScrubberHead.style.left = `${(totalPct * 100).toFixed(2)}%`;
-      }
-
-      const tcText = `${formatTimecode(t)} / ${formatTimecode(TOTAL_MS)}`;
-      if (tcText !== lastTimecodeText) {
-        lastTimecodeText = tcText;
-        if (filmTimecode) filmTimecode.textContent = tcText;
-        if (filmScrubber) filmScrubber.setAttribute('aria-valuenow', (t / 1000).toFixed(1));
-      }
-      updateCueUI(t);
-
-      // 2. State-guarded beat transitions (mutate DOM only on beat transitions)
-      BEAT_WINDOWS.forEach((win, i) => {
-        const beat = filmBeats[i];
-        if (!beat) return;
-        const nextState = t >= win.inAt && t < win.visibleUntil ? 1
-          : (t >= win.visibleUntil && t < win.outUntil ? 2 : 0);
-        if (nextState !== prevBeatState[i]) {
-          prevBeatState[i] = nextState;
-          beat.classList.toggle('is-visible', nextState === 1);
-          beat.classList.toggle('is-leaving', nextState === 2);
-          beat.setAttribute('aria-hidden', String(nextState !== 1));
+      // 1. Organic atmospheric aurora drift across the whole film
+      if (!prefersReducedMotion) {
+        const waveA = Math.sin(t * 0.00052);
+        const waveB = Math.cos(t * 0.00041);
+        if (cinemaAuroraA) {
+          cinemaAuroraA.style.transform = `translate3d(${(waveA * 6.5).toFixed(2)}%, ${(waveB * 5.2).toFixed(2)}%, 0) scale(${(1 + waveA * 0.07).toFixed(3)})`;
         }
-      });
-
-      if (prefersReducedMotion) {
-        if (filmB2Counter && lastCounterText !== '1.000.000+') {
-          lastCounterText = '1.000.000+';
-          filmB2Counter.textContent = lastCounterText;
+        if (cinemaAuroraB) {
+          cinemaAuroraB.style.transform = `translate3d(${(-waveB * 6.0).toFixed(2)}%, ${(waveA * 5.8).toFixed(2)}%, 0) scale(${(1 + waveB * 0.08).toFixed(3)})`;
         }
-        filmMersSteps.forEach(step => step.classList.add('is-active'));
-        return;
       }
 
-      // 3. Beat 1: Counter odometer & precomputed SVG Bezier packet positions
-      if (t >= 4550 && t <= 11200) {
-        if (filmB2Counter) {
-          const countProgress = easeOutCubic(clamp((t - 4850) / 2250, 0, 1));
-          const val = Math.round(1000000 * countProgress);
-          const nextCountStr = val >= 1000000 ? '1.000.000+' : numberFmt.format(val);
-          if (nextCountStr !== lastCounterText) {
-            lastCounterText = nextCountStr;
-            filmB2Counter.textContent = nextCountStr;
+      // 2. Sync harmonic audio chord to active act
+      let currentAct = 0;
+      for (let i = ACT_WINDOWS.length - 1; i >= 0; i--) {
+        if (t >= ACT_WINDOWS[i].start + 250) {
+          currentAct = i;
+          break;
+        }
+      }
+      if (currentAct !== activeChordIdx) {
+        activeChordIdx = currentAct;
+        if (isSoundOn) syncAudioChord(currentAct);
+      }
+
+      // 3. Overlapping TransitionSeries envelopes for all 5 acts
+      for (let i = 0; i < ACT_WINDOWS.length; i++) {
+        const win = ACT_WINDOWS[i];
+        const actEl = cinemaActs[i];
+        if (!actEl) continue;
+
+        const isVisibleRange = t >= win.start && t <= win.end;
+        if (!isVisibleRange) {
+          if (actEl.style.visibility !== 'hidden') {
+            actEl.style.opacity = '0';
+            actEl.style.visibility = 'hidden';
+            actEl.setAttribute('aria-hidden', 'true');
+          }
+          continue;
+        }
+
+        const enterP = interpolate(t, win.start, win.peakStart, 0, 1, easeOutCubic);
+        const exitP = i === ACT_WINDOWS.length - 1
+          ? 0 // Final act dissolves seamlessly with the entire cinema canvas back into Hero
+          : interpolate(t, win.peakEnd, win.end, 0, 1, easeInOutCubic);
+        const opacity = enterP * (1 - exitP);
+
+        actEl.style.visibility = 'visible';
+        actEl.style.opacity = opacity.toFixed(4);
+        actEl.setAttribute('aria-hidden', opacity < 0.15 ? 'true' : 'false');
+
+        if (!prefersReducedMotion) {
+          const blurPx = (1 - enterP) * 9 + exitP * 10;
+          const actScale = 0.965 + enterP * 0.035 + exitP * 0.04;
+          actEl.style.transform = `scale(${actScale.toFixed(4)})`;
+          actEl.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+        } else {
+          actEl.style.transform = 'none';
+          actEl.style.filter = 'none';
+        }
+      }
+
+      // 4. ACT 0: Atmospheric Portrait Ken Burns + Masked Kinetic Manifesto
+      if (t <= ACT_WINDOWS[0].end) {
+        if (!prefersReducedMotion) {
+          if (cinemaA1Img) {
+            const imgScale = interpolate(t, 0, 5100, 1.14, 1.03);
+            const imgY = interpolate(t, 0, 5100, 1.4, -1.6);
+            cinemaA1Img.style.transform = `scale(${imgScale.toFixed(4)}) translate3d(0, ${imgY.toFixed(2)}%, 0)`;
+          }
+          if (cinemaA1Kicker) {
+            const kp = interpolate(t, 280, 1050, 0, 1, easeOutCubic);
+            cinemaA1Kicker.style.opacity = kp.toFixed(3);
+            cinemaA1Kicker.style.transform = `translate3d(0, ${(14 * (1 - kp)).toFixed(1)}px, 0)`;
+          }
+          const lineStarts = [380, 540, 700];
+          for (let i = 0; i < cinemaA1Lines.length; i++) {
+            const lineEl = cinemaA1Lines[i];
+            if (!lineEl) continue;
+            const lp = interpolate(t, lineStarts[i], lineStarts[i] + 920, 0, 1, easeOutQuart);
+            lineEl.style.transform = `translate3d(0, ${(112 * (1 - lp)).toFixed(2)}%, 0)`;
+            lineEl.style.opacity = Math.min(1, lp * 1.4).toFixed(3);
+          }
+          if (cinemaA1Copy) {
+            const driftY = interpolate(t, 0, 5100, 8, -10);
+            cinemaA1Copy.style.transform = `translate3d(0, ${driftY.toFixed(2)}px, 0)`;
+          }
+        } else {
+          if (cinemaA1Kicker) { cinemaA1Kicker.style.opacity = '1'; cinemaA1Kicker.style.transform = 'none'; }
+          cinemaA1Lines.forEach(el => { if (el) { el.style.transform = 'none'; el.style.opacity = '1'; } });
+        }
+      }
+
+      // 5. ACT 1: Telkomsel 1.000.000+ Counter + Floating Luminous Orbs
+      if (t >= ACT_WINDOWS[1].start && t <= ACT_WINDOWS[1].end) {
+        if (cinemaCounter) {
+          if (prefersReducedMotion) {
+            if (lastCounterText !== '1.000.000+') {
+              lastCounterText = '1.000.000+';
+              cinemaCounter.textContent = lastCounterText;
+            }
+          } else {
+            const cp = interpolate(t, 4550, 7150, 0, 1, easeOutCubic);
+            const val = Math.round(1000000 * cp);
+            const nextStr = val >= 1000000 ? '1.000.000+' : numberFmt.format(val);
+            if (nextStr !== lastCounterText) {
+              lastCounterText = nextStr;
+              cinemaCounter.textContent = nextStr;
+            }
           }
         }
 
-        ensureSvgLuts();
-        if (pipePtsA && pipePtsB) {
-          for (let i = 0; i < filmPipeDots.length; i++) {
-            const dot = filmPipeDots[i];
-            if (!dot.el) continue;
-            const lut = dot.isPathA ? pipePtsA : pipePtsB;
-            const u = ((t - 4600) * 0.00046 + dot.phase) % 1;
-            const idx = clamp(Math.floor(u * (LUT_COUNT - 1)), 0, LUT_COUNT - 1);
-            dot.el.setAttribute('transform', `translate(${lut[idx]})`);
+        if (!prefersReducedMotion) {
+          if (cinemaA2Content) {
+            const s = interpolate(t, 4200, 9500, 0.965, 1.03);
+            cinemaA2Content.style.transform = `scale(${s.toFixed(4)})`;
+          }
+          ensureStreamLuts();
+          if (streamPts1 && streamPts2) {
+            for (let i = 0; i < cinemaOrbs.length; i++) {
+              const orb = cinemaOrbs[i];
+              if (!orb.el) continue;
+              const lut = orb.stream === 1 ? streamPts1 : streamPts2;
+              const u = ((t - 4200) * orb.speed + orb.phase) % 1;
+              const idx = clamp(Math.floor(u * (LUT_COUNT - 1)), 0, LUT_COUNT - 1);
+              orb.el.setAttribute('transform', `translate(${lut[idx]})`);
+            }
           }
         }
-      } else if (t < 4550 && lastCounterText !== '0' && filmB2Counter) {
-        lastCounterText = '0';
-        filmB2Counter.textContent = '0';
       }
 
-      // 4. Beat 2: MERS workflow step progression (toggled only when step flips)
-      if (t >= 9950 && t <= 16800) {
-        const p2 = clamp((t - 10200) / 5600, 0, 1);
-        const stepIdx = p2 < 0.33 ? 0 : (p2 < 0.66 ? 1 : 2);
-        if (stepIdx !== activeMersStep) {
-          activeMersStep = stepIdx;
-          filmMersSteps.forEach((step, idx) => {
-            step.classList.toggle('is-active', idx <= stepIdx);
-          });
+      // 6. ACT 2: 3D Perspective Floating Production Gallery
+      if (t >= ACT_WINDOWS[2].start && t <= ACT_WINDOWS[2].end) {
+        if (!prefersReducedMotion) {
+          const p = interpolate(t, 8600, 14100, 0, 1);
+          const enter3 = interpolate(t, 8600, 9900, 0, 1, easeOutQuart);
+
+          if (cinemaFrameCenter) {
+            const cx = lerp(-18, 18, p);
+            const cy = lerp(24, -6, enter3) + lerp(4, -6, p);
+            const cScale = lerp(0.94, 1.045, p);
+            const cRot = lerp(-3.5, 3.5, p);
+            cinemaFrameCenter.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) scale(${cScale.toFixed(4)}) rotateY(${cRot.toFixed(2)}deg)`;
+          }
+          if (cinemaFrameLeft) {
+            const lx = lerp(-64, -50, p);
+            const ly = lerp(20, -6, p);
+            cinemaFrameLeft.style.opacity = (0.72 * enter3).toFixed(3);
+            cinemaFrameLeft.style.transform = `translate3d(${lx.toFixed(2)}%, ${ly.toFixed(1)}px, -120px) rotateY(16deg) scale(0.86)`;
+          }
+          if (cinemaFrameRight) {
+            const rx = lerp(64, 50, p);
+            const ry = lerp(-8, 16, p);
+            cinemaFrameRight.style.opacity = (0.72 * enter3).toFixed(3);
+            cinemaFrameRight.style.transform = `translate3d(${rx.toFixed(2)}%, ${ry.toFixed(1)}px, -120px) rotateY(-16deg) scale(0.86)`;
+          }
+          if (cinemaA3Copy) {
+            const cp = interpolate(t, 8950, 10050, 0, 1, easeOutQuart);
+            cinemaA3Copy.style.opacity = cp.toFixed(3);
+            cinemaA3Copy.style.transform = `translate3d(0, ${(18 * (1 - cp)).toFixed(1)}px, 0)`;
+          }
+        } else {
+          if (cinemaFrameCenter) cinemaFrameCenter.style.transform = 'none';
+          if (cinemaFrameLeft) { cinemaFrameLeft.style.opacity = '0.68'; cinemaFrameLeft.style.transform = 'translate3d(-56%, 0, -120px) scale(0.85)'; }
+          if (cinemaFrameRight) { cinemaFrameRight.style.opacity = '0.68'; cinemaFrameRight.style.transform = 'translate3d(56%, 0, -120px) scale(0.85)'; }
+          if (cinemaA3Copy) { cinemaA3Copy.style.opacity = '1'; cinemaA3Copy.style.transform = 'none'; }
         }
-      } else if (t < 9950 && activeMersStep !== -1) {
-        activeMersStep = -1;
-        filmMersSteps.forEach(step => step.classList.remove('is-active'));
+      }
+
+      // 7. ACT 3: Craft & Mentorship Kinetic Typography
+      if (t >= ACT_WINDOWS[3].start && t <= ACT_WINDOWS[3].end) {
+        if (!prefersReducedMotion) {
+          const p = interpolate(t, 13200, 17600, 0, 1);
+          if (cinemaKinetic1) {
+            cinemaKinetic1.style.transform = `translate3d(${lerp(2, -16, p).toFixed(2)}%, 0, 0)`;
+          }
+          if (cinemaKinetic2) {
+            cinemaKinetic2.style.transform = `translate3d(${lerp(-16, 2, p).toFixed(2)}%, 0, 0)`;
+          }
+          if (cinemaA4Content) {
+            const s = lerp(0.97, 1.025, p);
+            const y = lerp(12, -8, p);
+            cinemaA4Content.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+          }
+        }
+      }
+
+      // 8. ACT 4: Finale Luminous Portrait Convergence
+      if (t >= ACT_WINDOWS[4].start) {
+        if (!prefersReducedMotion) {
+          const p = interpolate(t, 16700, 19800, 0, 1, easeOutQuart);
+          if (cinemaA5Portrait) {
+            const ps = lerp(1.10, 1.0, p);
+            cinemaA5Portrait.style.transform = `scale(${ps.toFixed(4)})`;
+          }
+          if (cinemaA5Content) {
+            const y = lerp(16, 0, p);
+            cinemaA5Content.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+          }
+        }
       }
     };
 
-    const tickFilm = (now) => {
-      if (!isFilmOpen || !isPlaying || isScrubbing) {
-        filmRafId = null;
+    const tickCinema = (now) => {
+      if (!isCinemaOpen || !isPlaying || isCinemaClosing) {
+        cinemaRafId = null;
         return;
       }
-      if (!lastFilmTs) lastFilmTs = now;
-      const dt = Math.min(now - lastFilmTs, 100);
-      lastFilmTs = now;
-      filmMs = Math.min(TOTAL_MS, filmMs + dt);
-      renderFrame(filmMs);
+      if (!lastTs) lastTs = now;
+      const dt = Math.min(now - lastTs, 100);
+      lastTs = now;
+      cinemaMs = Math.min(TOTAL_MS, cinemaMs + dt);
+      renderFrame(cinemaMs);
 
-      if (filmMs >= OUTRO_START_MS && !isFinishing) {
-        beginOutroToHero();
+      if (cinemaMs >= AUTO_EXIT_MS) {
+        closeCinema(true);
+        return;
       }
-      filmRafId = requestAnimationFrame(tickFilm);
+      cinemaRafId = requestAnimationFrame(tickCinema);
     };
 
     const setPlaying = (playing) => {
       isPlaying = playing;
-      filmOverlay.classList.toggle('is-paused', !playing);
-      if (filmPlayPauseBtn) {
-        filmPlayPauseBtn.setAttribute('aria-pressed', String(!playing));
-        const icon = filmPlayPauseBtn.querySelector('i');
-        if (icon) icon.className = playing ? 'fas fa-pause' : 'fas fa-play';
-      }
-      if (filmEq) {
-        filmEq.classList.toggle('is-active', isSoundOn && playing && !isFinishing);
-      }
-      lastFilmTs = 0;
+      updatePlayPauseUI(playing);
+      lastTs = 0;
 
-      if (playing && isFilmOpen && !isScrubbing && !filmRafId) {
-        filmRafId = requestAnimationFrame(tickFilm);
-      } else if (!playing && filmRafId) {
-        cancelAnimationFrame(filmRafId);
-        filmRafId = null;
+      if (playing && isCinemaOpen && !isCinemaClosing && !cinemaRafId) {
+        cinemaRafId = requestAnimationFrame(tickCinema);
+      } else if (!playing && cinemaRafId) {
+        cancelAnimationFrame(cinemaRafId);
+        cinemaRafId = null;
       }
     };
 
-    const clearPendingFilmTimers = () => {
-      clearTimeout(finishTimerId);
-      clearTimeout(openFocusTimerId);
-      clearTimeout(cueSwapTimerId);
+    const clearPendingTimers = () => {
+      clearTimeout(closeTimerId);
+      clearTimeout(focusTimerId);
       if (openRafId) {
         cancelAnimationFrame(openRafId);
         openRafId = null;
       }
     };
 
-    const restoreTriggerFocus = (landedOnHero) => {
-      if (landedOnHero) {
-        if (heroWatchBtn && typeof heroWatchBtn.focus === 'function') {
-          heroWatchBtn.focus({ preventScroll: true });
-        }
-        return;
-      }
-      const target = (lastTriggerEl && lastTriggerEl.isConnected && lastTriggerEl.getClientRects().length)
-        ? lastTriggerEl
-        : heroWatchBtn;
+    const resetCinemaState = () => {
+      cinemaMs = 0;
+      activeChordIdx = -1;
+      lastCounterText = '';
+      if (cinemaCounter) cinemaCounter.textContent = '0';
+      cinemaActs.forEach(act => {
+        act.style.opacity = '0';
+        act.style.visibility = 'hidden';
+        act.style.transform = '';
+        act.style.filter = '';
+        act.setAttribute('aria-hidden', 'true');
+      });
+    };
+
+    const restoreFocus = (returnedNaturally) => {
+      const target = returnedNaturally
+        ? heroWatchBtn
+        : ((lastTriggerEl && lastTriggerEl.isConnected && lastTriggerEl.getClientRects().length)
+          ? lastTriggerEl
+          : heroWatchBtn);
       if (target && typeof target.focus === 'function') {
         target.focus({ preventScroll: true });
       }
     };
 
-    const finishOverlayCleanup = (landedOnHero) => {
-      isFilmOpen = false;
-      isFinishing = false;
-      isCancelling = false;
-      isScrubbing = false;
-      clearPendingFilmTimers();
+    const closeCinema = (returnedNaturally = false) => {
+      if (!isCinemaOpen || isCinemaClosing) return;
+      isCinemaClosing = true;
+      isCinemaOpen = false;
+      clearPendingTimers();
       setPlaying(false);
-      setSoundEnabled(false);
-      document.body.classList.remove('is-film-open', 'is-film-unveiling');
-      filmOverlay.classList.remove('is-open', 'is-finishing', 'is-mounted');
-      filmOverlay.setAttribute('aria-hidden', 'true');
-      resetFilmState();
-      setBgSuspended(false);
 
-      if (landedOnHero) {
-        clearTimeout(heroLandTimerId);
-        heroLandTimerId = setTimeout(() => {
-          if (heroSection) heroSection.classList.remove('is-film-landed');
-        }, 700);
-        restoreTriggerFocus(true);
-      }
-    };
-
-    const closeFilmEarly = () => {
-      if (!isFilmOpen && !filmOverlay.classList.contains('is-open')) return;
-      if (isCancelling) return;
-      isCancelling = true;
-      isFilmOpen = false;
-      isFinishing = false;
-      isScrubbing = false;
-      clearPendingFilmTimers();
-      setPlaying(false);
-      setSoundEnabled(false);
-      document.body.classList.remove('is-film-open', 'is-film-unveiling');
-      filmOverlay.classList.remove('is-open', 'is-finishing');
-      filmOverlay.setAttribute('aria-hidden', 'true');
-      setBgSuspended(false);
-      restoreTriggerFocus(false);
-
-      finishTimerId = setTimeout(() => {
-        finishOverlayCleanup(false);
-      }, prefersReducedMotion ? 160 : 390);
-    };
-
-    const beginOutroToHero = () => {
-      if (isFinishing || !isFilmOpen) return;
-      isFinishing = true;
-
-      // Position homepage silently on Hero while overlay still fills screen
-      try {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      } catch (e) {
-        window.scrollTo(0, 0);
-      }
-
-      document.body.classList.add('is-film-unveiling');
-      setBgSuspended(false);
-      if (heroSection && !prefersReducedMotion) {
-        heroSection.classList.add('is-film-landed');
-      }
       if (audioCtx && masterGain && isSoundOn) {
-        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.28);
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.34);
       }
-      if (filmEq) {
-        filmEq.classList.remove('is-active');
-      }
+      setSoundEnabled(false);
 
-      filmOverlay.classList.add('is-finishing');
-      clearTimeout(finishTimerId);
-      finishTimerId = setTimeout(() => {
-        finishOverlayCleanup(true);
-      }, prefersReducedMotion ? 180 : 750);
+      // Simultaneous smooth return: cinema canvas dissolves while Hero content & header breathe back in
+      heroSection.classList.add('is-cinema-closing');
+      heroSection.classList.remove('is-cinema-active');
+      document.body.classList.remove('is-hero-cinema');
+      heroCinema.setAttribute('aria-hidden', 'true');
+      setBgSuspended(false);
+
+      closeTimerId = setTimeout(() => {
+        isCinemaClosing = false;
+        heroSection.classList.remove('is-cinema-closing');
+        heroCinema.classList.remove('is-mounted');
+        resetCinemaState();
+        if (returnedNaturally || window.scrollY < heroSection.offsetHeight * 0.5) {
+          restoreFocus(returnedNaturally);
+        }
+      }, prefersReducedMotion ? 200 : 980);
     };
 
-    const cancelOutroIfActive = () => {
-      if (!isFinishing || !isFilmOpen || isCancelling) return;
-      isFinishing = false;
-      clearTimeout(finishTimerId);
-      document.body.classList.remove('is-film-unveiling');
-      filmOverlay.classList.remove('is-finishing');
-      filmOverlay.classList.add('is-open');
-      if (heroSection) heroSection.classList.remove('is-film-landed');
-      if (isSoundOn && audioCtx && masterGain) {
-        masterGain.gain.setTargetAtTime(0.85, audioCtx.currentTime, 0.2);
-      }
-    };
-
-    const seekFilm = (targetMs) => {
-      if (!isFilmOpen || isCancelling) return;
-      cancelOutroIfActive();
-      filmMs = clamp(targetMs, 0, OUTRO_START_MS - 40);
-      renderFrame(filmMs);
-    };
-
-    const resetFilmState = () => {
-      filmMs = 0;
-      activeCueIdx = -1;
-      activeMersStep = -1;
-      lastTimecodeText = '';
-      lastCounterText = '';
-      prevBeatState.fill(-1);
-      filmBeats.forEach(beat => {
-        beat.classList.remove('is-visible', 'is-leaving');
-        beat.setAttribute('aria-hidden', 'true');
-      });
-      if (filmB2Counter) filmB2Counter.textContent = '0';
-      filmMersSteps.forEach(step => step.classList.remove('is-active'));
-    };
-
-    const openFilm = (triggerEl) => {
+    const openCinema = (triggerEl) => {
+      if (isCinemaOpen && !isCinemaClosing) return;
       lastTriggerEl = triggerEl || document.activeElement;
       if (typeof setMenuOpen === 'function') setMenuOpen(false);
-      clearPendingFilmTimers();
-      isFinishing = false;
-      isCancelling = false;
-      isScrubbing = false;
-      isFilmOpen = true;
 
-      resetFilmState();
-      filmOverlay.classList.remove('is-finishing', 'is-open');
-      if (heroSection) heroSection.classList.remove('is-film-landed');
+      clearPendingTimers();
+      isCinemaClosing = false;
+      isCinemaOpen = true;
+      openedAtMs = performance.now();
 
-      // Suspend background page paint & scroller rAF loops during full-screen playback
-      setBgSuspended(true);
-      document.body.classList.remove('is-film-unveiling');
-      document.body.classList.add('is-film-open');
-      filmOverlay.classList.add('is-mounted');
-      filmOverlay.setAttribute('aria-hidden', 'false');
-      void filmOverlay.offsetWidth;
-      filmOverlay.classList.add('is-open');
-
-      if (filmB1Photo && typeof filmB1Photo.decode === 'function') {
-        filmB1Photo.decode().catch(() => {});
+      // Smoothly bring Hero into focus if triggered from another scroll position
+      if (window.scrollY > 8) {
+        try {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
       }
+
+      resetCinemaState();
+      heroSection.classList.remove('is-cinema-closing');
+      heroCinema.classList.add('is-mounted');
+      heroCinema.setAttribute('aria-hidden', 'false');
+      setBgSuspended(true);
+
+      if (cinemaA1Img && typeof cinemaA1Img.decode === 'function') {
+        cinemaA1Img.decode().catch(() => {});
+      }
+
+      // Force initial layout commit so CSS opacity/blur morph transitions smoothly from 0 -> 1
+      void heroCinema.offsetWidth;
+      heroSection.classList.add('is-cinema-active');
+      document.body.classList.add('is-hero-cinema');
 
       openRafId = requestAnimationFrame(() => {
         openRafId = null;
-        if (!isFilmOpen || isCancelling) return;
-        ensureSvgLuts();
+        if (!isCinemaOpen || isCinemaClosing) return;
+        ensureStreamLuts();
         renderFrame(0);
         setPlaying(true);
       });
 
-      if (filmCloseBtn) {
-        openFocusTimerId = setTimeout(() => {
-          if (isFilmOpen && !isCancelling) {
-            filmCloseBtn.focus({ preventScroll: true });
+      if (cinemaExitBtn) {
+        focusTimerId = setTimeout(() => {
+          if (isCinemaOpen && !isCinemaClosing) {
+            cinemaExitBtn.focus({ preventScroll: true });
           }
-        }, 80);
+        }, 280);
       }
     };
 
     openFilmBtns.forEach(btn => {
-      btn.addEventListener('click', () => openFilm(btn));
+      btn.addEventListener('click', () => openCinema(btn));
     });
 
-    if (filmCloseBtn) {
-      filmCloseBtn.addEventListener('click', closeFilmEarly);
+    if (cinemaExitBtn) {
+      cinemaExitBtn.addEventListener('click', () => closeCinema(false));
     }
 
-    if (filmPlayPauseBtn) {
-      filmPlayPauseBtn.addEventListener('click', () => {
-        if (isFinishing) {
-          seekFilm(0);
-          setPlaying(true);
-          return;
-        }
+    if (cinemaPlayPauseBtn) {
+      cinemaPlayPauseBtn.addEventListener('click', () => {
+        if (!isCinemaOpen || isCinemaClosing) return;
         setPlaying(!isPlaying);
       });
     }
 
-    if (filmRestartBtn) {
-      filmRestartBtn.addEventListener('click', () => {
-        cancelOutroIfActive();
-        setPlaying(false);
-        resetFilmState();
-        void filmOverlay.offsetWidth;
-        requestAnimationFrame(() => {
-          if (!isFilmOpen) return;
-          renderFrame(0);
-          setPlaying(true);
-        });
-      });
-    }
-
-    if (filmSoundBtn) {
-      filmSoundBtn.addEventListener('click', () => {
+    if (cinemaSoundBtn) {
+      cinemaSoundBtn.addEventListener('click', () => {
+        if (!isCinemaOpen || isCinemaClosing) return;
         setSoundEnabled(!isSoundOn);
       });
     }
 
-    filmCueTicks.forEach(tick => {
-      tick.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const sec = parseFloat(tick.getAttribute('data-cue-sec'));
-        if (Number.isNaN(sec)) return;
-        seekFilm(sec * 1000);
-        setPlaying(true);
-      });
-    });
-
-    // Pointer-captured continuous timeline scrubber
-    if (filmScrubber) {
-      const scrubFromPointer = (clientX) => {
-        const rect = filmScrubber.getBoundingClientRect();
-        if (!rect.width) return;
-        const pct = clamp((clientX - rect.left) / rect.width, 0, 1);
-        seekFilm(pct * OUTRO_START_MS);
-      };
-
-      filmScrubber.addEventListener('pointerdown', (e) => {
-        if (!isFilmOpen || isCancelling || e.target.closest('.film-cue-tick')) return;
-        isScrubbing = true;
-        wasPlayingBeforeScrub = isPlaying;
-        setPlaying(false);
-        filmScrubber.setPointerCapture(e.pointerId);
-        scrubFromPointer(e.clientX);
-      });
-
-      filmScrubber.addEventListener('pointermove', (e) => {
-        if (!isScrubbing || !isFilmOpen || isCancelling) return;
-        scrubFromPointer(e.clientX);
-      });
-
-      const endScrub = (e) => {
-        if (!isScrubbing) return;
-        isScrubbing = false;
-        if (filmScrubber.hasPointerCapture(e.pointerId)) {
-          filmScrubber.releasePointerCapture(e.pointerId);
-        }
-        if (wasPlayingBeforeScrub && isFilmOpen && !isCancelling) {
-          setPlaying(true);
-        }
-      };
-
-      filmScrubber.addEventListener('pointerup', endScrub);
-      filmScrubber.addEventListener('pointercancel', endScrub);
-    }
+    // Gracefully return Hero to normal if user naturally scrolls well past Hero section
+    window.addEventListener('scroll', () => {
+      if (!isCinemaOpen || isCinemaClosing) return;
+      if (performance.now() - openedAtMs < 900) return;
+      if (window.scrollY > heroSection.offsetHeight * 0.65) {
+        closeCinema(false);
+      }
+    }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
-      if (!isFilmOpen || isCancelling) return;
+      if (!isCinemaOpen || isCinemaClosing) return;
       if (e.key === 'Escape') {
         e.preventDefault();
-        closeFilmEarly();
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        seekFilm(filmMs + 3000);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        seekFilm(filmMs - 3000);
+        closeCinema(false);
       } else if (e.code === 'Space' && !e.target.closest('button, a')) {
         e.preventDefault();
-        if (isFinishing) {
-          seekFilm(0);
-          setPlaying(true);
-        } else {
-          setPlaying(!isPlaying);
-        }
+        setPlaying(!isPlaying);
       }
     });
   }
